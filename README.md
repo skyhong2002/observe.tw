@@ -17,7 +17,10 @@ observe.tw 的入口頁，介紹觀測站群與最近在做的個人工具。
 | [myzilla.observe.tw](https://myzilla.observe.tw) | MyZilla — 我的個人入口 · 瀏覽回顧 | [skyhong2002/MyZilla](https://github.com/skyhong2002/MyZilla) |
 | [harmonica.observe.tw](https://harmonica.observe.tw) | 口琴觀測站 — Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜 | [skyhong2002/harmonica-observatory](https://github.com/skyhong2002/harmonica-observatory) |
 | [chumei.observe.tw](https://chumei.observe.tw) | 竹梅活動觀測站 — 清大 × 陽明交大校園活動貼文河道 | [skyhong2002/chumei](https://github.com/skyhong2002/chumei) |
+| [unicourse.observe.tw](https://unicourse.observe.tw/) | UniCourse 查課 — 跨校查課，看十年修課人數 | [UniCourse-TW/UniCourse](https://github.com/UniCourse-TW/UniCourse) |
 | [mayor2026.observe.tw](https://mayor2026.observe.tw) | 2026 市長官方來源觀測站 — 全臺縣市首長候選人的官方發文時間軸 | [skyhong2002/mayor2026](https://github.com/skyhong2002/mayor2026) |
+| [tally.observe.tw](https://tally.observe.tw) | 開票畫面觀測站 — 同一時間，各台開票畫面報了多少票 | [skyhong2002/tally.observe.tw](https://github.com/skyhong2002/tally.observe.tw) |
+| [puma-academic.observe.tw](https://puma-academic.observe.tw/) | 沈伯洋學界後援會署名地圖 — 把學界公開署名整理成可搜尋的地圖名錄 | [skyhong2002/puma-academic-map](https://github.com/skyhong2002/puma-academic-map) |
 | [plaud.observe.tw](https://plaud.observe.tw) | localplaud — 自架的 Plaud 錄音處理流程 | [skyhong2002/localplaud](https://github.com/skyhong2002/localplaud) |
 
 ## 更多專案

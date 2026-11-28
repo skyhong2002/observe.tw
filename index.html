@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://observe.tw/">
 <title>observe.tw — 觀測站群</title>
-<meta name="description" content="自動化觀測站與個人工具：新聞、部落格、網站流量、校園與口琴活動、地方選舉、YouTube 興趣，以及 PocketLog 活動日誌、AfterImage 視覺記憶庫與 HarpScore 口琴編譜 skill。">
+<meta name="description" content="自動化觀測站與個人工具：新聞、部落格、網站流量、校園與口琴活動、跨校查課、地方選舉與開票畫面、YouTube 興趣，以及 PocketLog 活動日誌、AfterImage 視覺記憶庫與 HarpScore 口琴編譜 skill。">
 <meta property="og:title" content="observe.tw — 觀測站群">
 <meta property="og:description" content="一群自動化觀測站：持續收集、整理、公開各種值得被記錄的事。">
 <link rel="alternate" hreflang="zh-Hant" href="https://observe.tw/">
@@ -444,17 +444,17 @@
       持續收集、整理、公開某個值得被記錄的主題。
     </p>
     <div class="topics" role="group" aria-label="依主題篩選">
-      <button type="button" data-tag="" aria-pressed="true">全部 <span>18</span></button>
+      <button type="button" data-tag="" aria-pressed="true">全部 <span>21</span></button>
       <button type="button" data-tag="meeting" aria-pressed="false">會議工具 <span>1</span></button>
       <button type="button" data-tag="ai" aria-pressed="false">AI 應用 <span>5</span></button>
-      <button type="button" data-tag="news" aria-pressed="false">新聞媒體 <span>4</span></button>
-      <button type="button" data-tag="politics" aria-pressed="false">選舉政治 <span>3</span></button>
-      <button type="button" data-tag="civic" aria-pressed="false">公民科技 <span>2</span></button>
+      <button type="button" data-tag="news" aria-pressed="false">新聞媒體 <span>5</span></button>
+      <button type="button" data-tag="politics" aria-pressed="false">選舉政治 <span>5</span></button>
+      <button type="button" data-tag="civic" aria-pressed="false">公民科技 <span>5</span></button>
       <button type="button" data-tag="social" aria-pressed="false">社群貼文 <span>3</span></button>
       <button type="button" data-tag="youtube" aria-pressed="false">YouTube <span>2</span></button>
       <button type="button" data-tag="lifelog" aria-pressed="false">個人數位足跡 <span>7</span></button>
       <button type="button" data-tag="harmonica" aria-pressed="false">口琴 <span>2</span></button>
-      <button type="button" data-tag="campus" aria-pressed="false">校園 <span>1</span></button>
+      <button type="button" data-tag="campus" aria-pressed="false">校園 <span>3</span></button>
       <button type="button" data-tag="selfhost" aria-pressed="false">自架維運 <span>4</span></button>
       <button type="button" data-tag="blog" aria-pressed="false">部落格 <span>3</span></button>
     </div>
@@ -468,7 +468,10 @@
       <a href="#myzilla">myzilla</a>
       <a href="#harmonica">harmonica</a>
       <a href="#chumei">chumei</a>
+      <a href="#unicourse">unicourse</a>
       <a href="#mayor2026">mayor2026</a>
+      <a href="#tally">tally</a>
+      <a href="#puma-academic">puma-academic</a>
       <a href="#plaud">plaud</a>
       <a href="#pocketlog">pocketlog</a>
       <a href="#afterimage">afterimage</a>
@@ -956,7 +959,59 @@
   <!-- /gallery:chumei -->
 </section>
 
-<section class="site flip" id="mayor2026" data-tags="politics social civic">
+<section class="site flip" id="unicourse" data-tags="campus civic">
+  <div class="info">
+    <div class="site-head">
+      <img class="logo" src="assets/unicourse-logo.svg" alt="UniCourse 查課 logo" width="56" height="56">
+      <div class="site-head-text">
+        <span class="domain"><span class="dot"></span>unicourse.observe.tw</span>
+        <h2>UniCourse 查課</h2>
+      </div>
+    </div>
+    <p class="sub">跨校查課，看十年修課人數</p>
+    <div class="tags"><button type="button" data-tag="campus">校園</button><button type="button" data-tag="civic">公民科技</button></div>
+    <p class="desc">
+      臺灣大專校院的<b>跨校課程搜尋</b>：用課名、教師或課號查課，比較各校開課班次、名額與歷年修課人數。收錄 147 所學校、自 104 學年起的開課資料，課程頁整理外站討論與站內評價；網站總覽另外盤點全臺學校的查課、選課與第三方工具。
+    </p>
+    <ul class="feats">
+      <li><b>跨校查課</b> — 課名、教師、課號與開課單位一次搜尋，預設最新學期</li>
+      <li><b>歷年修課人數</b> — 同課號各學期的修課人數與名額，以及累計修課排行</li>
+      <li><b>課程網站總覽</b> — 全臺大專校院查課與選課網站的名錄和運作狀態</li>
+    </ul>
+    <div class="links">
+      <a class="visit" href="https://unicourse.observe.tw/" target="_blank" rel="noopener">前往網站 ↗</a>
+      <a class="repo" href="https://github.com/UniCourse-TW/UniCourse" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>UniCourse-TW/UniCourse</a>
+    </div>
+  </div>
+  <!-- gallery:unicourse -->
+  <div class="shot gallery" role="region" aria-roledescription="圖片輪播" aria-label="UniCourse 查課 功能截圖">
+    <div class="shot-bar"><i></i><i></i><i></i><span class="gallery-label">跨校查課與累計修課排行</span><span class="gallery-count" aria-hidden="true">1 / 3</span></div>
+    <div class="gallery-stage">
+      <a class="gallery-slide" id="unicourse-shot-1" href="https://unicourse.observe.tw/" target="_blank" rel="noopener" data-label="跨校查課與累計修課排行" aria-label="UniCourse 查課 · 跨校查課與累計修課排行">
+        <img src="/assets/shot-unicourse.avif?v=1850b4bd5dd2" alt="UniCourse 查課：跨校查課與累計修課排行截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <a class="gallery-slide" id="unicourse-shot-2" href="https://unicourse.observe.tw/courses/15051" target="_blank" rel="noopener" data-label="課程歷年修課人數" aria-label="UniCourse 查課 · 課程歷年修課人數" hidden>
+        <img data-src="/assets/shot-unicourse-course.avif?v=9af7664e896e" alt="UniCourse 查課：課程歷年修課人數截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <a class="gallery-slide" id="unicourse-shot-3" href="https://unicourse.observe.tw/landscape" target="_blank" rel="noopener" data-label="大專校院課程網站總覽" aria-label="UniCourse 查課 · 大專校院課程網站總覽" hidden>
+        <img data-src="/assets/shot-unicourse-landscape.avif?v=80ffbf10bee7" alt="UniCourse 查課：大專校院課程網站總覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <div class="gallery-controls" hidden>
+        <button type="button" class="gallery-arrow gallery-prev" aria-label="上一張截圖">‹</button>
+        <button type="button" class="gallery-arrow gallery-next" aria-label="下一張截圖">›</button>
+        <div class="gallery-dots" role="group" aria-label="選擇截圖">
+          <button type="button" data-slide="0" aria-controls="unicourse-shot-1" aria-label="1. 跨校查課與累計修課排行" aria-pressed="true"><span></span></button>
+          <button type="button" data-slide="1" aria-controls="unicourse-shot-2" aria-label="2. 課程歷年修課人數" aria-pressed="false"><span></span></button>
+          <button type="button" data-slide="2" aria-controls="unicourse-shot-3" aria-label="3. 大專校院課程網站總覽" aria-pressed="false"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <span class="gallery-status sr-only" aria-live="polite" aria-atomic="true"></span>
+  </div>
+  <!-- /gallery:unicourse -->
+</section>
+
+<section class="site" id="mayor2026" data-tags="politics social civic">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/mayor2026-logo.svg" alt="2026 市長官方來源觀測站 logo" width="56" height="56">
@@ -1008,7 +1063,111 @@
   <!-- /gallery:mayor2026 -->
 </section>
 
-<section class="site" id="plaud" data-tags="ai lifelog selfhost">
+<section class="site flip" id="tally" data-tags="politics news civic">
+  <div class="info">
+    <div class="site-head">
+      <img class="logo" src="assets/tally-logo.svg" alt="開票畫面觀測站 logo" width="56" height="56">
+      <div class="site-head-text">
+        <span class="domain"><span class="dot"></span>tally.observe.tw</span>
+        <h2>開票畫面觀測站</h2>
+      </div>
+    </div>
+    <p class="sub">同一時間，各台開票畫面報了多少票</p>
+    <div class="tags"><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="civic">公民科技</button></div>
+    <p class="desc">
+      把<b>電視台開票直播與中選會報票畫面上顯示的票數</b>依畫面時鐘對齊，比較同一時間各來源報了多少、差多少，每一筆都能點回原始影片。2026 開票夜即時採集各縣市首長票數；2022 的十個直播回放以 OCR 擷取後再複核。畫面票數不是官方結果，也不用來推定舞弊。
+    </p>
+    <ul class="feats">
+      <li><b>即時開票對照</b> — 各台回報的票數範圍、中位數與最新畫面時間</li>
+      <li><b>臺灣選舉地圖</b> — 縣市長、議員與公投，從縣市點到村里查歷屆正式得票</li>
+      <li><b>2022 開票回放</b> — 各頻道依自己的畫面時鐘出點，圓點可回查截圖與影片時間</li>
+    </ul>
+    <div class="links">
+      <a class="visit" href="https://tally.observe.tw" target="_blank" rel="noopener">前往網站 ↗</a>
+      <a class="repo" href="https://github.com/skyhong2002/tally.observe.tw" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>skyhong2002/tally.observe.tw</a>
+    </div>
+  </div>
+  <!-- gallery:tally -->
+  <div class="shot gallery" role="region" aria-roledescription="圖片輪播" aria-label="開票畫面觀測站 功能截圖">
+    <div class="shot-bar"><i></i><i></i><i></i><span class="gallery-label">六都市長即時開票對照</span><span class="gallery-count" aria-hidden="true">1 / 3</span></div>
+    <div class="gallery-stage">
+      <a class="gallery-slide" id="tally-shot-1" href="https://tally.observe.tw/" target="_blank" rel="noopener" data-label="六都市長即時開票對照" aria-label="開票畫面觀測站 · 六都市長即時開票對照">
+        <img src="/assets/shot-tally.avif?v=42dcc0183bf9" alt="開票畫面觀測站：六都市長即時開票對照截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <a class="gallery-slide" id="tally-shot-2" href="https://tally.observe.tw/?map=mayor#election-map" target="_blank" rel="noopener" data-label="臺灣選舉地圖" aria-label="開票畫面觀測站 · 臺灣選舉地圖" hidden>
+        <img data-src="/assets/shot-tally-map.avif?v=f45c22faf794" alt="開票畫面觀測站：臺灣選舉地圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <a class="gallery-slide" id="tally-shot-3" href="https://tally.observe.tw/status.html?year=2022" target="_blank" rel="noopener" data-label="2022 各頻道開票走勢" aria-label="開票畫面觀測站 · 2022 各頻道開票走勢" hidden>
+        <img data-src="/assets/shot-tally-replay.avif?v=9091e2069587" alt="開票畫面觀測站：2022 各頻道開票走勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <div class="gallery-controls" hidden>
+        <button type="button" class="gallery-arrow gallery-prev" aria-label="上一張截圖">‹</button>
+        <button type="button" class="gallery-arrow gallery-next" aria-label="下一張截圖">›</button>
+        <div class="gallery-dots" role="group" aria-label="選擇截圖">
+          <button type="button" data-slide="0" aria-controls="tally-shot-1" aria-label="1. 六都市長即時開票對照" aria-pressed="true"><span></span></button>
+          <button type="button" data-slide="1" aria-controls="tally-shot-2" aria-label="2. 臺灣選舉地圖" aria-pressed="false"><span></span></button>
+          <button type="button" data-slide="2" aria-controls="tally-shot-3" aria-label="3. 2022 各頻道開票走勢" aria-pressed="false"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <span class="gallery-status sr-only" aria-live="polite" aria-atomic="true"></span>
+  </div>
+  <!-- /gallery:tally -->
+</section>
+
+<section class="site" id="puma-academic" data-tags="politics campus civic">
+  <div class="info">
+    <div class="site-head">
+      <img class="logo" src="assets/puma-academic-logo.png" alt="沈伯洋學界後援會署名地圖 logo" width="56" height="56">
+      <div class="site-head-text">
+        <span class="domain"><span class="dot"></span>puma-academic.observe.tw</span>
+        <h2>沈伯洋學界後援會署名地圖</h2>
+      </div>
+    </div>
+    <p class="sub">把學界公開署名整理成可搜尋的地圖名錄</p>
+    <div class="tags"><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="campus">校園</button><button type="button" data-tag="civic">公民科技</button></div>
+    <p class="desc">
+      把沈伯洋學界後援會的<b>公開署名</b>整理成可以按姓名、學校或系所查找的名錄，並依查證過的校區與系館位置標上地圖。人物頁附研究關鍵字、相關研究者與公開來源，每筆署名也有留言板。與 Caro Shih 合作的獨立粉絲專案，原始名單由後援會維護。
+    </p>
+    <ul class="feats">
+      <li><b>校區與系館地圖</b> — 臺灣、離島到海外機構，放大可看到查證過的系館點位</li>
+      <li><b>姓名、學校與系所搜尋</b> — 一次找出相關系所、機構與署名者</li>
+      <li><b>研究關鍵字與相關研究者</b> — 以共同主題串起署名者，並列出可核對的公開來源</li>
+    </ul>
+    <div class="links">
+      <a class="visit" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener">前往網站 ↗</a>
+      <a class="repo" href="https://github.com/skyhong2002/puma-academic-map" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>skyhong2002/puma-academic-map</a>
+    </div>
+  </div>
+  <!-- gallery:puma-academic -->
+  <div class="shot gallery" role="region" aria-roledescription="圖片輪播" aria-label="沈伯洋學界後援會署名地圖 功能截圖">
+    <div class="shot-bar"><i></i><i></i><i></i><span class="gallery-label">署名分布地圖</span><span class="gallery-count" aria-hidden="true">1 / 3</span></div>
+    <div class="gallery-stage">
+      <a class="gallery-slide" id="puma-academic-shot-1" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" data-label="署名分布地圖" aria-label="沈伯洋學界後援會署名地圖 · 署名分布地圖">
+        <img src="/assets/shot-puma-academic.avif?v=3d513fe6800f" alt="沈伯洋學界後援會署名地圖：署名分布地圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <a class="gallery-slide" id="puma-academic-shot-2" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" data-label="校區署名名錄" aria-label="沈伯洋學界後援會署名地圖 · 校區署名名錄" hidden>
+        <img data-src="/assets/shot-puma-academic-campus.avif?v=849eb5ecaf94" alt="沈伯洋學界後援會署名地圖：校區署名名錄截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <a class="gallery-slide" id="puma-academic-shot-3" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" data-label="系館點位與署名者" aria-label="沈伯洋學界後援會署名地圖 · 系館點位與署名者" hidden>
+        <img data-src="/assets/shot-puma-academic-dept.avif?v=620c47fd92e7" alt="沈伯洋學界後援會署名地圖：系館點位與署名者截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+      </a>
+      <div class="gallery-controls" hidden>
+        <button type="button" class="gallery-arrow gallery-prev" aria-label="上一張截圖">‹</button>
+        <button type="button" class="gallery-arrow gallery-next" aria-label="下一張截圖">›</button>
+        <div class="gallery-dots" role="group" aria-label="選擇截圖">
+          <button type="button" data-slide="0" aria-controls="puma-academic-shot-1" aria-label="1. 署名分布地圖" aria-pressed="true"><span></span></button>
+          <button type="button" data-slide="1" aria-controls="puma-academic-shot-2" aria-label="2. 校區署名名錄" aria-pressed="false"><span></span></button>
+          <button type="button" data-slide="2" aria-controls="puma-academic-shot-3" aria-label="3. 系館點位與署名者" aria-pressed="false"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <span class="gallery-status sr-only" aria-live="polite" aria-atomic="true"></span>
+  </div>
+  <!-- /gallery:puma-academic -->
+</section>
+
+<section class="site flip" id="plaud" data-tags="ai lifelog selfhost">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/localplaud-logo.svg" alt="localplaud logo" width="56" height="56">
@@ -1066,7 +1225,7 @@
   <p>不在 observe.tw 底下，但同樣是最近在做的東西。</p>
 </section>
 
-<section class="site flip" id="pocketlog" data-tags="ai lifelog selfhost">
+<section class="site" id="pocketlog" data-tags="ai lifelog selfhost">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/pocketlog-logo.svg" alt="PocketLog logo" width="56" height="56">
@@ -1119,7 +1278,7 @@
   <!-- /gallery:pocketlog -->
 </section>
 
-<section class="site" id="afterimage" data-tags="lifelog">
+<section class="site flip" id="afterimage" data-tags="lifelog">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/afterimage-logo.svg" alt="AfterImage logo" width="56" height="56">
@@ -1171,7 +1330,7 @@
   <!-- /gallery:afterimage -->
 </section>
 
-<section class="site flip" id="blog" data-tags="blog lifelog selfhost">
+<section class="site" id="blog" data-tags="blog lifelog selfhost">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/blog-logo.png" alt="Skychopath. logo" width="56" height="56">
@@ -1223,7 +1382,7 @@
   <!-- /gallery:blog -->
 </section>
 
-<section class="site" id="weave" data-tags="meeting ai">
+<section class="site flip" id="weave" data-tags="meeting ai">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/weave-logo.svg" alt="Weave In logo" width="56" height="56">
@@ -1275,7 +1434,7 @@
   <!-- /gallery:weave -->
 </section>
 
-<section class="site flip" id="infovore" data-tags="lifelog">
+<section class="site" id="infovore" data-tags="lifelog">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/infovore-logo.png" alt="infovore logo" width="56" height="56">
@@ -1327,7 +1486,7 @@
   <!-- /gallery:infovore -->
 </section>
 
-<section class="site" id="status" data-tags="selfhost">
+<section class="site flip" id="status" data-tags="selfhost">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/status-logo.svg" alt="Sky Status logo" width="56" height="56">
@@ -1379,7 +1538,7 @@
   <!-- /gallery:status -->
 </section>
 
-<section class="site flip" id="harpscore" data-tags="ai harmonica">
+<section class="site" id="harpscore" data-tags="ai harmonica">
   <div class="info">
     <div class="site-head">
       <img class="logo" src="assets/harpscore-logo.svg" alt="HarpScore logo" width="56" height="56">

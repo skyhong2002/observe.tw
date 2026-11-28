@@ -228,4 +228,37 @@ export const EN = {
     ],
     label: { subject: 'Harmonica arranging and numbered notation', cadence: 'As arranging experience grows', outputs: ['Web', 'Skill', 'MuseScore'] },
   },
+  tally: {
+    name: 'Election Tally Observatory',
+    sub: 'What each broadcast showed on screen, at the same moment',
+    desc: 'Aligns the <b>vote counts shown on TV election-night broadcasts and Central Election Commission feeds</b> by their on-screen clocks, comparing what each source reported at the same time, with every figure linking back to the original video. On the 2026 election night it captures city and county leadership tallies live; ten 2022 broadcast replays were extracted with OCR and then reviewed. On-screen counts are not official results and are not used to infer fraud.',
+    feats: [
+      ['Live tally comparison', 'the range, median and latest on-screen time reported by each channel'],
+      ['Taiwan election map', 'mayors, councils and referendums, from county down to village with past official results'],
+      ['2022 replays', 'each channel plotted on its own on-screen clock, with dots linking back to frames and video timestamps'],
+    ],
+    label: { subject: 'Vote counts shown on broadcasters\' and CEC tally screens', cadence: 'Every 5 seconds on election night', outputs: ['Web', 'JSON'] },
+  },
+  'puma-academic': {
+    name: 'Puma Shen Academic Supporters Map',
+    sub: 'Public academic endorsements as a searchable map and directory',
+    desc: 'Turns the <b>public endorsements</b> of the academic support group for Puma Shen into a directory searchable by name, university or department, placed on the map at verified campuses and department buildings. Profiles show research keywords, related researchers and public sources, and every signature has a comment board. An independent fan project made with Caro Shih; the support group maintains the original list.',
+    feats: [
+      ['Campus and building map', 'Taiwan, outlying islands and overseas institutions, zooming in to verified department buildings'],
+      ['Name, university and department search', 'related departments, institutions and signatories in one search'],
+      ['Research keywords and related researchers', 'signatories linked by shared topics, with verifiable public sources'],
+    ],
+    label: { subject: 'Public signatures of an academic support group', cadence: 'Follows the original list', outputs: ['Web', 'JSON'] },
+  },
+  unicourse: {
+    name: 'UniCourse',
+    sub: 'Search courses across universities, with ten years of enrollment',
+    desc: '<b>Cross-university course search</b> for Taiwan: look up courses by title, instructor or course code, and compare sections, capacity and enrollment history across schools. It covers 147 institutions with offerings since 2015, gathers outside discussions and on-site reviews on each course page, and maps every university\'s course search, registration and third-party tools.',
+    feats: [
+      ['Cross-university search', 'title, instructor, code and department in one search, defaulting to the latest term'],
+      ['Enrollment history', 'enrollment and capacity for each term of a course, plus cumulative rankings'],
+      ['Course website landscape', 'a directory of course search and registration sites across Taiwan, with their status'],
+    ],
+    label: { subject: 'Course offerings from universities across Taiwan', cadence: 'As each school\'s data is imported', outputs: ['Web', 'API'] },
+  },
 };

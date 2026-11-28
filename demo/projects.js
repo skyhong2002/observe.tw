@@ -953,5 +953,139 @@ export const PROJECTS = [
         "MuseScore"
       ]
     }
+  },
+  {
+    "id": "tally",
+    "tags": [
+      "politics",
+      "news",
+      "civic"
+    ],
+    "name": "開票畫面觀測站",
+    "domain": "tally.observe.tw",
+    "private": false,
+    "logo": "assets/tally-logo.svg",
+    "boxed": false,
+    "sub": "同一時間，各台開票畫面報了多少票",
+    "desc": "把<b>電視台開票直播與中選會報票畫面上顯示的票數</b>依畫面時鐘對齊，比較同一時間各來源報了多少、差多少，每一筆都能點回原始影片。2026 開票夜即時採集各縣市首長票數；2022 的十個直播回放以 OCR 擷取後再複核。畫面票數不是官方結果，也不用來推定舞弊。",
+    "feats": [
+      [
+        "即時開票對照",
+        "各台回報的票數範圍、中位數與最新畫面時間"
+      ],
+      [
+        "臺灣選舉地圖",
+        "縣市長、議員與公投，從縣市點到村里查歷屆正式得票"
+      ],
+      [
+        "2022 開票回放",
+        "各頻道依自己的畫面時鐘出點，圓點可回查截圖與影片時間"
+      ]
+    ],
+    "url": "https://tally.observe.tw",
+    "visit": "前往網站",
+    "repo": "skyhong2002/tally.observe.tw",
+    "repoUrl": "https://github.com/skyhong2002/tally.observe.tw",
+    "shot": "shot-tally.avif",
+    "shotWidth": 1600,
+    "ph": null,
+    "label": {
+      "since": "2026-11",
+      "subject": "電視台與中選會開票畫面上的票數",
+      "cadence": "開票夜每 5 秒取樣",
+      "outputs": [
+        "網站",
+        "JSON"
+      ]
+    }
+  },
+  {
+    "id": "puma-academic",
+    "tags": [
+      "politics",
+      "campus",
+      "civic"
+    ],
+    "name": "沈伯洋學界後援會署名地圖",
+    "domain": "puma-academic.observe.tw",
+    "private": false,
+    "logo": "assets/puma-academic-logo.png",
+    "boxed": false,
+    "sub": "把學界公開署名整理成可搜尋的地圖名錄",
+    "desc": "把沈伯洋學界後援會的<b>公開署名</b>整理成可以按姓名、學校或系所查找的名錄，並依查證過的校區與系館位置標上地圖。人物頁附研究關鍵字、相關研究者與公開來源，每筆署名也有留言板。與 Caro Shih 合作的獨立粉絲專案，原始名單由後援會維護。",
+    "feats": [
+      [
+        "校區與系館地圖",
+        "臺灣、離島到海外機構，放大可看到查證過的系館點位"
+      ],
+      [
+        "姓名、學校與系所搜尋",
+        "一次找出相關系所、機構與署名者"
+      ],
+      [
+        "研究關鍵字與相關研究者",
+        "以共同主題串起署名者，並列出可核對的公開來源"
+      ]
+    ],
+    "url": "https://puma-academic.observe.tw/",
+    "visit": "前往網站",
+    "repo": "skyhong2002/puma-academic-map",
+    "repoUrl": "https://github.com/skyhong2002/puma-academic-map",
+    "shot": "shot-puma-academic.avif",
+    "shotWidth": 1600,
+    "ph": null,
+    "label": {
+      "since": "2026-11",
+      "subject": "學界後援會的公開署名",
+      "cadence": "隨原始名單更新",
+      "outputs": [
+        "網站",
+        "JSON"
+      ]
+    }
+  },
+  {
+    "id": "unicourse",
+    "tags": [
+      "campus",
+      "civic"
+    ],
+    "name": "UniCourse 查課",
+    "domain": "unicourse.observe.tw",
+    "private": false,
+    "logo": "assets/unicourse-logo.svg",
+    "boxed": false,
+    "sub": "跨校查課，看十年修課人數",
+    "desc": "臺灣大專校院的<b>跨校課程搜尋</b>：用課名、教師或課號查課，比較各校開課班次、名額與歷年修課人數。收錄 147 所學校、自 104 學年起的開課資料，課程頁整理外站討論與站內評價；網站總覽另外盤點全臺學校的查課、選課與第三方工具。",
+    "feats": [
+      [
+        "跨校查課",
+        "課名、教師、課號與開課單位一次搜尋，預設最新學期"
+      ],
+      [
+        "歷年修課人數",
+        "同課號各學期的修課人數與名額，以及累計修課排行"
+      ],
+      [
+        "課程網站總覽",
+        "全臺大專校院查課與選課網站的名錄和運作狀態"
+      ]
+    ],
+    "url": "https://unicourse.observe.tw/",
+    "visit": "前往網站",
+    "repo": "UniCourse-TW/UniCourse",
+    "repoUrl": "https://github.com/UniCourse-TW/UniCourse",
+    "shot": "shot-unicourse.avif",
+    "shotWidth": 1600,
+    "ph": null,
+    "label": {
+      "since": "2026-11",
+      "subject": "全臺大專校院的開課資料",
+      "cadence": "隨各校開課資料匯入",
+      "outputs": [
+        "網站",
+        "API"
+      ]
+    }
   }
 ];

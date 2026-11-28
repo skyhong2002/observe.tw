@@ -473,5 +473,83 @@ export const SCREENSHOTS = {
       "width": 1600,
       "date": "2026-11-18"
     }
+  ],
+  "tally": [
+    {
+      "src": "shot-tally.avif",
+      "url": "https://tally.observe.tw/",
+      "label": "六都市長即時開票對照",
+      "en": "Live mayoral tallies across the six special municipalities",
+      "width": 1600,
+      "date": "2026-11-28"
+    },
+    {
+      "src": "shot-tally-map.avif",
+      "url": "https://tally.observe.tw/?map=mayor#election-map",
+      "label": "臺灣選舉地圖",
+      "en": "Taiwan election map",
+      "width": 1600,
+      "date": "2026-11-28"
+    },
+    {
+      "src": "shot-tally-replay.avif",
+      "url": "https://tally.observe.tw/status.html?year=2022",
+      "label": "2022 各頻道開票走勢",
+      "en": "2022 tally trends by channel",
+      "width": 1600,
+      "date": "2026-11-28"
+    }
+  ],
+  "puma-academic": [
+    {
+      "src": "shot-puma-academic.avif",
+      "url": "https://puma-academic.observe.tw/",
+      "label": "署名分布地圖",
+      "en": "Map of signatures",
+      "width": 1600,
+      "date": "2026-11-28"
+    },
+    {
+      "src": "shot-puma-academic-campus.avif",
+      "url": "https://puma-academic.observe.tw/",
+      "label": "校區署名名錄",
+      "en": "Signatories by campus",
+      "width": 1600,
+      "date": "2026-11-28"
+    },
+    {
+      "src": "shot-puma-academic-dept.avif",
+      "url": "https://puma-academic.observe.tw/",
+      "label": "系館點位與署名者",
+      "en": "Department buildings and signatories",
+      "width": 1600,
+      "date": "2026-11-28"
+    }
+  ],
+  "unicourse": [
+    {
+      "src": "shot-unicourse.avif",
+      "url": "https://unicourse.observe.tw/",
+      "label": "跨校查課與累計修課排行",
+      "en": "Cross-university search and enrollment rankings",
+      "width": 1600,
+      "date": "2026-11-28"
+    },
+    {
+      "src": "shot-unicourse-course.avif",
+      "url": "https://unicourse.observe.tw/courses/15051",
+      "label": "課程歷年修課人數",
+      "en": "Enrollment history of a course",
+      "width": 1600,
+      "date": "2026-11-28"
+    },
+    {
+      "src": "shot-unicourse-landscape.avif",
+      "url": "https://unicourse.observe.tw/landscape",
+      "label": "大專校院課程網站總覽",
+      "en": "Course websites across Taiwan's universities",
+      "width": 1600,
+      "date": "2026-11-28"
+    }
   ]
 };
