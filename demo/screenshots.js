@@ -452,8 +452,8 @@ export const SCREENSHOTS = {
     {
       "src": "shot-harpscore.avif",
       "url": "https://skyhong2002.github.io/harpscore/",
-      "label": "編譜 skill 與實際譜面",
-      "en": "Arranging skill and actual score preview",
+      "label": "MuseScore 外掛與實際譜面",
+      "en": "MuseScore plugin and actual score preview",
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -478,8 +478,8 @@ export const SCREENSHOTS = {
     {
       "src": "shot-tally.avif",
       "url": "https://tally.observe.tw/",
-      "label": "六都市長即時開票對照",
-      "en": "Live mayoral tallies across the six special municipalities",
+      "label": "六都市長開票結果對照",
+      "en": "Mayoral results across the six special municipalities",
       "width": 1600,
       "date": "2026-12-04"
     },

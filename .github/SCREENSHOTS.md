@@ -62,10 +62,10 @@ MyZilla：在暫存 checkout `12a0aaa5dfc730d049aaeea8fe791586a63d0978`（仍是
 | status | 各服務可用性歷史 | https://status.skyhong.tw/#products | 1600 × 1000 | 2026-12-04 |
 | status | 憑證與網域到期監看 | https://status.skyhong.tw/#certificates | 1600 × 1000 | 2026-12-04 |
 
-| harpscore | 編譜 skill 與實際譜面 | https://skyhong2002.github.io/harpscore/ | 1600 × 1000 | 2026-12-04 |
+| harpscore | MuseScore 外掛與實際譜面 | https://skyhong2002.github.io/harpscore/ | 1600 × 1000 | 2026-12-04 |
 | harpscore | 曲目版本與可編輯樂譜 | https://skyhong2002.github.io/harpscore/pieces/ | 1600 × 1000 | 2026-12-04 |
 | harpscore | 編制與交付需求產生器 | https://skyhong2002.github.io/harpscore/brief/ | 1600 × 1000 | 2026-12-04 |
-| tally | 六都市長即時開票對照 | https://tally.observe.tw/ | 1600 × 1000 | 2026-12-04 |
+| tally | 六都市長開票結果對照 | https://tally.observe.tw/ | 1600 × 1000 | 2026-12-04 |
 | tally | 臺灣選舉地圖 | https://tally.observe.tw/?map=mayor#election-map | 1600 × 1000 | 2026-12-04 |
 | tally | 2022 各頻道開票走勢 | https://tally.observe.tw/status.html?year=2022 | 1600 × 1000 | 2026-12-04 |
 | puma-academic | 署名分布地圖 | https://puma-academic.observe.tw/ | 1600 × 1000 | 2026-12-04 |
