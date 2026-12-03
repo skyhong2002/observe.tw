@@ -7,7 +7,7 @@ export const SCREENSHOTS = {
       "label": "新聞焦點與熱門關鍵字",
       "en": "News highlights and trending keywords",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-tag-event.avif",
@@ -15,7 +15,7 @@ export const SCREENSHOTS = {
       "label": "同題不同標與事件脈絡",
       "en": "Headlines and event context",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-tag-relations.avif",
@@ -23,7 +23,7 @@ export const SCREENSHOTS = {
       "label": "媒體報導關係",
       "en": "Connections between news outlets",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "youtube": [
@@ -33,7 +33,7 @@ export const SCREENSHOTS = {
       "label": "熱門關鍵字與頻道動態",
       "en": "Trending keywords and channel activity",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-youtube-live.avif",
@@ -41,7 +41,7 @@ export const SCREENSHOTS = {
       "label": "直播熱度排行",
       "en": "Live streams and audience rankings",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-youtube-topics.avif",
@@ -49,7 +49,7 @@ export const SCREENSHOTS = {
       "label": "每日議題與各台觀點",
       "en": "Daily topics across channels",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "blogs": [
@@ -59,7 +59,7 @@ export const SCREENSHOTS = {
       "label": "共同話題與部落格引用",
       "en": "Shared topics and blog references",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-blogs-mentions.avif",
@@ -67,7 +67,7 @@ export const SCREENSHOTS = {
       "label": "文章中的引用段落",
       "en": "References in the original text",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-blogs-relations.avif",
@@ -75,7 +75,7 @@ export const SCREENSHOTS = {
       "label": "部落格引用關係圖",
       "en": "Blog reference network",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "rep0rter": [
@@ -85,7 +85,7 @@ export const SCREENSHOTS = {
       "label": "多語社群報導",
       "en": "Multilingual community reporting",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-rep0rter-story.avif",
@@ -93,7 +93,7 @@ export const SCREENSHOTS = {
       "label": "報導與原始來源",
       "en": "Stories with original sources",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-rep0rter.avif",
@@ -101,7 +101,7 @@ export const SCREENSHOTS = {
       "label": "英文社群報導",
       "en": "Community news in English",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "site": [
@@ -111,7 +111,7 @@ export const SCREENSHOTS = {
       "label": "網站流量排行與月份比較",
       "en": "Website traffic and monthly comparisons",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-site-tags.avif",
@@ -119,7 +119,7 @@ export const SCREENSHOTS = {
       "label": "標籤流量概況",
       "en": "Traffic by topic",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-site-tech.avif",
@@ -127,7 +127,7 @@ export const SCREENSHOTS = {
       "label": "網站技術分布",
       "en": "Website technology landscape",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "urtube": [
@@ -137,7 +137,7 @@ export const SCREENSHOTS = {
       "label": "公開成員的觀看回顧",
       "en": "A public member’s viewing recap",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-urtube-insights.avif",
@@ -145,7 +145,7 @@ export const SCREENSHOTS = {
       "label": "觀看節奏與注意力趨勢",
       "en": "Viewing patterns and attention trends",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-urtube.avif",
@@ -153,7 +153,7 @@ export const SCREENSHOTS = {
       "label": "私人觀看回顧介紹",
       "en": "Introducing a private viewing archive",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "myzilla": [
@@ -163,7 +163,7 @@ export const SCREENSHOTS = {
       "label": "收藏、網摘與個人入口",
       "en": "Bookmarks, clippings and a personal portal",
       "width": 1600,
-      "date": "2026-11-17",
+      "date": "2026-12-04",
       "source": "MyZilla 12a0aaa5 · isolated synthetic fixture · home"
     },
     {
@@ -172,7 +172,7 @@ export const SCREENSHOTS = {
       "label": "瀏覽回顧與停留時間",
       "en": "Browsing history and time spent",
       "width": 1600,
-      "date": "2026-11-17",
+      "date": "2026-12-04",
       "source": "MyZilla 12a0aaa5 · isolated synthetic fixture · overview"
     },
     {
@@ -181,7 +181,7 @@ export const SCREENSHOTS = {
       "label": "主題選集與推薦理由",
       "en": "Curated collections with personal notes",
       "width": 1600,
-      "date": "2026-11-17",
+      "date": "2026-12-04",
       "source": "MyZilla 12a0aaa5 · isolated synthetic fixture · collections"
     }
   ],
@@ -192,7 +192,7 @@ export const SCREENSHOTS = {
       "label": "口琴圈動態與活動",
       "en": "Harmonica community updates and events",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-harmonica-events.avif",
@@ -200,7 +200,7 @@ export const SCREENSHOTS = {
       "label": "全球口琴活動",
       "en": "Harmonica events worldwide",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-harmonica-scores.avif",
@@ -208,7 +208,7 @@ export const SCREENSHOTS = {
       "label": "比賽曲目與樂譜索引",
       "en": "Competition repertoire and sheet music",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "chumei": [
@@ -218,7 +218,7 @@ export const SCREENSHOTS = {
       "label": "校園公開貼文河道",
       "en": "Public campus updates",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-chumei-calendar.avif",
@@ -226,7 +226,7 @@ export const SCREENSHOTS = {
       "label": "兩校活動日曆",
       "en": "A shared campus event calendar",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-chumei-events.avif",
@@ -234,7 +234,7 @@ export const SCREENSHOTS = {
       "label": "活動時間與地點",
       "en": "Campus events, times and venues",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "mayor2026": [
@@ -244,7 +244,7 @@ export const SCREENSHOTS = {
       "label": "候選人官方發文時間軸",
       "en": "Official candidate posts in one timeline",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-mayor2026-spectrum.avif",
@@ -252,7 +252,7 @@ export const SCREENSHOTS = {
       "label": "候選人議題光譜",
       "en": "Candidates’ issue spectrum",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-mayor2026-compare.avif",
@@ -260,7 +260,7 @@ export const SCREENSHOTS = {
       "label": "同縣市候選人政見比較",
       "en": "Compare policies within a city",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "plaud": [
@@ -270,7 +270,7 @@ export const SCREENSHOTS = {
       "label": "錄音檔案庫",
       "en": "Recording library",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-plaud-recording.avif",
@@ -278,7 +278,7 @@ export const SCREENSHOTS = {
       "label": "錄音摘要與行動項目",
       "en": "Recording summaries and action items",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-plaud-transcript.avif",
@@ -286,7 +286,7 @@ export const SCREENSHOTS = {
       "label": "講者分離與逐字稿",
       "en": "Speaker labels and transcripts",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "pocketlog": [
@@ -296,8 +296,8 @@ export const SCREENSHOTS = {
       "label": "每日活動卡片",
       "en": "Daily activity cards",
       "width": 1600,
-      "date": "2026-11-17",
-      "source": "PocketLog 08e23efb · isolated synthetic journal · timeline"
+      "date": "2026-12-04",
+      "source": "PocketLog f28746bd · isolated synthetic journal · timeline"
     },
     {
       "src": "shot-pocketlog-sources.avif",
@@ -305,8 +305,8 @@ export const SCREENSHOTS = {
       "label": "活動來源與脈絡",
       "en": "Activity sources and context",
       "width": 1600,
-      "date": "2026-11-17",
-      "source": "PocketLog 08e23efb · isolated synthetic journal · sources"
+      "date": "2026-12-04",
+      "source": "PocketLog f28746bd · isolated synthetic journal · sources"
     },
     {
       "src": "shot-pocketlog-inspector.avif",
@@ -314,8 +314,8 @@ export const SCREENSHOTS = {
       "label": "活動細節與分類",
       "en": "Activity details and categories",
       "width": 1600,
-      "date": "2026-11-17",
-      "source": "PocketLog 08e23efb · isolated synthetic journal · inspector"
+      "date": "2026-12-04",
+      "source": "PocketLog f28746bd · isolated synthetic journal · inspector"
     }
   ],
   "afterimage": [
@@ -325,7 +325,7 @@ export const SCREENSHOTS = {
       "label": "桌布視覺畫廊",
       "en": "A visual wallpaper gallery",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-afterimage-work.avif",
@@ -333,7 +333,7 @@ export const SCREENSHOTS = {
       "label": "依作品瀏覽視覺收藏",
       "en": "Explore wallpapers by work",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-afterimage-detail.avif",
@@ -341,7 +341,7 @@ export const SCREENSHOTS = {
       "label": "畫面細節與延伸聯想",
       "en": "Image details and visual associations",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "blog": [
@@ -351,7 +351,7 @@ export const SCREENSHOTS = {
       "label": "個人部落格首頁",
       "en": "Personal blog homepage",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-blog-articles.avif",
@@ -359,7 +359,7 @@ export const SCREENSHOTS = {
       "label": "長文與專案紀錄",
       "en": "Essays and project notes",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-blog-now.avif",
@@ -367,7 +367,7 @@ export const SCREENSHOTS = {
       "label": "現在正在做的事",
       "en": "What I’m working on now",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "weave": [
@@ -377,7 +377,7 @@ export const SCREENSHOTS = {
       "label": "會議入口與產品介紹",
       "en": "Meeting entry and product overview",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-weave-agents.avif",
@@ -385,7 +385,7 @@ export const SCREENSHOTS = {
       "label": "Omni、Muse 與 Codex 分工介紹",
       "en": "Meet Omni, Muse and Codex",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-weave-whiteboard.avif",
@@ -393,7 +393,7 @@ export const SCREENSHOTS = {
       "label": "共享白板操作示意",
       "en": "Shared whiteboard demonstration",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "infovore": [
@@ -403,7 +403,7 @@ export const SCREENSHOTS = {
       "label": "跨平台生活概覽",
       "en": "Life across platforms",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-infovore-time.avif",
@@ -411,7 +411,7 @@ export const SCREENSHOTS = {
       "label": "時間分布與年度回顧",
       "en": "Time distribution and yearly reviews",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-infovore-now.avif",
@@ -419,7 +419,7 @@ export const SCREENSHOTS = {
       "label": "正在進行的作品",
       "en": "Works in progress",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "status": [
@@ -429,7 +429,7 @@ export const SCREENSHOTS = {
       "label": "自架服務即時狀態",
       "en": "Live status of self-hosted services",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-status-products.avif",
@@ -437,7 +437,7 @@ export const SCREENSHOTS = {
       "label": "各服務可用性歷史",
       "en": "Availability history by service",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-status-certificates.avif",
@@ -445,7 +445,7 @@ export const SCREENSHOTS = {
       "label": "憑證與網域到期監看",
       "en": "Certificate and domain expiration",
       "width": 1600,
-      "date": "2026-11-17"
+      "date": "2026-12-04"
     }
   ],
   "harpscore": [
@@ -455,7 +455,7 @@ export const SCREENSHOTS = {
       "label": "編譜 skill 與實際譜面",
       "en": "Arranging skill and actual score preview",
       "width": 1600,
-      "date": "2026-11-18"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-harpscore-pieces.avif",
@@ -463,7 +463,7 @@ export const SCREENSHOTS = {
       "label": "曲目版本與可編輯樂譜",
       "en": "Score editions and editable files",
       "width": 1600,
-      "date": "2026-11-18"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-harpscore-brief.avif",
@@ -471,7 +471,7 @@ export const SCREENSHOTS = {
       "label": "編制與交付需求產生器",
       "en": "Build an arranging brief",
       "width": 1600,
-      "date": "2026-11-18"
+      "date": "2026-12-04"
     }
   ],
   "tally": [
@@ -481,7 +481,7 @@ export const SCREENSHOTS = {
       "label": "六都市長即時開票對照",
       "en": "Live mayoral tallies across the six special municipalities",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-tally-map.avif",
@@ -489,7 +489,7 @@ export const SCREENSHOTS = {
       "label": "臺灣選舉地圖",
       "en": "Taiwan election map",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-tally-replay.avif",
@@ -497,7 +497,7 @@ export const SCREENSHOTS = {
       "label": "2022 各頻道開票走勢",
       "en": "2022 tally trends by channel",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     }
   ],
   "puma-academic": [
@@ -507,7 +507,7 @@ export const SCREENSHOTS = {
       "label": "署名分布地圖",
       "en": "Map of signatures",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-puma-academic-campus.avif",
@@ -515,7 +515,7 @@ export const SCREENSHOTS = {
       "label": "校區署名名錄",
       "en": "Signatories by campus",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-puma-academic-dept.avif",
@@ -523,7 +523,7 @@ export const SCREENSHOTS = {
       "label": "系館點位與署名者",
       "en": "Department buildings and signatories",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     }
   ],
   "unicourse": [
@@ -533,7 +533,7 @@ export const SCREENSHOTS = {
       "label": "跨校查課與累計修課排行",
       "en": "Cross-university search and enrollment rankings",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-unicourse-course.avif",
@@ -541,7 +541,7 @@ export const SCREENSHOTS = {
       "label": "課程歷年修課人數",
       "en": "Enrollment history of a course",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     },
     {
       "src": "shot-unicourse-landscape.avif",
@@ -549,7 +549,7 @@ export const SCREENSHOTS = {
       "label": "大專校院課程網站總覽",
       "en": "Course websites across Taiwan's universities",
       "width": 1600,
-      "date": "2026-11-28"
+      "date": "2026-12-04"
     }
   ]
 };
