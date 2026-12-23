@@ -51,7 +51,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 285
-    ,"pulse": { "url": "https://harmonica.observe.tw/api/v1/catalog", "label": "則口琴貼文", "pick": (b) => JSON.parse(b).stats.posts }
+    ,"pulse": { "url": "https://harmonica.observe.tw/api/v1/catalog", "label": "則口琴貼文 · 累計收錄", "pick": (b) => JSON.parse(b).stats.posts }
   },
   {
     "id": "chumei",
@@ -101,7 +101,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 411
-    ,"pulse": { "url": "https://chumei.observe.tw/api/events.json", "label": "場校園活動", "pick": (b) => JSON.parse(b).events.length }
+    ,"pulse": { "url": "https://chumei.observe.tw/api/events.json", "label": "場校園活動 · 累計收錄", "pick": (b) => JSON.parse(b).events.length }
   },
   {
     "id": "mayor2026",
@@ -150,7 +150,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 77
-    ,"pulse": { "url": "https://mayor2026.observe.tw/api/status.json", "label": "則候選人發文", "pick": (b) => JSON.parse(b).metrics.totalPosts }
+    ,"pulse": { "url": "https://mayor2026.observe.tw/api/status.json", "label": "則候選人發文 · 累計收錄", "pick": (b) => JSON.parse(b).metrics.totalPosts }
   },
   {
     "id": "tag",
@@ -298,7 +298,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 262
-    ,"pulse": { "url": "https://weblog.tw/", "label": "篇部落格文章", "pick": (b) => Number(b.replace(/<[^>]*>/g, ' ').match(/已收錄\s*(\d+)\s*篇文章/)[1]) }
+    ,"pulse": { "url": "https://weblog.tw/", "label": "篇部落格文章 · 累計收錄", "pick": (b) => Number(b.replace(/<[^>]*>/g, ' ').match(/已收錄\s*(\d+)\s*篇文章/)[1]) }
   },
   {
     "id": "rep0rter",
@@ -833,7 +833,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 60
-    ,"pulse": { "url": "https://status.skyhong.tw/metrics", "label": "個公開服務正常", "pick": (b) => (b.match(/^sky_up\{kind="target"[^}]*\} 1$/gm) || []).length }
+    ,"pulse": { "url": "https://status.skyhong.tw/metrics", "label": "個公開服務正常運作", "pick": (b) => (b.match(/^sky_up\{kind="target"[^}]*\} 1$/gm) || []).length }
   },
   {
     "id": "pocketlog",

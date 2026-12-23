@@ -1,6 +1,7 @@
 // Representative screenshots of actual pages. Labels are shared by both homepages.
-// Phone crops use a CSS transform origin (focus [x%, y%], default [20, 0])
-// and scale (zoom, default 1.7). The viewer uses the original screenshot.
+// The page shows a readable part of each one: [x, y, width] in source pixels,
+// always 16:10, "wide" on larger screens and "phone" on phones. Pick edges that
+// fall in empty space and keep a heading in view. The viewer shows the whole image.
 export const SCREENSHOTS = {
   "tag": [
     {
@@ -9,7 +10,8 @@ export const SCREENSHOTS = {
       "label": "新聞焦點與熱門關鍵字",
       "en": "News highlights and trending keywords",
       "interfaceLang": "zh-Hant",
-      "focus": [23, 16],
+      "wide": [160, 0, 1280],
+      "phone": [270, 64, 740],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -19,7 +21,8 @@ export const SCREENSHOTS = {
       "label": "同題不同標與事件脈絡",
       "en": "Headlines and event context",
       "interfaceLang": "zh-Hant",
-      "focus": [22, 12],
+      "wide": [160, 0, 1280],
+      "phone": [168, 66, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -29,7 +32,8 @@ export const SCREENSHOTS = {
       "label": "媒體報導關係",
       "en": "Connections between news outlets",
       "interfaceLang": "zh-Hant",
-      "focus": [33, 78],
+      "wide": [160, 0, 1280],
+      "phone": [160, 140, 1000],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -41,7 +45,8 @@ export const SCREENSHOTS = {
       "label": "熱門關鍵字與頻道動態",
       "en": "Trending keywords and channel activity",
       "interfaceLang": "zh-Hant",
-      "focus": [34, 29],
+      "wide": [220, 0, 1160],
+      "phone": [492, 130, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -51,8 +56,8 @@ export const SCREENSHOTS = {
       "label": "直播熱度排行",
       "en": "Live streams and audience rankings",
       "interfaceLang": "zh-Hant",
-      "focus": [29, 68],
-      "zoom": 1.85,
+      "wide": [220, 0, 1160],
+      "phone": [232, 418, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -62,7 +67,8 @@ export const SCREENSHOTS = {
       "label": "每日議題與各台觀點",
       "en": "Daily topics across channels",
       "interfaceLang": "zh-Hant",
-      "focus": [33, 91],
+      "wide": [220, 0, 1160],
+      "phone": [232, 70, 660],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -74,7 +80,8 @@ export const SCREENSHOTS = {
       "label": "共同話題與部落格引用",
       "en": "Shared topics and blog references",
       "interfaceLang": "zh-Hant",
-      "focus": [51, 17],
+      "wide": [220, 0, 1160],
+      "phone": [424, 60, 684],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -84,8 +91,8 @@ export const SCREENSHOTS = {
       "label": "文章中的引用段落",
       "en": "References in the original text",
       "interfaceLang": "zh-Hant",
-      "focus": [30, 27],
-      "zoom": 1.8,
+      "wide": [220, 0, 1160],
+      "phone": [232, 70, 570],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -95,7 +102,8 @@ export const SCREENSHOTS = {
       "label": "部落格引用關係圖",
       "en": "Blog reference network",
       "interfaceLang": "zh-Hant",
-      "focus": [50, 74],
+      "wide": [220, 0, 1160],
+      "phone": [232, 130, 800],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -107,7 +115,8 @@ export const SCREENSHOTS = {
       "label": "多語社群報導",
       "en": "Multilingual community reporting",
       "interfaceLang": "zh-Hant",
-      "zoom": 2,
+      "wide": [190, 0, 1220],
+      "phone": [192, 0, 740],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -117,8 +126,8 @@ export const SCREENSHOTS = {
       "label": "報導與原始來源",
       "en": "Stories with original sources",
       "interfaceLang": "en",
-      "focus": [38, 47],
-      "zoom": 1.8,
+      "wide": [190, 0, 1220],
+      "phone": [192, 0, 780],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -128,7 +137,8 @@ export const SCREENSHOTS = {
       "label": "英文社群報導",
       "en": "Community news in English",
       "interfaceLang": "en",
-      "zoom": 2,
+      "wide": [190, 0, 1220],
+      "phone": [192, 0, 800],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -140,8 +150,8 @@ export const SCREENSHOTS = {
       "label": "網站流量排行與月份比較",
       "en": "Website traffic and monthly comparisons",
       "interfaceLang": "zh-Hant",
-      "focus": [23, 63],
-      "zoom": 1.8,
+      "wide": [170, 0, 1260],
+      "phone": [176, 66, 740],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -151,7 +161,8 @@ export const SCREENSHOTS = {
       "label": "標籤流量概況",
       "en": "Traffic by topic",
       "interfaceLang": "zh-Hant",
-      "focus": [24, 16],
+      "wide": [170, 0, 1260],
+      "phone": [176, 320, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -161,8 +172,8 @@ export const SCREENSHOTS = {
       "label": "網站技術分布",
       "en": "Website technology landscape",
       "interfaceLang": "zh-Hant",
-      "focus": [23, 68],
-      "zoom": 1.8,
+      "wide": [170, 0, 1260],
+      "phone": [176, 360, 640],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -174,7 +185,8 @@ export const SCREENSHOTS = {
       "label": "公開成員的觀看回顧",
       "en": "A public member’s viewing recap",
       "interfaceLang": "zh-Hant",
-      "focus": [30, 14],
+      "wide": [205, 50, 1200],
+      "phone": [224, 130, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -184,7 +196,8 @@ export const SCREENSHOTS = {
       "label": "觀看節奏與注意力趨勢",
       "en": "Viewing patterns and attention trends",
       "interfaceLang": "zh-Hant",
-      "focus": [30, 66],
+      "wide": [225, 280, 1150],
+      "phone": [224, 356, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -194,8 +207,8 @@ export const SCREENSHOTS = {
       "label": "私人觀看回顧介紹",
       "en": "Introducing a private viewing archive",
       "interfaceLang": "zh-Hant",
-      "focus": [24, 24],
-      "zoom": 2,
+      "wide": [195, 0, 1200],
+      "phone": [216, 190, 585],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -207,8 +220,8 @@ export const SCREENSHOTS = {
       "label": "收藏、網摘與個人入口",
       "en": "Bookmarks, clippings and a personal portal",
       "interfaceLang": "zh-Hant",
-      "focus": [53, 14],
-      "zoom": 2.1,
+      "wide": [195, 0, 1200],
+      "phone": [456, 84, 640],
       "width": 1600,
       "date": "2026-12-04",
       "source": "MyZilla 12a0aaa5 · isolated synthetic fixture · home"
@@ -219,7 +232,8 @@ export const SCREENSHOTS = {
       "label": "瀏覽回顧與停留時間",
       "en": "Browsing history and time spent",
       "interfaceLang": "zh-Hant",
-      "focus": [27, 76],
+      "wide": [195, 0, 1200],
+      "phone": [204, 80, 700],
       "width": 1600,
       "date": "2026-12-04",
       "source": "MyZilla 12a0aaa5 · isolated synthetic fixture · overview"
@@ -230,8 +244,8 @@ export const SCREENSHOTS = {
       "label": "主題選集與推薦理由",
       "en": "Curated collections with personal notes",
       "interfaceLang": "zh-Hant",
-      "focus": [55, 14],
-      "zoom": 2,
+      "wide": [195, 0, 1200],
+      "phone": [456, 90, 640],
       "width": 1600,
       "date": "2026-12-04",
       "source": "MyZilla 12a0aaa5 · isolated synthetic fixture · collections"
@@ -244,8 +258,8 @@ export const SCREENSHOTS = {
       "label": "口琴圈動態與活動",
       "en": "Harmonica community updates and events",
       "interfaceLang": "zh-Hant",
-      "focus": [83, 56],
-      "zoom": 1.75,
+      "wide": [130, 0, 1340],
+      "phone": [136, 66, 720],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -255,8 +269,8 @@ export const SCREENSHOTS = {
       "label": "全球口琴活動",
       "en": "Harmonica events worldwide",
       "interfaceLang": "zh-Hant",
-      "focus": [15, 12],
-      "zoom": 1.85,
+      "wide": [130, 0, 1340],
+      "phone": [136, 76, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -266,7 +280,8 @@ export const SCREENSHOTS = {
       "label": "比賽曲目與樂譜索引",
       "en": "Competition repertoire and sheet music",
       "interfaceLang": "zh-Hant",
-      "focus": [17, 14],
+      "wide": [130, 0, 1340],
+      "phone": [136, 76, 700],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -278,8 +293,8 @@ export const SCREENSHOTS = {
       "label": "校園公開貼文河道",
       "en": "Public campus updates",
       "interfaceLang": "zh-Hant",
-      "focus": [35, 30],
-      "zoom": 1.85,
+      "wide": [0, 0, 1500],
+      "phone": [280, 160, 600],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -289,7 +304,8 @@ export const SCREENSHOTS = {
       "label": "兩校活動日曆",
       "en": "A shared campus event calendar",
       "interfaceLang": "zh-Hant",
-      "focus": [39, 0],
+      "wide": [270, 0, 1330],
+      "phone": [276, 296, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -299,7 +315,8 @@ export const SCREENSHOTS = {
       "label": "活動時間與地點",
       "en": "Campus events, times and venues",
       "interfaceLang": "zh-Hant",
-      "focus": [49, 84],
+      "wide": [330, 0, 1200],
+      "phone": [340, 350, 600],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -311,8 +328,8 @@ export const SCREENSHOTS = {
       "label": "候選人官方發文時間軸",
       "en": "Official candidate posts in one timeline",
       "interfaceLang": "zh-Hant",
-      "focus": [33, 16],
-      "zoom": 2,
+      "wide": [284, 0, 1300],
+      "phone": [288, 250, 702],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -322,8 +339,8 @@ export const SCREENSHOTS = {
       "label": "候選人議題光譜",
       "en": "Candidates’ issue spectrum",
       "interfaceLang": "zh-Hant",
-      "focus": [35, 93],
-      "zoom": 1.9,
+      "wide": [280, 20, 1300],
+      "phone": [284, 474, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -333,7 +350,8 @@ export const SCREENSHOTS = {
       "label": "同縣市候選人政見比較",
       "en": "Compare policies within a city",
       "interfaceLang": "zh-Hant",
-      "focus": [43, 17],
+      "wide": [290, 20, 1290],
+      "phone": [300, 80, 800],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -345,8 +363,8 @@ export const SCREENSHOTS = {
       "label": "錄音檔案庫",
       "en": "Recording library",
       "interfaceLang": "en",
-      "focus": [53, 0],
-      "zoom": 2,
+      "wide": [0, 0, 1400],
+      "phone": [440, 38, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -356,8 +374,8 @@ export const SCREENSHOTS = {
       "label": "錄音摘要與行動項目",
       "en": "Recording summaries and action items",
       "interfaceLang": "en",
-      "focus": [86, 25],
-      "zoom": 1.8,
+      "wide": [600, 70, 1000],
+      "phone": [636, 180, 580],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -367,8 +385,8 @@ export const SCREENSHOTS = {
       "label": "講者分離與逐字稿",
       "en": "Speaker labels and transcripts",
       "interfaceLang": "en",
-      "focus": [86, 13],
-      "zoom": 1.8,
+      "wide": [600, 76, 960],
+      "phone": [636, 84, 560],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -380,8 +398,8 @@ export const SCREENSHOTS = {
       "label": "每日活動卡片",
       "en": "Daily activity cards",
       "interfaceLang": "zh-Hant",
-      "focus": [12, 59],
-      "zoom": 1.9,
+      "wide": [0, 0, 1600],
+      "phone": [0, 0, 800],
       "width": 1600,
       "date": "2026-12-04",
       "source": "PocketLog f28746bd · isolated synthetic journal · timeline"
@@ -392,8 +410,8 @@ export const SCREENSHOTS = {
       "label": "活動來源與脈絡",
       "en": "Activity sources and context",
       "interfaceLang": "zh-Hant",
-      "focus": [11, 53],
-      "zoom": 2.1,
+      "wide": [0, 0, 1600],
+      "phone": [0, 0, 800],
       "width": 1600,
       "date": "2026-12-04",
       "source": "PocketLog f28746bd · isolated synthetic journal · sources"
@@ -404,8 +422,8 @@ export const SCREENSHOTS = {
       "label": "活動細節與分類",
       "en": "Activity details and categories",
       "interfaceLang": "zh-Hant",
-      "focus": [98, 45],
-      "zoom": 1.75,
+      "wide": [108, 0, 1492],
+      "phone": [1160, 216, 440],
       "width": 1600,
       "date": "2026-12-04",
       "source": "PocketLog f28746bd · isolated synthetic journal · inspector"
@@ -418,7 +436,8 @@ export const SCREENSHOTS = {
       "label": "桌布視覺畫廊",
       "en": "A visual wallpaper gallery",
       "interfaceLang": "zh-Hant",
-      "focus": [0, 0],
+      "wide": [0, 0, 1600],
+      "phone": [0, 0, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -428,7 +447,8 @@ export const SCREENSHOTS = {
       "label": "依作品瀏覽視覺收藏",
       "en": "Explore wallpapers by work",
       "interfaceLang": "zh-Hant",
-      "focus": [0, 0],
+      "wide": [0, 0, 1600],
+      "phone": [636, 0, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -438,7 +458,8 @@ export const SCREENSHOTS = {
       "label": "畫面細節與延伸聯想",
       "en": "Image details and visual associations",
       "interfaceLang": "zh-Hant",
-      "focus": [51, 12],
+      "wide": [200, 50, 1200],
+      "phone": [240, 500, 800],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -450,8 +471,8 @@ export const SCREENSHOTS = {
       "label": "個人部落格首頁",
       "en": "Personal blog homepage",
       "interfaceLang": "zh-Hant",
-      "focus": [54, 38],
-      "zoom": 1.85,
+      "wide": [130, 0, 1340],
+      "phone": [420, 196, 776],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -461,7 +482,8 @@ export const SCREENSHOTS = {
       "label": "長文與專案紀錄",
       "en": "Essays and project notes",
       "interfaceLang": "zh-Hant",
-      "focus": [41, 35],
+      "wide": [130, 0, 1340],
+      "phone": [300, 170, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -471,7 +493,8 @@ export const SCREENSHOTS = {
       "label": "現在正在做的事",
       "en": "What I’m working on now",
       "interfaceLang": "zh-Hant",
-      "focus": [41, 35],
+      "wide": [130, 0, 1340],
+      "phone": [300, 170, 640],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -483,8 +506,8 @@ export const SCREENSHOTS = {
       "label": "會議入口與產品介紹",
       "en": "Meeting entry and product overview",
       "interfaceLang": "en",
-      "focus": [15, 28],
-      "zoom": 1.95,
+      "wide": [60, 0, 1480],
+      "phone": [146, 148, 780],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -494,8 +517,8 @@ export const SCREENSHOTS = {
       "label": "Omni、Muse 與 Codex 分工介紹",
       "en": "Meet Omni, Muse and Codex",
       "interfaceLang": "en",
-      "focus": [92, 19],
-      "zoom": 1.75,
+      "wide": [140, 90, 1320],
+      "phone": [664, 104, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -505,8 +528,8 @@ export const SCREENSHOTS = {
       "label": "共享白板操作示意",
       "en": "Shared whiteboard demonstration",
       "interfaceLang": "en",
-      "focus": [90, 22],
-      "zoom": 1.75,
+      "wide": [150, 88, 1296],
+      "phone": [670, 106, 760],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -518,8 +541,8 @@ export const SCREENSHOTS = {
       "label": "跨平台生活概覽",
       "en": "Life across platforms",
       "interfaceLang": "en",
-      "focus": [28, 13],
-      "zoom": 1.75,
+      "wide": [195, 0, 1210],
+      "phone": [216, 80, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -529,8 +552,8 @@ export const SCREENSHOTS = {
       "label": "時間分布與年度回顧",
       "en": "Time distribution and yearly reviews",
       "interfaceLang": "en",
-      "focus": [28, 13],
-      "zoom": 1.75,
+      "wide": [195, 0, 1210],
+      "phone": [216, 104, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -540,7 +563,8 @@ export const SCREENSHOTS = {
       "label": "正在進行的作品",
       "en": "Works in progress",
       "interfaceLang": "en",
-      "focus": [29, 16],
+      "wide": [195, 0, 1210],
+      "phone": [216, 88, 640],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -552,8 +576,8 @@ export const SCREENSHOTS = {
       "label": "自架服務即時狀態",
       "en": "Live status of self-hosted services",
       "interfaceLang": "en",
-      "focus": [27, 12],
-      "zoom": 1.85,
+      "wide": [215, 0, 1170],
+      "phone": [220, 80, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -563,8 +587,8 @@ export const SCREENSHOTS = {
       "label": "各服務可用性歷史",
       "en": "Availability history by service",
       "interfaceLang": "en",
-      "focus": [29, 30],
-      "zoom": 1.75,
+      "wide": [215, 150, 1170],
+      "phone": [220, 160, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -574,8 +598,8 @@ export const SCREENSHOTS = {
       "label": "憑證與網域到期監看",
       "en": "Certificate and domain expiration",
       "interfaceLang": "en",
-      "focus": [25, 27],
-      "zoom": 2,
+      "wide": [215, 150, 1170],
+      "phone": [220, 160, 580],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -587,7 +611,8 @@ export const SCREENSHOTS = {
       "label": "MuseScore 外掛與實際譜面",
       "en": "MuseScore plugin and actual score preview",
       "interfaceLang": "zh-Hant",
-      "focus": [32, 29],
+      "wide": [200, 0, 1200],
+      "phone": [222, 270, 600],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -597,7 +622,8 @@ export const SCREENSHOTS = {
       "label": "曲目版本與可編輯樂譜",
       "en": "Score editions and editable files",
       "interfaceLang": "zh-Hant",
-      "focus": [30, 27],
+      "wide": [200, 0, 1200],
+      "phone": [222, 130, 780],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -607,7 +633,8 @@ export const SCREENSHOTS = {
       "label": "編制與交付需求產生器",
       "en": "Build an arranging brief",
       "interfaceLang": "zh-Hant",
-      "focus": [29, 27],
+      "wide": [200, 0, 1200],
+      "phone": [756, 106, 620],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -619,8 +646,8 @@ export const SCREENSHOTS = {
       "label": "六都市長開票結果對照",
       "en": "Mayoral results across the six special municipalities",
       "interfaceLang": "zh-Hant",
-      "focus": [23, 19],
-      "zoom": 1.85,
+      "wide": [180, 0, 1240],
+      "phone": [190, 108, 600],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -630,7 +657,8 @@ export const SCREENSHOTS = {
       "label": "臺灣選舉地圖",
       "en": "Taiwan election map",
       "interfaceLang": "zh-Hant",
-      "focus": [24, 8],
+      "wide": [180, 0, 1240],
+      "phone": [196, 40, 760],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -640,7 +668,8 @@ export const SCREENSHOTS = {
       "label": "2022 各頻道開票走勢",
       "en": "2022 tally trends by channel",
       "interfaceLang": "zh-Hant",
-      "focus": [24, 8],
+      "wide": [180, 40, 1240],
+      "phone": [190, 50, 840],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -652,7 +681,8 @@ export const SCREENSHOTS = {
       "label": "署名分布地圖",
       "en": "Map of signatures",
       "interfaceLang": "zh-Hant",
-      "focus": [100, 60],
+      "wide": [0, 0, 1400],
+      "phone": [880, 240, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -662,7 +692,8 @@ export const SCREENSHOTS = {
       "label": "校區署名名錄",
       "en": "Signatories by campus",
       "interfaceLang": "zh-Hant",
-      "focus": [0, 0],
+      "wide": [0, 0, 1400],
+      "phone": [0, 0, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -672,7 +703,8 @@ export const SCREENSHOTS = {
       "label": "系館點位與署名者",
       "en": "Department buildings and signatories",
       "interfaceLang": "zh-Hant",
-      "focus": [0, 27],
+      "wide": [0, 0, 1400],
+      "phone": [0, 0, 640],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -684,7 +716,8 @@ export const SCREENSHOTS = {
       "label": "跨校查課與累計修課排行",
       "en": "Cross-university search and enrollment rankings",
       "interfaceLang": "zh-Hant",
-      "focus": [29, 16],
+      "wide": [200, 0, 1200],
+      "phone": [206, 90, 640],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -694,7 +727,8 @@ export const SCREENSHOTS = {
       "label": "課程歷年修課人數",
       "en": "Enrollment history of a course",
       "interfaceLang": "zh-Hant",
-      "focus": [29, 93],
+      "wide": [200, 112, 1200],
+      "phone": [206, 490, 700],
       "width": 1600,
       "date": "2026-12-04"
     },
@@ -704,7 +738,8 @@ export const SCREENSHOTS = {
       "label": "大專校院課程網站總覽",
       "en": "Course websites across Taiwan's universities",
       "interfaceLang": "zh-Hant",
-      "focus": [29, 14],
+      "wide": [200, 0, 1200],
+      "phone": [206, 84, 660],
       "width": 1600,
       "date": "2026-12-04"
     }

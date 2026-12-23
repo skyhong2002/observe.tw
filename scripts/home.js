@@ -1,194 +1,210 @@
 (() => {
-  const en = document.documentElement.lang === 'en';
+  const root = document.documentElement;
+  const en = root.lang === 'en';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const fold = (s) => s.toLowerCase().normalize('NFKC').replace(/\s+/g, ' ').trim();
 
-  const index = $('#index');
   const topics = $$('.topics button');
   const input = $('#q');
   const sites = $$('.site');
-  const more = $('#more');
-  const bar = $('.bar');
-  const jump = $('#jump');
-  const topicCount = new Map(topics.map((b) => [b, $('span', b)]));
+  const title = document.title;
   const topicName = Object.fromEntries(topics.map((b) => [b.dataset.tag, b.firstChild.textContent.trim()]));
-  const tiles = Object.fromEntries($$('.tiles li').map((li) => [li.dataset.id, li]));
-  const haystack = new Map(sites.map((s) => [s, fold([
-    s.dataset.alias, $('.info', s).textContent, ...$$('[data-label]', s).map((el) => el.dataset.label),
-  ].join(' '))]));
+  const entries = $$('.tiles li, .rail li');
+  const nameOf = (site) => $('h2', site).textContent;
+  const hasTag = (site, t) => !t || site.dataset.tags.split(' ').includes(t);
+  const haystack = new Map(sites.map((s) => [s, fold(`${s.dataset.alias} ${s.textContent}`)]));
   let tag = '';
   let query = '';
+  let shown = sites; // what the topic and the search leave
+  let current = null; // the open project; null while the directory is showing
+  let indexY = 0;
 
-  /* Filter: topic and search words narrow the directory and the sections together. */
-  function apply() {
+  /* Topic and search narrow the directory, the side list and previous/next alike. */
+  function filter() {
     const words = fold(query).split(' ').filter(Boolean);
     const found = sites.filter((s) => words.every((w) => haystack.get(s).includes(w)));
-    for (const [b, el] of topicCount) {
-      const n = found.filter((s) => !b.dataset.tag || s.dataset.tags.split(' ').includes(b.dataset.tag)).length;
-      el.textContent = n;
-      b.classList.toggle('zero', !n);
-    }
-    let shown = 0;
-    let shownMore = 0;
-    for (const site of sites) {
-      const match = (!tag || site.dataset.tags.split(' ').includes(tag)) && found.includes(site);
-      site.hidden = !match;
-      tiles[site.id].hidden = !match;
-      site.classList.toggle('flip', match && shown % 2 === 1);
-      if (match) {
-        shown++;
-        if (more.compareDocumentPosition(site) & Node.DOCUMENT_POSITION_FOLLOWING) shownMore++;
-      }
-    }
-    more.hidden = !shownMore;
-    for (const g of $$('.index-group')) {
+    shown = found.filter((s) => hasTag(s, tag));
+    const ids = new Set(shown.map((s) => s.id));
+    for (const li of entries) li.hidden = !ids.has(li.dataset.id);
+    for (const g of $$('.index-group, .rail > div')) {
       const n = $$('li:not([hidden])', g).length;
       g.hidden = !n;
-      $('h3 span', g).textContent = n;
+      const count = $('h3 span', g);
+      if (count) count.textContent = n;
     }
-    for (const b of topics) b.setAttribute('aria-pressed', String(b.dataset.tag === tag));
-    $('.empty').hidden = shown > 0;
+    for (const b of topics) {
+      const n = found.filter((s) => hasTag(s, b.dataset.tag)).length;
+      $('span', b).textContent = n;
+      b.hidden = !n && b.dataset.tag !== tag && b.dataset.tag !== '';
+      b.setAttribute('aria-pressed', String(b.dataset.tag === tag));
+    }
+    $('.empty').hidden = shown.length > 0;
     $('.search-clear').hidden = !query;
-
     const text = query.trim();
     const active = [tag && topicName[tag], text && (en ? `“${text}”` : `「${text}」`)].filter(Boolean).join(' · ');
-    $('.result').textContent = !active ? '' : en ? `${active}: ${shown} ${shown === 1 ? 'project' : 'projects'}` : `${active}：${shown} 個專案`;
-    $('.result').classList.toggle('none', !shown);
-    const chip = $('.bar-filter');
-    chip.hidden = !active;
-    $('span', chip).textContent = active;
-    chip.setAttribute('aria-label', en ? `Clear filter ${active}` : `清除篩選 ${active}`);
+    const n = shown.length;
+    $('.result').textContent = !active ? '' : en ? `${active}: ${n} ${n === 1 ? 'project' : 'projects'}` : `${active}：${n} 個專案`;
+    $('.result').classList.toggle('none', !n);
+    $('.rail-filter').hidden = !active;
+    $('.rail-filter span').textContent = $('.result').textContent;
   }
-  function writeURL(push = false) {
+
+  /* One project at a time, or the directory. */
+  function view(site) {
+    current = site;
+    root.classList.toggle('project', Boolean(site));
+    for (const s of sites) s.classList.toggle('open', s === site);
+    for (const a of $$('.rail a')) {
+      if (site && a.hash === `#${site.id}`) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    document.title = site ? `${nameOf(site)} — observe.tw` : title;
+    if (!site) return;
+    // The wordmark heading is out of view here, so the project takes its place.
+    $('h2', site).setAttribute('aria-level', '1');
+    const i = shown.indexOf(site);
+    $('.place').textContent = `${tag ? `${topicName[tag]} ` : ''}${i + 1} / ${shown.length}`;
+    for (const [selector, other] of [['.go-prev', shown[i - 1]], ['.go-next', shown[i + 1]]]) {
+      for (const a of $$(selector)) {
+        a.classList.toggle('off', !other);
+        if (other) a.href = `#${other.id}`;
+        else a.removeAttribute('href');
+        // An address-less link is announced as one that is unavailable.
+        for (const [k, v] of [['role', 'link'], ['aria-disabled', 'true']]) other ? a.removeAttribute(k) : a.setAttribute(k, v);
+        const name = $('b', a);
+        if (name) name.textContent = other ? nameOf(other) : '';
+        else a.setAttribute('aria-label', `${a.classList.contains('go-prev') ? (en ? 'Previous' : '上一個') : (en ? 'Next' : '下一個')}${other ? `${en ? ': ' : '：'}${nameOf(other)}` : ''}`);
+      }
+    }
+    $(`.rail a[href="#${site.id}"]`)?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function address(hash = '') {
     const url = new URL(location.href);
     tag ? url.searchParams.set('tag', tag) : url.searchParams.delete('tag');
     query.trim() ? url.searchParams.set('q', query.trim()) : url.searchParams.delete('q');
-    if (push) {
-      url.hash = '';
-      history.replaceState({ y: scrollY }, '');
-      history.pushState(null, '', url);
-    } else history.replaceState(history.state, '', url);
+    url.hash = hash;
+    return url;
   }
+  const top = (y = 0) => scrollTo({ top: y, behavior: 'instant' });
+  const leave = () => {
+    if (!current) indexY = scrollY;
+    history.replaceState({ y: scrollY }, '');
+  };
+  const refresh = () => history.replaceState(history.state, '', address(current?.id));
+
+  function openProject(site) {
+    leave();
+    view(site);
+    history.pushState(null, '', address(site.id));
+    top();
+    $('h2', site).focus({ preventScroll: true });
+  }
+  function openIndex() {
+    const from = current;
+    if (from) {
+      leave();
+      view(null);
+      history.pushState(null, '', address());
+    }
+    top(from ? indexY : 0);
+    $(from ? `.tile[href="#${from.id}"]` : '#index')?.focus({ preventScroll: Boolean(from) });
+  }
+  function clear() {
+    tag = query = input.value = '';
+    filter();
+    if (current) view(current);
+    refresh();
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const site = sites.find((s) => `#${s.id}` === a.hash);
+    if (!site && !(a.hash === '#index' && current)) return;
+    e.preventDefault();
+    if (site) openProject(site);
+    else openIndex();
+  });
+
   function readURL() {
     const params = new URL(location.href).searchParams;
     tag = topics.find((b) => b.dataset.tag === params.get('tag'))?.dataset.tag ?? '';
     query = input.value = params.get('q') ?? '';
-    const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches('.site')) {
-      apply();
-      if (target.hidden) clear();
-    } else apply();
+    filter();
+    const site = sites.find((s) => `#${s.id}` === location.hash) ?? null;
+    if (site && !shown.includes(site)) {
+      tag = query = input.value = '';
+      filter();
+      history.replaceState(history.state, '', address(site.id));
+    }
+    view(site);
   }
-  function clear() {
-    tag = query = input.value = '';
-    apply();
-    writeURL();
-  }
+  history.scrollRestoration = 'manual';
+  addEventListener('popstate', (e) => {
+    readURL();
+    top(e.state?.y);
+    if (current) $('h2', current).focus({ preventScroll: true });
+  });
+  addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
 
   $('.topics').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     tag = b.dataset.tag === tag ? '' : b.dataset.tag;
-    apply();
-    writeURL();
+    filter();
+    refresh();
   });
   input.addEventListener('input', () => {
     query = input.value;
-    apply();
-    writeURL();
+    filter();
+    refresh();
   });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.isComposing) input.blur();
   });
   $('.search-clear').addEventListener('click', () => {
     query = input.value = '';
-    apply();
-    writeURL();
+    filter();
+    refresh();
     input.focus();
   });
   $('.reset').addEventListener('click', () => {
     clear();
     topics[0].focus();
   });
+  $('.rail-filter button').addEventListener('click', () => {
+    clear();
+    $('.rail a[aria-current]').focus();
+  });
 
-  // A topic inside a section leads back to the directory; Back returns here.
+  // A topic on a project leads to the directory for it; Back returns here.
   $('.sites').addEventListener('click', (e) => {
     const b = e.target.closest('.tags button');
     if (!b) return;
+    leave();
     tag = b.dataset.tag;
     query = input.value = '';
-    writeURL(true);
-    apply();
-    index.scrollIntoView({ behavior: 'instant' });
-    const chip = topics.find((t) => t.dataset.tag === tag);
-    chip.focus({ preventScroll: true });
-    chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    filter();
+    view(null);
+    history.pushState(null, '', address());
+    top();
+    showTopic().focus({ preventScroll: true });
   });
-  addEventListener('popstate', (e) => {
-    readURL();
-    if (e.state?.y != null) requestAnimationFrame(() => scrollTo({ top: e.state.y, behavior: 'instant' }));
-  });
-
-  // Clearing from the bar keeps the section being read in place.
-  $('.bar-filter').addEventListener('click', () => {
-    const site = current ?? sites.find((s) => !s.hidden);
-    const top = site?.getBoundingClientRect().top;
-    clear();
-    if (site) scrollBy({ top: site.getBoundingClientRect().top - top, behavior: 'instant' });
-    $('.bar-jump').focus({ preventScroll: true });
-  });
-
-  /* Going to a section: show it if filtered out, unfold it, move focus. */
-  const narrow = matchMedia('(max-width: 800px)');
-  narrow.addEventListener('change', () => $$('.about').forEach((d) => { d.open = !narrow.matches; }));
-  document.addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('a[href^="#"]');
-    const target = a && document.getElementById(a.hash.slice(1));
-    if (target && jump.matches(':popover-open')) jump.hidePopover();
-    if (!target?.matches('.site')) return;
-    if (target.hidden) clear();
-    $('.about', target).open = true;
-    // Not left to the browser: Firefox drops the focus when it follows the link itself.
-    e.preventDefault();
-    history.pushState(null, '', a.hash);
-    target.scrollIntoView();
-    $('h3', target).focus({ preventScroll: true });
-  });
-
-  /* Bar: appears once the directory is out of view and names the current section. */
-  let current = null;
-  function track() {
-    const on = index.getBoundingClientRect().bottom < 56;
-    if (on !== bar.classList.contains('on')) {
-      bar.classList.toggle('on', on);
-      bar.inert = !on;
-      if (!on && jump.matches(':popover-open')) jump.hidePopover();
-    }
-    const line = innerHeight * 0.4;
-    const next = on ? sites.findLast((s) => !s.hidden && s.getBoundingClientRect().top < line) ?? null : null;
-    if (next === current) return;
-    current = next;
-    $('.bar-current').textContent = current ? $('h3', current).textContent : '';
-    for (const a of $$('li a', jump)) {
-      if (current && a.hash === `#${current.id}`) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    }
+  // On phones the topics scroll sideways; bring the chosen one into view.
+  function showTopic() {
+    const chip = topics.find((b) => b.dataset.tag === tag);
+    const row = chip.parentElement;
+    row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+    return chip;
   }
-  let queued = false;
-  const queue = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; track(); });
-  };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
 
-  // Switching language keeps the filter and the section.
+  // Switching language keeps the filter and the project.
   for (const a of $$('.other-lang')) a.addEventListener('click', () => {
     a.search = location.search;
-    a.hash = current ? current.id : location.hash;
+    a.hash = current ? current.id : '';
   });
 
   /* Readings published hourly in pulse.json. */
@@ -197,13 +213,12 @@
     return n.toLocaleString('en-US');
   };
   const DAY = 864e5;
-  function when(at) {
-    const age = Date.now() - new Date(at);
+  function when(at, age) {
     const minutes = Math.max(1, Math.round(age / 6e4));
     if (minutes < 60) return en ? `read ${minutes} min ago` : `${minutes} 分鐘前讀取`;
     if (age < DAY) return en ? `read ${Math.round(minutes / 60)} h ago` : `${Math.round(minutes / 60)} 小時前讀取`;
-    const date = new Date(at).toLocaleDateString(en ? 'en-US' : 'zh-TW', { month: en ? 'short' : 'long', day: 'numeric', timeZone: 'Asia/Taipei' });
-    return en ? `last read ${date}` : `停在 ${date}的讀數`;
+    const [month, day] = new Date(at).toLocaleDateString('en-US', { month: en ? 'short' : 'numeric', day: 'numeric', timeZone: 'Asia/Taipei' }).split(/[ /]/);
+    return en ? `last read ${month} ${day}` : `最後讀取：${month} 月 ${day} 日`;
   }
   const readings = $$('.reading');
   readings.forEach((el) => el.classList.add('pending'));
@@ -215,22 +230,20 @@
     } catch { /* shown as unavailable below */ }
     for (const el of readings) {
       const item = items[el.dataset.pulse];
-      const ok = typeof item?.value === 'number' && !Number.isNaN(Date.parse(item.at));
+      const age = Date.now() - new Date(item?.at);
+      const ok = typeof item?.value === 'number' && !Number.isNaN(age);
       el.classList.remove('pending');
       el.classList.toggle('failed', !ok);
       $('b', el).textContent = ok ? number(item.value) : en ? 'Reading unavailable right now' : '目前無法取得讀數';
       if (!ok) continue;
-      el.classList.toggle('stale', Boolean(item.stale) || Date.now() - new Date(item.at) >= DAY);
-      $('.when', el).textContent = when(item.at);
+      // Readings come hourly: the green dot is only for one that is on schedule.
+      el.classList.toggle('fresh', !item.stale && age < 2 * 36e5);
+      el.classList.toggle('stale', Boolean(item.stale) || age >= DAY);
+      $('.when', el).textContent = when(item.at, age);
     }
   })();
 
   readURL();
-  if (tag) {
-    // On phones the topics scroll sideways; bring the chosen one into view.
-    const row = $('.topics');
-    const chip = topics.find((b) => b.dataset.tag === tag);
-    row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
-  }
-  track();
+  if (tag) showTopic();
+  if (history.state?.y) top(history.state.y);
 })();

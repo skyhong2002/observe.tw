@@ -25,12 +25,6 @@
   padding: 6px 14px;
   font-size: 13px;
 }
-.shot-bar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--control-edge);
-}
 .shot-hint { flex: none; margin-left: auto; }
 .gallery-stage[aria-haspopup] .shot-hint::before {
   content: "";
@@ -50,19 +44,6 @@
 }
 .gallery-frame { background: var(--bg, #070a14); }
 .gallery-frame.unavailable .gallery-images { visibility: hidden; }
-/* A broken image can render fallback content even before enhancement. */
-.gallery-slide::before, .gallery-frame.unavailable::after {
-  content: "無法載入截圖";
-  background: var(--bg, #070a14);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  text-align: center;
-}
-.gallery-slide:lang(en)::before { content: "Screenshot unavailable"; }
-.gallery-frame.unavailable::after { content: attr(data-error); }
 .gallery-slide:not([hidden]) {
   display: block;
   position: absolute;
@@ -71,13 +52,41 @@
   height: 100%;
   object-fit: contain;
 }
+/* In the page: the part of the screenshot worth reading, from its own rectangle.
+   In the viewer the same images are shown whole. */
+.gallery-frame { overflow: hidden; }
+.gallery-frame .gallery-slide {
+  --x: var(--wide-x);
+  --y: var(--wide-y);
+  --w: var(--wide-w);
+  inset: auto;
+  left: calc(-100% * var(--x) / var(--w));
+  top: calc(-100% * var(--y) / (var(--w) * 0.625));
+  width: calc(160000% / var(--w));
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
 @media (max-width: 600px) {
-  /* Only clip inside the page frame. The same images move into the viewer. */
-  .gallery-frame { overflow: hidden; }
   .gallery-frame .gallery-slide {
-    transform: scale(var(--zoom, 1.7));
-    transform-origin: var(--focus, 20% 0%);
+    --x: var(--phone-x);
+    --y: var(--phone-y);
+    --w: var(--phone-w);
   }
+}
+.gallery-error:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: var(--text-dim, #a3adc2);
+}
+.gallery-error span {
+  padding: 9px 18px;
+  border: 1px solid var(--control-edge);
+  border-radius: 8px;
+  color: var(--text, #d8dee9);
 }
 .gallery-controls:not([hidden]) {
   display: grid;
@@ -110,10 +119,10 @@
 .gallery-controls [aria-pressed="true"]::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 15%;
-  right: 15%;
-  border-bottom: 3px solid;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 2px solid;
 }
 .shot-caption, .gallery-status.error {
   display: block;
@@ -122,10 +131,7 @@
   font-size: 13px;
   padding: 7px 12px;
 }
-.shot-caption { white-space: pre-line; text-wrap: balance; }
-.gallery > .shot-caption { border-top: 1px solid var(--border, #1f2740); }
 .shot-bar .shot-caption { padding: 0; text-align: left; }
-.shot-bar .shot-caption:empty, .shot-bar .shot-caption:not(:empty, [hidden]) ~ i { display: none; }
 .gallery-status.error { color: var(--gold, #d9b46a); }
 .gallery-status:not(.error) {
   position: absolute;
@@ -153,7 +159,6 @@
   .gallery-controls button:lang(en) { font-size: 12.5px; letter-spacing: -.015em; padding-inline: 3px; }
   .shot-bar:lang(en) { padding-inline: 8px; }
   .gallery-stage[aria-haspopup] .shot-caption ~ .shot-hint::before { display: none; }
-  .gallery > .shot-caption:lang(en) { padding-inline: 6px; font-size: 12px; }
 }
 
 /* The image stack moves into the shared modal. Its frame keeps the page in place. */

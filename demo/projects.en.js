@@ -13,7 +13,7 @@ export const EN = {
       ['Open submissions and data API', 'add or correct sources, plus an RSS feed and public API'],
     ],
     label: { subject: 'Harmonica events, players and sheet-music sources worldwide', cadence: 'Every 30 min', outputs: ['Web', 'API', 'RSS', 'ICS'] },
-    pulseLabel: 'harmonica posts',
+    pulseLabel: 'harmonica posts collected',
   },
   chumei: {
     what: 'Campus events at NTHU and NYCU, with a calendar',
@@ -26,7 +26,7 @@ export const EN = {
       ['Subscribe anywhere', 'Telegram alerts, RSS and ICS calendars'],
     ],
     label: { subject: '470+ clubs and offices at NTHU and NYCU', cadence: 'Every 3 hours', outputs: ['Web', 'RSS', 'ICS', 'Telegram', 'MCP'] },
-    pulseLabel: 'campus events',
+    pulseLabel: 'campus events collected',
   },
   mayor2026: {
     what: 'Official posts by city and county candidates, by topic',
@@ -39,7 +39,7 @@ export const EN = {
       ['Sources and collection status', 'original post links with public coverage and update status'],
     ],
     label: { subject: 'Official posts from city and county leadership candidates across Taiwan', cadence: 'Every 6 hours', outputs: ['Web', 'API', 'RSS'] },
-    pulseLabel: 'candidate posts',
+    pulseLabel: 'candidate posts collected',
   },
   tag: {
     what: 'Compare how outlets headline and report the same story',
@@ -78,7 +78,7 @@ export const EN = {
       ['Finds new blogs', 'weekly discovery; a candidate is added only once its feed and homepage check out'],
     ],
     label: { subject: 'Independent blog articles, citations and shared topics', cadence: 'Hourly', outputs: ['Web', 'API', 'RSS', 'OPML'] },
-    pulseLabel: 'blog posts',
+    pulseLabel: 'blog posts collected',
   },
   rep0rter: {
     what: 'Short AI-written news from civic-tech communities',
@@ -93,7 +93,7 @@ export const EN = {
     pulseLabel: 'stories on the homepage',
   },
   youtube: {
-    what: 'What YouTube channels are streaming and which topics are rising',
+    what: 'What YouTube channels are airing right now',
     name: 'YouTube Board',
     sub: 'One story, every channel’s take',
     desc: 'A dashboard of <b>over three thousand public YouTube channels and more than a million videos</b>: what news, TV and political channels are streaming right now, which issues are heating up, and how each channel covers the same story, by matching video titles against News Tags.',

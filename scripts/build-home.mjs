@@ -13,6 +13,8 @@ const main = ['tag', 'youtube', 'blogs', 'rep0rter', 'site', 'urtube', 'myzilla'
 const more = ['pocketlog', 'afterimage', 'blog', 'weave', 'infovore', 'status', 'harpscore'];
 // Counts of my own watching and life-logging stay off the home page.
 const personal = new Set(['urtube', 'infovore']);
+// Taglines worth keeping next to the plain description; the others repeat it.
+const slogans = new Set(['tag', 'youtube', 'blogs', 'urtube', 'tally', 'infovore', 'pocketlog', 'afterimage', 'weave']);
 const pick = (id) => {
   const p = PROJECTS.find((p) => p.id === id && !p.hidden);
   if (!p) throw new Error(`Missing visible project: ${id}`);
@@ -43,12 +45,12 @@ const STRINGS = {
     empty: '沒有符合的專案', emptyHint: '換個關鍵字，或回到全部專案。',
     main: '觀測站', more: '更多專案', moreNote: '不在 observe.tw 底下，但同樣是最近在做的東西。',
     open: '開啟', openLabel: (label, n) => `${label} ${n}（新分頁）`,
-    visit: '前往網站', signIn: '登入使用', project: '查看專案', demo: '公開示範', newTab: '（新分頁）',
-    about: '介紹與功能', reading: '最新讀數', cadence: '更新', outputs: '產出', loading: '讀取中…',
-    topicLinks: '主題', jump: '目錄', jumpLabel: '所有專案', top: '回到頁首',
+    visit: '前往網站', signIn: '登入使用', project: '在 GitHub 查看', demo: '試用公開示範', demoShort: '示範', newTab: '（新分頁）',
+    reading: '最新讀數', cadence: '網站更新', outputs: '產出', loading: '讀取中…',
+    hint: '選一個看介紹與截圖，或直接開啟網站。',
+    topicLinks: '主題', back: '目錄', jumpLabel: '所有專案', prev: '上一個', next: '下一個', turn: '前後專案', onward: '接著看',
     access: { login: '需登入', invite: '邀請制', dev: '開發中' },
     accessNote: { invite: '訪客可以看介紹；使用需要邀請碼。', dev: '目前沒有公開服務，原始碼在 GitHub。' },
-    backToIndex: '目錄與搜尋',
     quoteBy: '赫密士，對梅蒂恩 · <cite>Final Fantasy XIV：曉月之終途</cite>',
     source: '這一頁本身也是開源的',
     tags: {
@@ -68,12 +70,12 @@ const STRINGS = {
     empty: 'No matching projects', emptyHint: 'Try another word, or go back to all projects.',
     main: 'Observatories', more: 'More projects', moreNote: 'Not under observe.tw, but also things I’ve been building lately.',
     open: 'Open', openLabel: (label, n) => `${label} ${n} (new tab)`,
-    visit: 'Visit site', signIn: 'Sign in', project: 'View project', demo: 'Public demo', newTab: ' (new tab)',
-    about: 'About and features', reading: 'Latest reading', cadence: 'Updates', outputs: 'Outputs', loading: 'Loading…',
-    topicLinks: 'Topics', jump: 'Projects', jumpLabel: 'All projects', top: 'Back to top',
+    visit: 'Visit site', signIn: 'Sign in', project: 'View on GitHub', demo: 'Try the public demo', demoShort: 'Demo', newTab: ' (new tab)',
+    reading: 'Latest reading', cadence: 'Site updates', outputs: 'Outputs', loading: 'Loading…',
+    hint: 'Pick one for details and screenshots, or open the site directly.',
+    topicLinks: 'Topics', back: 'Projects', jumpLabel: 'All projects', prev: 'Previous', next: 'Next', turn: 'Neighboring projects', onward: 'Continue with',
     access: { login: 'Sign-in only', invite: 'Invite only', dev: 'In development' },
     accessNote: { invite: 'Anyone can read the introduction; using it takes an invite code.', dev: 'No public service yet. The source is on GitHub.' },
-    backToIndex: 'Directory and search',
     quoteBy: 'Hermes, to Meteion · <cite>Final Fantasy XIV: Endwalker</cite>',
     source: 'This page is open source too',
     tags: {
@@ -88,7 +90,8 @@ const SPRITE = `<svg class="sprite" aria-hidden="true">
   <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 16 16"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.6-1.4L14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
 </svg>`;
 
@@ -105,9 +108,11 @@ async function page(lang) {
 
   const tile = (raw) => {
     const p = local(raw);
+    // The quick link goes where a visitor without an account can get in.
+    const [href, label] = p.demoUrl ? [p.demoUrl, t.demoShort] : p.url ? [p.url, t.open] : [p.repoUrl, 'GitHub'];
     return `        <li data-id="${p.id}">
           <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${phrase(p.name)}${badge(p)}</span><span class="tile-sub">${esc(p.what)}</span></span></a>
-          <a class="tile-open" href="${esc(p.url ?? p.repoUrl)}" target="_blank" rel="noopener" aria-label="${esc(t.openLabel(p.url ? t.open : 'GitHub', p.name))}"><span>${p.url ? t.open : 'GitHub'}${icon('out')}</span></a>
+          <a class="tile-open" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(t.openLabel(label, p.name))}"><span>${label}${icon('out')}</span></a>
         </li>`;
   };
   const group = (id, title, ids, note = '') => `      <section class="index-group" aria-labelledby="index-${id}">
@@ -122,39 +127,41 @@ ${ids.map((id) => tile(pick(id))).join('\n')}
     if (p.demoUrl) return out(p.demoUrl, t.demo, 'visit') + out(p.url, t.signIn, 'visit quiet');
     return out(p.url, t.visit, p.access ? 'visit quiet' : 'visit');
   };
-  const section = async (raw, index) => {
+  const section = async (raw) => {
     const p = local(raw);
     // The other language's name and the id are searchable but not shown.
     const alias = [p.id, raw.name, EN[p.id]?.name, EN[p.id]?.sub, raw.sub].filter(Boolean).join(' ');
     const pulse = raw.pulse && !personal.has(p.id) && `<p class="reading" data-pulse="${p.id}"><span class="sr-only">${t.reading} </span><b>${t.loading}</b> <span class="unit">${esc(p.pulseLabel ?? raw.pulse.label)}</span> <span class="when"></span></p>`;
-    return `<section class="site${index % 2 ? ' flip' : ''}" id="${p.id}" data-tags="${p.tags.join(' ')}" data-alias="${esc(alias)}" aria-labelledby="${p.id}-name">
-  <div class="info">
-    <div class="site-head">
-      ${logo(p, 56)}
-      <div class="site-head-text">
-        <span class="domain">${esc(p.domain)}${badge(p)}</span>
-        <h3 id="${p.id}-name" tabindex="-1">${phrase(p.name)}</h3>
-      </div>
+    return `<section class="site" id="${p.id}" data-tags="${p.tags.join(' ')}" data-alias="${esc(alias)}" aria-labelledby="${p.id}-name">
+  <div class="site-head">
+    ${logo(p, 64)}
+    <div class="site-head-text">
+      <h2 id="${p.id}-name" tabindex="-1">${phrase(p.name)}</h2>
+      <span class="domain">${esc(p.domain)}${badge(p)}</span>
     </div>
-    <p class="sub">${p.sub}</p>
-${pulse ? `    ${pulse}\n` : ''}    <details class="about" open>
-      <summary>${t.about}${icon('down')}</summary>
-      <p class="desc">${p.desc}</p>
-      <ul class="feats">
-${p.feats.map(([title, text]) => `        <li><b>${title}</b> — ${text}</li>`).join('\n')}
-      </ul>
-      <dl class="spec">
-        <div><dt>${t.cadence}</dt><dd>${esc(p.label.cadence)}</dd></div>
-        <div><dt>${t.outputs}</dt><dd>${esc(p.label.outputs.join(' · '))}</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      ${actions(p)}
-      ${p.url ? `<a class="repo" href="${esc(p.repoUrl)}" target="_blank" rel="noopener">${icon('github', 14)}${esc(p.repo)}<span class="sr-only">${t.newTab}</span></a>` : ''}
-    </div>${t.accessNote[p.access] ? `\n    <p class="access-note">${t.accessNote[p.access]}</p>` : ''}
-    <div class="tags" role="group" aria-label="${t.topicLinks}">${p.tags.map((tag) => `<button type="button" data-tag="${tag}">${t.tags[tag]}</button>`).join('')}</div>
+    <div class="links">${actions(p)}</div>
+  </div>
+  <div class="lead">
+    <p class="what">${esc(p.what)}</p>
+    ${pulse || ''}
+    ${t.accessNote[p.access] ? `<p class="access-note">${t.accessNote[p.access]}</p>` : ''}
   </div>
   ${await renderGallery(raw, lang)}
+  <div class="about">
+    <div>
+      ${slogans.has(p.id) ? `<p class="slogan">${p.sub}</p>` : ''}
+      <p class="desc">${p.desc}</p>
+    </div>
+    <ul class="feats">
+${p.feats.map(([title, text]) => `      <li><b>${title}</b>${text}</li>`).join('\n')}
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>${t.cadence}</dt><dd>${esc(p.label.cadence)}</dd></div>
+    <div><dt>${t.outputs}</dt><dd>${esc(p.label.outputs.join(' · '))}</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="${esc(p.repoUrl)}" target="_blank" rel="noopener">${esc(p.repo)}<span class="sr-only">${t.newTab}</span></a></dd></div>
+    <div class="tags"><dt>${t.topicLinks}</dt><dd>${p.tags.map((tag) => `<button type="button" data-tag="${tag}">${t.tags[tag]}</button>`).join('')}</dd></div>
+  </dl>
 </section>`;
   };
   const sections = await Promise.all(projects.map(section));
@@ -184,7 +191,7 @@ ${p.feats.map(([title, text]) => `        <li><b>${title}</b> — ${text}</li>`)
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.className = /^#(?!index$|top$)./.test(location.hash) ? 'js project' : 'js'</script>
 <style>
 ${css.trim()}
 </style>
@@ -193,23 +200,18 @@ ${css.trim()}
 ${SPRITE}
 <a class="skip" href="#index">${t.skip}</a>
 
-<div class="bar" inert>
+<header class="bar">
   <div class="wrap">
-    <a class="bar-home" href="#top" aria-label="${t.top}">observe<span class="tld">.tw</span></a>
-    <button type="button" class="bar-filter" hidden><span></span>${icon('close')}</button>
-    <button type="button" class="bar-jump" popovertarget="jump">${t.jump}<span class="bar-current"></span>${icon('down')}</button>
-  </div>
-</div>
-<nav class="jump" id="jump" popover aria-label="${t.jumpLabel}">
-${[[t.main, main], [t.more, more]].map(([title, ids]) => `  <h2>${title}</h2>
-  <ul>
-${ids.map(pick).map(local).map((p) => `    <li><a href="#${p.id}">${logo(p, 24)}<span>${phrase(p.name)}${badge(p)}</span></a></li>`).join('\n')}
-  </ul>`).join('\n')}
-  <div class="jump-foot">
-    <a href="#index">${icon('search')}${t.backToIndex}</a>
+    <a class="back" href="#index">${icon('prev')}${t.back}</a>
+    <a class="bar-home" href="#index" tabindex="-1" aria-hidden="true">observe<span class="tld">.tw</span></a>
+    <nav class="turn" aria-label="${t.turn}">
+      <a class="go-prev" aria-label="${t.prev}">${icon('prev', 20)}</a>
+      <span class="place" role="status"></span>
+      <a class="go-next" aria-label="${t.next}">${icon('next', 20)}</a>
+    </nav>
     <a class="other-lang" href="${t.other.href}" hreflang="${t.other.hreflang}" lang="${t.other.lang}">${t.other.text}</a>
   </div>
-</nav>
+</header>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -223,7 +225,7 @@ ${ids.map(pick).map(local).map((p) => `    <li><a href="#${p.id}">${logo(p, 24)}
 <main class="wrap">
   <section class="index" id="index" aria-labelledby="index-title" tabindex="-1">
     <div class="index-head">
-      <h2 id="index-title">${t.index}</h2>
+      <div><h2 id="index-title">${t.index}</h2><p class="hint">${t.hint}</p></div>
       <search class="search">
         <label class="sr-only" for="q">${t.search}</label>
         ${icon('search')}
@@ -246,18 +248,25 @@ ${group('more', t.more, more, t.moreNote)}
     </div>
   </section>
 
-  <div class="sites">
-${sections.slice(0, main.length).join('\n\n')}
-
-<div class="more" id="more">
-  <h2>${t.more}</h2>
-  <p>${t.moreNote}</p>
-</div>
-
-${sections.slice(main.length).join('\n\n')}
+  <div class="console">
+    <nav class="rail" aria-label="${t.jumpLabel}">
+      <p class="rail-filter" hidden><span></span><button type="button">${t.reset}</button></p>
+${[[t.main, main], [t.more, more]].map(([title, ids]) => `      <div>
+        <h2>${title}</h2>
+        <ul>
+${ids.map(pick).map(local).map((p) => `          <li data-id="${p.id}"><a href="#${p.id}">${logo(p, 24)}<span>${esc(p.name)}</span></a></li>`).join('\n')}
+        </ul>
+      </div>`).join('\n')}
+    </nav>
+    <div class="sites">
+${sections.join('\n\n')}
+      <nav class="pager" aria-label="${t.onward}">
+        <a class="go-prev"><span>${icon('prev')}${t.prev}</span><b></b></a>
+        <a class="go-next"><span>${t.next}${icon('next')}</span><b></b></a>
+      </nav>
+    </div>
   </div>
 </main>
-<script>if (matchMedia('(max-width: 800px)').matches) document.querySelectorAll('.about').forEach((d) => { d.open = '#' + d.closest('.site').id === location.hash; });</script>
 
 <footer>
   <div class="wrap">
@@ -267,7 +276,7 @@ ${sections.slice(main.length).join('\n\n')}
     </figure>
     <p class="source">${t.source}${lang === 'zh' ? '：' : ': '}<a href="https://github.com/skyhong2002/observe.tw" target="_blank" rel="noopener">skyhong2002/observe.tw</a></p>
     <div class="colophon">
-      <a href="#top">✦ observe.tw</a>
+      <a href="#index">✦ observe.tw</a>
       <span>
         <a href="https://skyhong.tw" target="_blank" rel="noopener">Sky Hong</a>
         <a href="https://github.com/skyhong2002" target="_blank" rel="noopener">GitHub</a>
@@ -324,7 +333,8 @@ PocketLog 目前沒有公開服務網址；按鈕連到開源 repo。OmniObserve
 ## 更新內容
 
 - 繁中專案介紹：\`demo/projects.js\`；英文：\`demo/projects.en.js\`。版面文字與兩頁的結構在 \`scripts/build-home.mjs\`，樣式在 \`scripts/home.css\`、\`scripts/gallery.css\`。不要直接改 \`index.html\` 或 \`en/index.html\`。
-- 每個專案三張功能截圖：\`demo/screenshots.js\`；拍攝來源與示範資料說明：\`.github/SCREENSHOTS.md\`。全部以 1600 × 1000（16:10）瀏覽器畫面重拍並輸出 AVIF。圖下的分頁標出每張內容，也支援左右鍵與手機滑動；點圖可放大檢視並連回原頁。
+- 每個專案三張功能截圖：\`demo/screenshots.js\`；拍攝來源與示範資料說明：\`.github/SCREENSHOTS.md\`。全部以 1600 × 1000（16:10）瀏覽器畫面重拍並輸出 AVIF。頁面上只顯示各圖最有代表性的範圍（\`wide\`、\`phone\`），點圖可看完整畫面並連回原頁。分頁標出每張內容，也支援左右鍵與手機滑動。
+- 首頁先列目錄，選了專案才顯示該專案（網址為 \`#專案代號\`）；關閉 JavaScript 時所有專案依序列在目錄下方。
 - 執行 \`node scripts/build-home.mjs\`，同步中英首頁、主題數量、目錄及本 README。
 - 執行 \`node scripts/pulse.mjs\` 更新首頁與 demo 使用的公開讀數。部署 workflow 每小時取得新讀數，失敗的項目保留上次數值並標為過期，首頁會顯示那次讀數的日期。
 - \`demo/5\`、\`demo/6\`、\`demo/7\`、\`demo/8\` 是歷史版型快照，不隨內容更新重建。

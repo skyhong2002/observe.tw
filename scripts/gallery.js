@@ -88,7 +88,7 @@
         <button type="button" class="viewer-next" aria-label="${t('下一張截圖', 'Next screenshot')}">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </button>
-        <a target="_blank" rel="noopener">${t('開啟這一頁', 'Open this page')} ↗</a>
+        <a target="_blank" rel="noopener"></a>
       </div>
     </div>`;
   document.body.append(dialog);
@@ -168,7 +168,9 @@
       viewerCaption.hidden = !caption;
       viewerCaption.textContent = caption?.textContent ?? '';
       dialog.querySelector('.viewer-count').textContent = `${current + 1} / ${slides.length}`;
-      dialog.querySelector('a').href = stage.href;
+      const link = dialog.querySelector('a');
+      link.href = stage.href;
+      link.textContent = `${stage.href.startsWith('https://github.com/') ? t('在 GitHub 查看', 'View on GitHub') : t('開啟這一頁', 'Open this page')} ↗`;
       positionImage();
     }
 
@@ -179,14 +181,15 @@
       else stage.setAttribute('aria-haspopup', 'dialog');
       stage.setAttribute('aria-label', `${hint.textContent} · ${name} · ${buttons[current].textContent}`);
       frame.classList.toggle('unavailable', failed);
+      frame.querySelector('.gallery-error').hidden = !failed;
+      hint.hidden = failed;
       if (caption) {
         caption.hidden = failed;
         if (failed) stage.removeAttribute('aria-describedby');
         else stage.setAttribute('aria-describedby', caption.id);
       }
       if (failed) {
-        frame.dataset.error = t('無法載入截圖', 'Screenshot unavailable');
-        announce(status, frame.dataset.error);
+        announce(status, t('無法載入截圖', 'Screenshot unavailable'));
       }
     }
 
@@ -261,7 +264,7 @@
         ++request;
         requested = current;
         images.removeAttribute('aria-busy');
-        frame.append(images);
+        frame.prepend(images);
         stage.focus({ preventScroll: true });
       }
     };

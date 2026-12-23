@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.className = /^#(?!index$|top$)./.test(location.hash) ? 'js project' : 'js'</script>
 <style>
 :root {
   --bg: #070a14;
@@ -40,7 +40,7 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { color-scheme: dark; scroll-padding-top: 55px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { color-scheme: dark; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -53,11 +53,15 @@ button { cursor: pointer; }
 a { color: var(--accent); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-h3[tabindex]:focus-visible, .index:focus-visible { outline: none; }
+h2[tabindex]:focus-visible, .index:focus-visible { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; width: 0; height: 0; }
 .icon { flex-shrink: 0; display: inline-block; vertical-align: -0.15em; }
 .wrap { max-width: 1068px; margin: 0 auto; padding: 0 24px; }
+/* The detail column is wide enough to read and low enough to show a whole
+   screenshot at once; the bar lines up with it. */
+:root { --detail: clamp(640px, calc((100dvh - 332px) * 1.6), 1000px); }
+.project .wrap { max-width: calc(232px + 52px + var(--detail) + 48px); }
 .nowrap { white-space: nowrap; }
 .tld { color: var(--gold); }
 .skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 10px 16px; border-radius: 8px; background: var(--gold); color: var(--bg); font-weight: 600; transform: translateY(-200%); }
@@ -95,7 +99,8 @@ h3[tabindex]:focus-visible, .index:focus-visible { outline: none; }
 /* Directory */
 .index { position: relative; padding-bottom: 60px; }
 .index-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.index h2, .more h2 { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.4; }
+.index h2 { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.4; }
+.hint { color: var(--text-dim); font-size: 14.5px; }
 .search { position: relative; display: block; width: 300px; }
 .search > .icon { position: absolute; left: 14px; top: 14px; color: var(--text-dim); pointer-events: none; }
 .search input {
@@ -107,7 +112,7 @@ h3[tabindex]:focus-visible, .index:focus-visible { outline: none; }
 .search input::-webkit-search-cancel-button { display: none; }
 .search input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
 .search-clear { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: none; color: var(--text-dim); }
-html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
+html:not(.js) :is(.search, .topics, .tags, .reading, .bar, .hint) { display: none; }
 .topics { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .topics button {
   min-height: 38px; padding: 0 14px;
@@ -116,7 +121,6 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
   transition: border-color 0.15s, background 0.15s;
 }
 .topics button span { margin-left: 2px; color: var(--text-dim); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.topics button.zero:not([aria-pressed="true"]) { color: var(--text-dim); }
 .topics button:hover { border-color: var(--edge); }
 .topics button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--bg); font-weight: 600; }
 .topics button[aria-pressed="true"] span { color: inherit; font-weight: 400; }
@@ -131,7 +135,7 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .tile { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0; color: inherit; text-decoration: none; }
 .tile .logo { width: 40px; height: 40px; border-radius: 9px; }
 .tile-text { min-width: 0; line-height: 1.45; }
-.tile-name, .site h3, .jump a { word-break: keep-all; overflow-wrap: anywhere; }
+.tile-name, .site h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .tile-name { display: block; font-size: 15.5px; font-weight: 600; text-wrap: balance; }
 .tile-sub { display: block; margin-top: 1px; color: var(--text-dim); font-size: 13px; text-wrap: pretty; }
 .tile:hover .tile-name { color: var(--accent); }
@@ -147,40 +151,20 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 /* The empty message already says it. */
 .result.none { position: absolute; clip-path: inset(50%); }
 
-/* Project sections */
-.site {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 52px; align-items: center;
-  padding: 60px 0; border-top: 1px solid var(--border);
-}
-.more + .site { border-top: 0; }
-.site.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-.site.flip .shot { order: -1; }
-.site-head { display: flex; align-items: center; gap: 14px; }
+/* One project at a time. Without JavaScript they follow the directory in one list. */
+.js .site:not(.open), .js:not(.project) :is(.console, .bar), .js.project :is(.hero, .index), html:not(.js) :is(.rail, .pager) { display: none; }
 .logo { flex-shrink: 0; border-radius: 12px; object-fit: contain; }
 .logo.boxed { background: #fff; padding: 4px; }
-.site-head-text { min-width: 0; }
-.domain { display: block; color: var(--text-dim); font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
-.site h3 { font-family: var(--serif); font-size: 26px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-.sub { margin-top: 14px; font-size: 16.5px; line-height: 1.6; text-wrap: pretty; }
-.reading { min-height: 34px; margin-top: 8px; font-size: 14px; line-height: 1.5; }
-.reading b { font-family: var(--latin); font-size: 28px; font-weight: 600; line-height: 1.15; font-variant-numeric: lining-nums; }
-.reading.pending b, .reading.failed b { font: inherit; line-height: 34px; color: var(--text-dim); }
-.reading.pending .unit, .reading.failed .unit { display: none; }
-.when { margin-left: 6px; color: var(--text-dim); font-size: 13px; white-space: nowrap; }
-.when::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--live); vertical-align: 1px; }
-.reading.stale .when::before { border: 1.5px solid var(--gold); background: none; }
-.reading.pending .when, .reading.failed .when { display: none; }
-.about { margin-top: 14px; }
-.about summary { display: none; }
-.desc { color: var(--text-dim); font-size: 15px; text-wrap: pretty; }
-.desc b, .feats b { color: var(--text); font-weight: 600; }
-.feats { display: grid; gap: 8px; margin-top: 16px; list-style: none; }
-.feats li { position: relative; padding-left: 18px; color: var(--text-dim); font-size: 14.5px; line-height: 1.65; }
-.feats li::before { content: ""; position: absolute; left: 1px; top: 0.7em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent); opacity: 0.65; }
-.spec { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 14px; font-size: 13.5px; line-height: 1.6; }
-.spec div { display: flex; gap: 8px; }
-.spec dt { color: var(--text-dim); white-space: nowrap; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.console { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 52px; }
+html:not(.js) .console { display: block; }
+.sites { width: 100%; max-width: var(--detail); }
+.site { padding-top: 32px; }
+html:not(.js) .site { padding: 48px 0; border-top: 1px solid var(--border); }
+.site-head { display: flex; align-items: center; gap: 16px; }
+.site-head-text { flex: 1; min-width: 0; }
+.site h2 { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.3; }
+.domain { display: block; margin-top: 2px; color: var(--text-dim); font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
 .visit {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px;
   border: 1px solid var(--gold); border-radius: 8px; background: var(--gold); color: var(--bg);
@@ -188,45 +172,63 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 }
 .visit:hover { filter: brightness(1.12); }
 .visit.quiet { background: none; color: var(--gold); }
-.repo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-dim); font: 12.5px/1.4 var(--mono); text-decoration: none; overflow-wrap: anywhere; }
-.repo:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
-.access-note { margin-top: 8px; color: var(--text-dim); font-size: 14px; }
-.tags { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
-.tags button { min-width: 28px; min-height: 32px; border: 0; background: none; color: var(--accent); font-size: 13.5px; }
-.tags button::before { content: "#"; margin-right: 2px; opacity: 0.7; }
+.lead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 28px; margin: 16px 0 18px; }
+.what { font-size: 17px; line-height: 1.6; }
+.access-note { color: var(--text-dim); font-size: 14.5px; }
+.reading { font-size: 14px; line-height: 1.5; }
+.reading b { font-family: var(--latin); font-size: 26px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+.reading:is(.pending, .failed) b { font: inherit; color: var(--text-dim); }
+.reading:is(.pending, .failed) :is(.unit, .when) { display: none; }
+.when { margin-left: 6px; color: var(--text-dim); font-size: 13px; white-space: nowrap; }
+.fresh .when::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--live); vertical-align: 1px; }
+.stale .when { color: var(--gold); }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; margin-top: 32px; }
+.slogan { margin-bottom: 8px; font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.5; text-wrap: balance; }
+.desc { color: var(--text-dim); font-size: 15.5px; line-height: 1.8; text-wrap: pretty; }
+.desc b { color: var(--text); font-weight: 600; }
+.feats { display: grid; gap: 14px; align-content: start; list-style: none; }
+.feats li { padding-left: 14px; border-left: 2px solid var(--border); color: var(--text-dim); font-size: 14.5px; line-height: 1.6; }
+.feats b { display: block; color: var(--text); font-size: 15px; font-weight: 600; }
+.spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 32px; }
+.spec > div { display: flex; align-items: center; gap: 16px; min-height: 45px; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.5; }
+.spec dt { flex: 0 0 6em; color: var(--text-dim); }
+.repo { display: inline-flex; align-items: center; min-height: 44px; font: 13px/1.4 var(--mono); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.tags dd { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.tags button { min-width: 28px; min-height: 44px; border: 0; background: none; color: var(--accent); }
 .tags button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.more { padding: 72px 0 0; border-top: 1px solid var(--border); }
-.more p { margin-top: 4px; color: var(--text-dim); font-size: 15px; }
 
-/* Bar and project menu, once the directory has scrolled away */
-.bar {
-  position: fixed; z-index: 20; inset: 0 0 auto;
-  border-bottom: 1px solid var(--border); background: var(--bg);
-  visibility: hidden; transform: translateY(-100%); transition: transform 0.2s ease-out, visibility 0.2s;
-}
-.bar.on { visibility: visible; transform: none; }
-.bar .wrap { display: flex; align-items: center; gap: 10px; height: 56px; }
-.bar-home { margin-right: auto; color: var(--text); font: 600 25px/44px var(--latin); text-decoration: none; }
-.bar button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: none; font-size: 14.5px; }
-.bar-filter { padding: 0 6px 0 0; color: var(--gold); white-space: nowrap; }
-.bar-jump { min-width: 0; padding: 0 0 0 10px; font-weight: 600; white-space: nowrap; }
-.bar-current { overflow: hidden; color: var(--text-dim); font-weight: 400; text-overflow: ellipsis; }
-.bar button:hover { color: var(--accent); }
-.jump {
-  position: fixed; inset: 64px max(16px, calc((100vw - 1020px) / 2)) auto auto;
-  width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 80px); overflow: auto; overscroll-behavior: contain;
-  padding: 12px; border: 1px solid var(--edge); border-radius: 12px; background: var(--surface); color: var(--text);
-}
-.jump ul { columns: 3; column-gap: 8px; list-style: none; }
-.jump li { break-inside: avoid; }
-.jump a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 8px; color: inherit; font-size: 14px; line-height: 1.4; text-decoration: none; }
-.jump a:hover { background: var(--raised); }
-.jump a[aria-current] { background: var(--raised); color: var(--gold); font-weight: 600; }
-.jump h2 { padding: 4px 10px; color: var(--gold); font-size: 13.5px; font-weight: 600; }
-.jump ul + h2 { margin-top: 10px; }
-.jump-foot { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
-.jump-foot a { color: var(--accent); }
-.jump .logo { width: 24px; height: 24px; border-radius: 6px; }
+/* Around the open project: the bar, the list beside it, the way on */
+.bar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.bar .wrap { display: flex; align-items: center; height: 56px; }
+.bar a { display: inline-flex; align-items: center; min-width: 28px; min-height: 44px; white-space: nowrap; color: var(--text); font-size: 15px; text-decoration: none; }
+.bar a:hover { color: var(--accent); }
+.back { gap: 6px; margin-left: -4px; padding-right: 14px; font-weight: 600; }
+.bar .bar-home { font: 600 24px/44px var(--latin); padding-left: 16px; border-left: 1px solid var(--border); min-height: 0; line-height: 28px; }
+.turn { display: flex; align-items: center; margin: 0 22px 0 auto; }
+.turn a { justify-content: center; width: 44px; }
+.place { min-width: 4em; color: var(--text-dim); font-size: 14.5px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.turn .off { color: var(--border); }
+.rail { position: sticky; top: 56px; align-self: start; max-height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; margin-left: -10px; padding: 22px 0 24px; }
+.rail h2 { padding: 6px 10px; color: var(--gold); font-size: 13.5px; font-weight: 600; }
+.rail div + div { margin-top: 10px; }
+.rail ul { list-style: none; }
+.rail a { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 5px 10px; border-radius: 8px; color: var(--text); font-size: 14px; line-height: 1.4; text-decoration: none; }
+.rail a:hover { background: var(--surface); }
+.rail a[aria-current] { background: var(--raised); color: var(--gold); font-weight: 600; }
+.rail .logo { width: 22px; height: 22px; border-radius: 5px; }
+.rail .logo.boxed { padding: 2px; }
+.rail a:focus-visible { outline-offset: -2px; }
+.rail-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0 10px 8px; color: var(--text-dim); font-size: 14px; }
+.rail-filter button { min-height: 34px; border: 0; background: none; color: var(--accent); font-size: 14px; }
+.rail-filter button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; margin: 48px 0 24px; border-block: 1px solid var(--border); }
+.pager a { padding: 16px 0; color: var(--text); text-decoration: none; }
+.pager .off { visibility: hidden; }
+.pager .go-next { text-align: right; }
+.pager span { display: block; color: var(--text-dim); font-size: 13.5px; }
+.pager span .icon { margin: 0 2px; }
+.pager b { font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+.pager a:hover b { color: var(--accent); }
 
 /* Footer */
 footer { margin-top: 24px; padding: 64px 0 40px; border-top: 1px solid var(--border); }
@@ -239,57 +241,57 @@ cite { font-style: normal; }
 .colophon span { display: flex; gap: 22px; }
 .colophon a:hover { color: var(--accent); }
 
-@media (min-width: 1069px) {
-  /* Screenshots reach past the text column toward the edge of the window. */
-  .site { --bleed: min(180px, calc((100vw - 1068px) / 2)); }
-  .site .shot { min-width: 0; width: calc(100% + var(--bleed)); }
-  .site.flip .shot { margin-left: calc(-1 * var(--bleed)); }
-}
 @media (max-width: 1000px) {
   /* The introduction wraps before it reaches the starbird. */
   .starbird { width: 200px; right: 28px; top: -36px; }
   .tagline { max-width: min(33em, calc(100% - 230px)); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .jump ul { columns: 2; }
-}
-@media (max-width: 800px) {
-  .site, .site.flip { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 44px 0; }
-  .site.flip .shot { order: 0; }
-  .more { padding-top: 48px; }
-  .index { padding-bottom: 48px; }
-  .about { margin-top: 4px; }
-  .about summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 14.5px; font-weight: 600; cursor: pointer; list-style: none; }
-  .about summary::-webkit-details-marker { display: none; }
-  .about[open] summary .icon { transform: rotate(180deg); }
-  .links { margin-top: 12px; }
+  .console { display: block; }
+  .js:not(.project) .console { display: none; }
+  .rail { display: none; }
+  .project .wrap { max-width: calc(var(--detail) + 48px); }
+  .sites { margin: 0 auto; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
-  .hero { padding: 64px 0 24px; }
+  .hero { padding: 64px 0 20px; }
   .hero h1 { font-size: clamp(42px, 12.5vw, 50px); }
   .lang-switch { right: 20px; top: -58px; }
   .starbird { width: 26vw; right: 20px; top: -16px; filter: drop-shadow(0 0 16px rgba(143, 211, 255, 0.35)); }
   .tagline { max-width: none; margin-top: 30px; font-size: 16px; }
   .index-head { display: block; }
-  .search { width: 100%; margin-top: 10px; }
-  .topics { flex-wrap: nowrap; margin: 12px -20px 0; padding: 4px 56px 4px 20px; mask-image: linear-gradient(to left, transparent, #000 56px); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .topics button { min-height: 44px; flex-shrink: 0; }
+  .search { width: 100%; margin-top: 12px; }
+  .topics { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; justify-content: start; margin: 12px -20px 0; padding: 4px 56px 4px 20px; mask-image: linear-gradient(to left, transparent, #000 56px); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .topics button { min-height: 40px; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile-open span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px 0 11px; border: 1px solid var(--edge); border-radius: 8px; }
-  .tags button { min-height: 44px; }
   .index-group > p { display: block; margin: 2px 0 0; }
-  .bar-filter span { max-width: 7em; overflow: hidden; text-overflow: ellipsis; }
-  .jump { inset: 60px 12px auto; width: auto; max-height: calc(100dvh - 72px); padding: 8px; }
-  .jump h2 { padding: 2px 6px; }
-  .jump ul { column-gap: 4px; }
-  .jump a { padding: 6px; font-size: 13.5px; }
+  .bar .bar-home { display: none; }
+  .turn { margin: 0 auto; }
+  .site { padding-top: 24px; }
+  .site-head { flex-wrap: wrap; gap: 14px; }
+  .site-head .logo { width: 56px; height: 56px; }
+  .site h2 { font-size: 25px; }
+  .site .links { order: 1; width: 100%; }
+  .visit { flex: 1; justify-content: center; }
+  .lead { margin: 14px 0 20px; gap: 6px; }
+  .about, .spec { grid-template-columns: minmax(0, 1fr); }
+  .about { gap: 24px; margin-top: 26px; }
+}
+@media (max-height: 480px) {
+  .hero { padding: 44px 0 14px; }
+  .hero h1 { font-size: 44px; }
+  .starbird { width: 130px; top: -26px; }
+  .lang-switch { top: -42px; }
+  .tagline { margin-top: 6px; max-width: calc(100% - 170px); font-size: 15px; }
+  .topics { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, #000 56px); padding-right: 56px; }
+  .index-group { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .starbird { animation: none; }
-  .bar { transition: none; }
 }
 @media (forced-colors: active) {
-  .topics button[aria-pressed="true"], .jump a[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .topics button[aria-pressed="true"], .rail a[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 .gallery, .gallery-viewer {
   --control-edge: #63708b;
@@ -318,12 +320,6 @@ cite { font-style: normal; }
   padding: 6px 14px;
   font-size: 13px;
 }
-.shot-bar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--control-edge);
-}
 .shot-hint { flex: none; margin-left: auto; }
 .gallery-stage[aria-haspopup] .shot-hint::before {
   content: "";
@@ -343,19 +339,6 @@ cite { font-style: normal; }
 }
 .gallery-frame { background: var(--bg, #070a14); }
 .gallery-frame.unavailable .gallery-images { visibility: hidden; }
-/* A broken image can render fallback content even before enhancement. */
-.gallery-slide::before, .gallery-frame.unavailable::after {
-  content: "無法載入截圖";
-  background: var(--bg, #070a14);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  text-align: center;
-}
-.gallery-slide:lang(en)::before { content: "Screenshot unavailable"; }
-.gallery-frame.unavailable::after { content: attr(data-error); }
 .gallery-slide:not([hidden]) {
   display: block;
   position: absolute;
@@ -364,13 +347,41 @@ cite { font-style: normal; }
   height: 100%;
   object-fit: contain;
 }
+/* In the page: the part of the screenshot worth reading, from its own rectangle.
+   In the viewer the same images are shown whole. */
+.gallery-frame { overflow: hidden; }
+.gallery-frame .gallery-slide {
+  --x: var(--wide-x);
+  --y: var(--wide-y);
+  --w: var(--wide-w);
+  inset: auto;
+  left: calc(-100% * var(--x) / var(--w));
+  top: calc(-100% * var(--y) / (var(--w) * 0.625));
+  width: calc(160000% / var(--w));
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
 @media (max-width: 600px) {
-  /* Only clip inside the page frame. The same images move into the viewer. */
-  .gallery-frame { overflow: hidden; }
   .gallery-frame .gallery-slide {
-    transform: scale(var(--zoom, 1.7));
-    transform-origin: var(--focus, 20% 0%);
+    --x: var(--phone-x);
+    --y: var(--phone-y);
+    --w: var(--phone-w);
   }
+}
+.gallery-error:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: var(--text-dim, #a3adc2);
+}
+.gallery-error span {
+  padding: 9px 18px;
+  border: 1px solid var(--control-edge);
+  border-radius: 8px;
+  color: var(--text, #d8dee9);
 }
 .gallery-controls:not([hidden]) {
   display: grid;
@@ -403,10 +414,10 @@ cite { font-style: normal; }
 .gallery-controls [aria-pressed="true"]::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 15%;
-  right: 15%;
-  border-bottom: 3px solid;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 2px solid;
 }
 .shot-caption, .gallery-status.error {
   display: block;
@@ -415,10 +426,7 @@ cite { font-style: normal; }
   font-size: 13px;
   padding: 7px 12px;
 }
-.shot-caption { white-space: pre-line; text-wrap: balance; }
-.gallery > .shot-caption { border-top: 1px solid var(--border, #1f2740); }
 .shot-bar .shot-caption { padding: 0; text-align: left; }
-.shot-bar .shot-caption:empty, .shot-bar .shot-caption:not(:empty, [hidden]) ~ i { display: none; }
 .gallery-status.error { color: var(--gold, #d9b46a); }
 .gallery-status:not(.error) {
   position: absolute;
@@ -446,7 +454,6 @@ cite { font-style: normal; }
   .gallery-controls button:lang(en) { font-size: 12.5px; letter-spacing: -.015em; padding-inline: 3px; }
   .shot-bar:lang(en) { padding-inline: 8px; }
   .gallery-stage[aria-haspopup] .shot-caption ~ .shot-hint::before { display: none; }
-  .gallery > .shot-caption:lang(en) { padding-inline: 6px; font-size: 12px; }
 }
 
 /* The image stack moves into the shared modal. Its frame keeps the page in place. */
@@ -551,51 +558,24 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 16 16"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.6-1.4L14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
 </svg>
 <a class="skip" href="#index">跳到專案目錄</a>
 
-<div class="bar" inert>
+<header class="bar">
   <div class="wrap">
-    <a class="bar-home" href="#top" aria-label="回到頁首">observe<span class="tld">.tw</span></a>
-    <button type="button" class="bar-filter" hidden><span></span><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <button type="button" class="bar-jump" popovertarget="jump">目錄<span class="bar-current"></span><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></button>
-  </div>
-</div>
-<nav class="jump" id="jump" popover aria-label="所有專案">
-  <h2>觀測站</h2>
-  <ul>
-    <li><a href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="24" height="24"><span>新文易數</span></a></li>
-    <li><a href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="24" height="24"><span>有影儀表板</span></a></li>
-    <li><a href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="24" height="24"><span>部落格觀察</span></a></li>
-    <li><a href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="24" height="24"><span>rep0rter</span></a></li>
-    <li><a href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="24" height="24"><span>網站<wbr>雷達</span></a></li>
-    <li><a href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="24" height="24"><span>urtube</span></a></li>
-    <li><a href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="24" height="24"><span>MyZilla<span class="badge">邀請制</span></span></a></li>
-    <li><a href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="24" height="24"><span>口琴<wbr>觀測站</span></a></li>
-    <li><a href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="24" height="24"><span>竹梅活動<wbr>觀測站</span></a></li>
-    <li><a href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="24" height="24"><span>UniCourse 查課</span></a></li>
-    <li><a href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="24" height="24"><span>2026 市長<wbr>官方<wbr>來源<wbr>觀測站</span></a></li>
-    <li><a href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="24" height="24"><span>開票<wbr>畫面<wbr>觀測站</span></a></li>
-    <li><a href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="24" height="24"><span>沈伯洋學界<wbr>後援會署名<wbr>地圖</span></a></li>
-    <li><a href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="24" height="24"><span>localplaud<span class="badge">需登入</span></span></a></li>
-  </ul>
-  <h2>更多專案</h2>
-  <ul>
-    <li><a href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="24" height="24"><span>PocketLog<span class="badge">開發中</span></span></a></li>
-    <li><a href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="24" height="24"><span>AfterImage</span></a></li>
-    <li><a href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="24" height="24"><span>Skychopath.</span></a></li>
-    <li><a href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="24" height="24"><span>Weave In</span></a></li>
-    <li><a href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="24" height="24"><span>infovore</span></a></li>
-    <li><a href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="24" height="24"><span>Sky Status</span></a></li>
-    <li><a href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="24" height="24"><span>HarpScore</span></a></li>
-  </ul>
-  <div class="jump-foot">
-    <a href="#index"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>目錄與搜尋</a>
+    <a class="back" href="#index"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-prev"/></svg>目錄</a>
+    <a class="bar-home" href="#index" tabindex="-1" aria-hidden="true">observe<span class="tld">.tw</span></a>
+    <nav class="turn" aria-label="前後專案">
+      <a class="go-prev" aria-label="上一個"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-prev"/></svg></a>
+      <span class="place" role="status"></span>
+      <a class="go-next" aria-label="下一個"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg></a>
+    </nav>
     <a class="other-lang" href="/en/" hreflang="en" lang="en">English</a>
   </div>
-</nav>
+</header>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -609,7 +589,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
 <main class="wrap">
   <section class="index" id="index" aria-labelledby="index-title" tabindex="-1">
     <div class="index-head">
-      <h2 id="index-title">專案目錄</h2>
+      <div><h2 id="index-title">專案目錄</h2><p class="hint">選一個看介紹與截圖，或直接開啟網站。</p></div>
       <search class="search">
         <label class="sr-only" for="q">搜尋專案</label>
         <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>
@@ -691,7 +671,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
         </li>
         <li data-id="plaud">
           <a class="tile" href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">localplaud<span class="badge">需登入</span></span><span class="tile-sub">自架的錄音轉錄、摘要與問答</span></span></a>
-          <a class="tile-open" href="https://plaud.observe.tw" target="_blank" rel="noopener" aria-label="開啟 localplaud（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile-open" href="https://skyhong2002.github.io/localplaud/demo/" target="_blank" rel="noopener" aria-label="示範 localplaud（新分頁）"><span>示範<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         </ul>
       </section>
@@ -735,1101 +715,1174 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
     </div>
   </section>
 
-  <div class="sites">
-<section class="site" id="tag" data-tags="news politics" data-alias="tag 新文易數 News Tags One story, every outlet’s headline 同一件事，各家怎麼說" aria-labelledby="tag-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/tag-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">tag.observe.tw</span>
-        <h3 id="tag-name" tabindex="-1">新文易數</h3>
+  <div class="console">
+    <nav class="rail" aria-label="所有專案">
+      <p class="rail-filter" hidden><span></span><button type="button">顯示全部專案</button></p>
+      <div>
+        <h2>觀測站</h2>
+        <ul>
+          <li data-id="tag"><a href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="24" height="24"><span>新文易數</span></a></li>
+          <li data-id="youtube"><a href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="24" height="24"><span>有影儀表板</span></a></li>
+          <li data-id="blogs"><a href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="24" height="24"><span>部落格觀察</span></a></li>
+          <li data-id="rep0rter"><a href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="24" height="24"><span>rep0rter</span></a></li>
+          <li data-id="site"><a href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="24" height="24"><span>網站雷達</span></a></li>
+          <li data-id="urtube"><a href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="24" height="24"><span>urtube</span></a></li>
+          <li data-id="myzilla"><a href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="24" height="24"><span>MyZilla</span></a></li>
+          <li data-id="harmonica"><a href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="24" height="24"><span>口琴觀測站</span></a></li>
+          <li data-id="chumei"><a href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="24" height="24"><span>竹梅活動觀測站</span></a></li>
+          <li data-id="unicourse"><a href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="24" height="24"><span>UniCourse 查課</span></a></li>
+          <li data-id="mayor2026"><a href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="24" height="24"><span>2026 市長官方來源觀測站</span></a></li>
+          <li data-id="tally"><a href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="24" height="24"><span>開票畫面觀測站</span></a></li>
+          <li data-id="puma-academic"><a href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="24" height="24"><span>沈伯洋學界後援會署名地圖</span></a></li>
+          <li data-id="plaud"><a href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="24" height="24"><span>localplaud</span></a></li>
+        </ul>
       </div>
+      <div>
+        <h2>更多專案</h2>
+        <ul>
+          <li data-id="pocketlog"><a href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="24" height="24"><span>PocketLog</span></a></li>
+          <li data-id="afterimage"><a href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="24" height="24"><span>AfterImage</span></a></li>
+          <li data-id="blog"><a href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="24" height="24"><span>Skychopath.</span></a></li>
+          <li data-id="weave"><a href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="24" height="24"><span>Weave In</span></a></li>
+          <li data-id="infovore"><a href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="24" height="24"><span>infovore</span></a></li>
+          <li data-id="status"><a href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="24" height="24"><span>Sky Status</span></a></li>
+          <li data-id="harpscore"><a href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="24" height="24"><span>HarpScore</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sites">
+<section class="site" id="tag" data-tags="news politics" data-alias="tag 新文易數 News Tags One story, every outlet’s headline 同一件事，各家怎麼說" aria-labelledby="tag-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/tag-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="tag-name" tabindex="-1">新文易數</h2>
+      <span class="domain">tag.observe.tw</span>
     </div>
-    <p class="sub">同一件事，各家怎麼說</p>
+    <div class="links"><a class="visit" href="https://tag.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">比較各家媒體怎麼報同一則新聞</p>
     <p class="reading" data-pulse="tag"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">則新聞 · 過去 24 小時</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">收集<b>臺灣與部分國際新聞來源</b>的公開文章，把標籤、事件、議題、媒體與署名整理成可以比較的資料：正在升溫的關鍵字、同一件事在各家的標題寫法，以及報導之間的內文相似與明示引用關係。</p>
-      <ul class="feats">
-        <li><b>同題不同標與事件時間線</b> — 各家標題並排，追蹤事件前後的延續關係</li>
-        <li><b>媒體關係與記者動態</b> — 比較內文相似、共同署名與明示引用，附原始文章證據</li>
-        <li><b>追蹤、公開 API 與即時看板</b> — 追蹤標籤、媒體、記者與事件，提供私人 RSS、開放 API 與輪播看板</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每 9–60 分鐘</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://tag.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/tag.observe.tw" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/tag.observe.tw<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="politics">選舉政治</button></div>
+
   </div>
   <!-- gallery:tag -->
   <div class="shot gallery" role="region" data-name="新文易數" aria-label="新文易數 功能截圖">
-    <a class="gallery-stage" id="tag-shot" href="https://tag.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 新文易數 · 新聞焦點與熱門關鍵字">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-tag.avif?v=893af63a2663" data-url="https://tag.observe.tw/" style="--focus:23% 16%" alt="新文易數：新聞焦點與熱門關鍵字截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-tag-event.avif?v=46f1828cbf50" data-url="https://tag.observe.tw/eve/914/" style="--focus:22% 12%" alt="新文易數：同題不同標與事件脈絡截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-tag-relations.avif?v=cb0d2bd70de5" data-url="https://tag.observe.tw/similarity/" style="--focus:33% 78%" alt="新文易數：媒體報導關係截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="tag-shot" aria-pressed="true">新聞<wbr>焦點與<wbr>熱門<wbr>關鍵字</button>
       <button type="button" data-slide="1" aria-controls="tag-shot" aria-pressed="false">同題不同標與<wbr>事件<wbr>脈絡</button>
       <button type="button" data-slide="2" aria-controls="tag-shot" aria-pressed="false">媒體<wbr>報導<wbr>關係</button>
     </div>
+    <a class="gallery-stage" id="tag-shot" href="https://tag.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 新文易數 · 新聞焦點與熱門關鍵字">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-tag.avif?v=893af63a2663" data-url="https://tag.observe.tw/" style="--wide-x:160;--wide-y:0;--wide-w:1280;--phone-x:270;--phone-y:64;--phone-w:740" alt="新文易數：新聞焦點與熱門關鍵字截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-tag-event.avif?v=46f1828cbf50" data-url="https://tag.observe.tw/eve/914/" style="--wide-x:160;--wide-y:0;--wide-w:1280;--phone-x:168;--phone-y:66;--phone-w:640" alt="新文易數：同題不同標與事件脈絡截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-tag-relations.avif?v=cb0d2bd70de5" data-url="https://tag.observe.tw/similarity/" style="--wide-x:160;--wide-y:0;--wide-w:1280;--phone-x:160;--phone-y:140;--phone-w:1000" alt="新文易數：媒體報導關係截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:tag -->
+  <div class="about">
+    <div>
+      <p class="slogan">同一件事，各家怎麼說</p>
+      <p class="desc">收集<b>臺灣與部分國際新聞來源</b>的公開文章，把標籤、事件、議題、媒體與署名整理成可以比較的資料：正在升溫的關鍵字、同一件事在各家的標題寫法，以及報導之間的內文相似與明示引用關係。</p>
+    </div>
+    <ul class="feats">
+      <li><b>同題不同標與事件時間線</b>各家標題並排，追蹤事件前後的延續關係</li>
+      <li><b>媒體關係與記者動態</b>比較內文相似、共同署名與明示引用，附原始文章證據</li>
+      <li><b>追蹤、公開 API 與即時看板</b>追蹤標籤、媒體、記者與事件，提供私人 RSS、開放 API 與輪播看板</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每 9–60 分鐘</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/tag.observe.tw" target="_blank" rel="noopener">skyhong2002/tag.observe.tw<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="politics">選舉政治</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="youtube" data-tags="youtube news politics" data-alias="youtube 有影儀表板 YouTube Board One story, every channel’s take 同一件事，各台怎麼說" aria-labelledby="youtube-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">youtube.observe.tw</span>
-        <h3 id="youtube-name" tabindex="-1">有影儀表板</h3>
-      </div>
+<section class="site" id="youtube" data-tags="youtube news politics" data-alias="youtube 有影儀表板 YouTube Board One story, every channel’s take 同一件事，各台怎麼說" aria-labelledby="youtube-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="youtube-name" tabindex="-1">有影儀表板</h2>
+      <span class="domain">youtube.observe.tw</span>
     </div>
-    <p class="sub">同一件事，各台怎麼說</p>
+    <div class="links"><a class="visit" href="https://youtube.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">各家 YouTube 頻道在播什麼</p>
     <p class="reading" data-pulse="youtube"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">次觀看 · 本週</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">觀測<b>三千多個公開 YouTube 頻道、百萬支以上影片</b>：新聞台、電視台與政治頻道正在直播什麼、哪些議題在升溫，並以新文易數的新聞標籤比對影片標題，看各台怎麼談同一件事。</p>
-      <ul class="feats">
-        <li><b>直播熱度與電視牆</b> — 目前直播排行、同時在線人數與多台並排的直播電視牆</li>
-        <li><b>熱門標籤與文字雲</b> — 以新文易數的新聞標籤比對影片標題與說明，依頻道加權熱度排序</li>
-        <li><b>議題與事件時間軸</b> — AI 整理每日議題與事件脈絡，附引用影片可回頭核對</li>
-        <li><b>選戰報表</b> — 縣市候選人與地方政治關鍵字</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每 1–9 分鐘</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://youtube.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/youtube-board" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/youtube-board<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="youtube">YouTube</button><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="politics">選舉政治</button></div>
+
   </div>
   <!-- gallery:youtube -->
   <div class="shot gallery" role="region" data-name="有影儀表板" aria-label="有影儀表板 功能截圖">
-    <a class="gallery-stage" id="youtube-shot" href="https://youtube.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 有影儀表板 · 熱門關鍵字與頻道動態">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-youtube.avif?v=53039760436e" data-url="https://youtube.observe.tw/" style="--focus:34% 29%" alt="有影儀表板：熱門關鍵字與頻道動態截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-youtube-live.avif?v=08d12e8467e8" data-url="https://youtube.observe.tw/live/current?or=1,2,12,13,14,81" style="--focus:29% 68%;--zoom:1.85" alt="有影儀表板：直播熱度排行截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-youtube-topics.avif?v=c9130e3b6803" data-url="https://youtube.observe.tw/ai/days" style="--focus:33% 91%" alt="有影儀表板：每日議題與各台觀點截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="youtube-shot" aria-pressed="true">熱門<wbr>關鍵字與<wbr>頻道<wbr>動態</button>
       <button type="button" data-slide="1" aria-controls="youtube-shot" aria-pressed="false">直播<wbr>熱度<wbr>排行</button>
       <button type="button" data-slide="2" aria-controls="youtube-shot" aria-pressed="false">每日<wbr>議題與各台觀點</button>
     </div>
+    <a class="gallery-stage" id="youtube-shot" href="https://youtube.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 有影儀表板 · 熱門關鍵字與頻道動態">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-youtube.avif?v=53039760436e" data-url="https://youtube.observe.tw/" style="--wide-x:220;--wide-y:0;--wide-w:1160;--phone-x:492;--phone-y:130;--phone-w:640" alt="有影儀表板：熱門關鍵字與頻道動態截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-youtube-live.avif?v=08d12e8467e8" data-url="https://youtube.observe.tw/live/current?or=1,2,12,13,14,81" style="--wide-x:220;--wide-y:0;--wide-w:1160;--phone-x:232;--phone-y:418;--phone-w:640" alt="有影儀表板：直播熱度排行截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-youtube-topics.avif?v=c9130e3b6803" data-url="https://youtube.observe.tw/ai/days" style="--wide-x:220;--wide-y:0;--wide-w:1160;--phone-x:232;--phone-y:70;--phone-w:660" alt="有影儀表板：每日議題與各台觀點截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:youtube -->
+  <div class="about">
+    <div>
+      <p class="slogan">同一件事，各台怎麼說</p>
+      <p class="desc">觀測<b>三千多個公開 YouTube 頻道、百萬支以上影片</b>：新聞台、電視台與政治頻道正在直播什麼、哪些議題在升溫，並以新文易數的新聞標籤比對影片標題，看各台怎麼談同一件事。</p>
+    </div>
+    <ul class="feats">
+      <li><b>直播熱度與電視牆</b>目前直播排行、同時在線人數與多台並排的直播電視牆</li>
+      <li><b>熱門標籤與文字雲</b>以新文易數的新聞標籤比對影片標題與說明，依頻道加權熱度排序</li>
+      <li><b>議題與事件時間軸</b>AI 整理每日議題與事件脈絡，附引用影片可回頭核對</li>
+      <li><b>選戰報表</b>縣市候選人與地方政治關鍵字</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每 1–9 分鐘</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/youtube-board" target="_blank" rel="noopener">skyhong2002/youtube-board<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="youtube">YouTube</button><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="politics">選舉政治</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="blogs" data-tags="blog" data-alias="blogs 部落格觀察 Blog Watch Every kind of life, each written its own way 每一種生活，各自怎麼寫" aria-labelledby="blogs-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/blogs-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">weblog.tw</span>
-        <h3 id="blogs-name" tabindex="-1">部落格觀察</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/blogs-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="blogs-name" tabindex="-1">部落格觀察</h2>
+      <span class="domain">weblog.tw</span>
     </div>
-    <p class="sub">每一種生活，各自怎麼寫</p>
-    <p class="reading" data-pulse="blogs"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">篇部落格文章</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">新文易數的姊妹站，把同一套方法用在<b>獨立部落格</b>：從公開的 RSS、Atom 與 sitemap 收錄文章，找出部落格之間在正文裡互相引用的段落，以及近期大家都在寫的共同話題。</p>
-      <ul class="feats">
-        <li><b>正文引用與關係圖</b> — 近 90 天文章裡寫到其他部落格的句子，連成全站關係圖</li>
-        <li><b>共同話題排行</b> — 近 30 天多個部落格同時在寫的詞，依熱度與參與站數排序</li>
-        <li><b>追蹤與個人 RSS</b> — 登入追蹤喜歡的部落格，匯出個人 RSS 與 OPML</li>
-        <li><b>自動探索新站</b> — 每週探索候選部落格，RSS 與首頁身分核對通過才收錄</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每小時</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS · OPML</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://weblog.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/blog-observe-tw" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/blog-observe-tw<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="blog">部落格</button></div>
+    <div class="links"><a class="visit" href="https://weblog.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">獨立部落格在聊什麼、誰引用了誰</p>
+    <p class="reading" data-pulse="blogs"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">篇部落格文章 · 累計收錄</span> <span class="when"></span></p>
+
   </div>
   <!-- gallery:blogs -->
   <div class="shot gallery" role="region" data-name="部落格觀察" aria-label="部落格觀察 功能截圖">
-    <a class="gallery-stage" id="blogs-shot" href="https://weblog.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 部落格觀察 · 共同話題與部落格引用">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-blogs.avif?v=a00ee5d8fb71" data-url="https://weblog.tw/" style="--focus:51% 17%" alt="部落格觀察：共同話題與部落格引用截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-blogs-mentions.avif?v=61d33d9b6b4b" data-url="https://weblog.tw/mentions/" style="--focus:30% 27%;--zoom:1.8" alt="部落格觀察：文章中的引用段落截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-blogs-relations.avif?v=083c345ee070" data-url="https://weblog.tw/relations/" style="--focus:50% 74%" alt="部落格觀察：部落格引用關係圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="blogs-shot" aria-pressed="true">共同<wbr>話題與<wbr>部落格引用</button>
       <button type="button" data-slide="1" aria-controls="blogs-shot" aria-pressed="false">文章<wbr>中的<wbr>引用<wbr>段落</button>
       <button type="button" data-slide="2" aria-controls="blogs-shot" aria-pressed="false">部落格引用<wbr>關係圖</button>
     </div>
+    <a class="gallery-stage" id="blogs-shot" href="https://weblog.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 部落格觀察 · 共同話題與部落格引用">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-blogs.avif?v=a00ee5d8fb71" data-url="https://weblog.tw/" style="--wide-x:220;--wide-y:0;--wide-w:1160;--phone-x:424;--phone-y:60;--phone-w:684" alt="部落格觀察：共同話題與部落格引用截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-blogs-mentions.avif?v=61d33d9b6b4b" data-url="https://weblog.tw/mentions/" style="--wide-x:220;--wide-y:0;--wide-w:1160;--phone-x:232;--phone-y:70;--phone-w:570" alt="部落格觀察：文章中的引用段落截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-blogs-relations.avif?v=083c345ee070" data-url="https://weblog.tw/relations/" style="--wide-x:220;--wide-y:0;--wide-w:1160;--phone-x:232;--phone-y:130;--phone-w:800" alt="部落格觀察：部落格引用關係圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:blogs -->
+  <div class="about">
+    <div>
+      <p class="slogan">每一種生活，各自怎麼寫</p>
+      <p class="desc">新文易數的姊妹站，把同一套方法用在<b>獨立部落格</b>：從公開的 RSS、Atom 與 sitemap 收錄文章，找出部落格之間在正文裡互相引用的段落，以及近期大家都在寫的共同話題。</p>
+    </div>
+    <ul class="feats">
+      <li><b>正文引用與關係圖</b>近 90 天文章裡寫到其他部落格的句子，連成全站關係圖</li>
+      <li><b>共同話題排行</b>近 30 天多個部落格同時在寫的詞，依熱度與參與站數排序</li>
+      <li><b>追蹤與個人 RSS</b>登入追蹤喜歡的部落格，匯出個人 RSS 與 OPML</li>
+      <li><b>自動探索新站</b>每週探索候選部落格，RSS 與首頁身分核對通過才收錄</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每小時</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS · OPML</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/blog-observe-tw" target="_blank" rel="noopener">skyhong2002/blog-observe-tw<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="blog">部落格</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="rep0rter" data-tags="news civic ai" data-alias="rep0rter rep0rter An AI reporter for the civic-tech community 公民科技社群的 AI 記者" aria-labelledby="rep0rter-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/rep0rter-logo.png" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">rep0rter.observe.tw</span>
-        <h3 id="rep0rter-name" tabindex="-1">rep0rter</h3>
-      </div>
+<section class="site" id="rep0rter" data-tags="news civic ai" data-alias="rep0rter rep0rter An AI reporter for the civic-tech community 公民科技社群的 AI 記者" aria-labelledby="rep0rter-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/rep0rter-logo.png" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="rep0rter-name" tabindex="-1">rep0rter</h2>
+      <span class="domain">rep0rter.observe.tw</span>
     </div>
-    <p class="sub">公民科技社群的 AI 記者</p>
+    <div class="links"><a class="visit" href="https://rep0rter.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">AI 寫的公民科技社群短篇報導</p>
     <p class="reading" data-pulse="rep0rter"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">篇報導 · 首頁</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">每小時讀過 <b>g0v、Code for Korea、Code for Japan</b> 等公民科技社群的公開協作空間 ——Slack、GitHub、Mastodon、RSS 與公開 Notion，挑出值得關注的進展，寫成短篇報導。</p>
-      <ul class="feats">
-        <li><b>四種語言</b> — 繁體中文、English、日本語、한국어，每篇都附原始來源卡片</li>
-        <li><b>編輯規則</b> — 評分、去重，排除機器人、CI 雜訊與選擇退出的人</li>
-        <li><b>多管道發布</b> — 網站、RSS、Telegram 頻道與 Threads</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每小時</dd></div>
-        <div><dt>產出</dt><dd>網站 · RSS · Telegram · Threads</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://rep0rter.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/rep0rter/rep0rter" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>rep0rter/rep0rter<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="civic">公民科技</button><button type="button" data-tag="ai">AI 應用</button></div>
+
   </div>
   <!-- gallery:rep0rter -->
   <div class="shot gallery" role="region" data-name="rep0rter" aria-label="rep0rter 功能截圖">
-    <a class="gallery-stage" id="rep0rter-shot" href="https://rep0rter.observe.tw/index.html?lang=ZH" target="_blank" rel="noopener" aria-label="開啟這一頁 · rep0rter · 多語社群報導">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-rep0rter-zh.avif?v=3993d8a3f85d" data-url="https://rep0rter.observe.tw/index.html?lang=ZH" style="--zoom:2" alt="rep0rter：多語社群報導截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-rep0rter-story.avif?v=4032319690f3" data-url="https://rep0rter.observe.tw/posts/337/index.html?lang=EN" style="--focus:38% 47%;--zoom:1.8" alt="rep0rter：報導與原始來源截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-rep0rter.avif?v=214b3d411a44" data-url="https://rep0rter.observe.tw/index.html?lang=EN" style="--zoom:2" alt="rep0rter：英文社群報導截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="rep0rter-shot" aria-pressed="true">多語社群報導</button>
       <button type="button" data-slide="1" aria-controls="rep0rter-shot" aria-pressed="false">報導與<wbr>原始<wbr>來源</button>
       <button type="button" data-slide="2" aria-controls="rep0rter-shot" aria-pressed="false">英文社群報導</button>
     </div>
+    <a class="gallery-stage" id="rep0rter-shot" href="https://rep0rter.observe.tw/index.html?lang=ZH" target="_blank" rel="noopener" aria-label="開啟這一頁 · rep0rter · 多語社群報導">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-rep0rter-zh.avif?v=3993d8a3f85d" data-url="https://rep0rter.observe.tw/index.html?lang=ZH" style="--wide-x:190;--wide-y:0;--wide-w:1220;--phone-x:192;--phone-y:0;--phone-w:740" alt="rep0rter：多語社群報導截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-rep0rter-story.avif?v=4032319690f3" data-url="https://rep0rter.observe.tw/posts/337/index.html?lang=EN" style="--wide-x:190;--wide-y:0;--wide-w:1220;--phone-x:192;--phone-y:0;--phone-w:780" alt="rep0rter：報導與原始來源截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-rep0rter.avif?v=214b3d411a44" data-url="https://rep0rter.observe.tw/index.html?lang=EN" style="--wide-x:190;--wide-y:0;--wide-w:1220;--phone-x:192;--phone-y:0;--phone-w:800" alt="rep0rter：英文社群報導截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:rep0rter -->
+  <div class="about">
+    <div>
+
+      <p class="desc">每小時讀過 <b>g0v、Code for Korea、Code for Japan</b> 等公民科技社群的公開協作空間 ——Slack、GitHub、Mastodon、RSS 與公開 Notion，挑出值得關注的進展，寫成短篇報導。</p>
+    </div>
+    <ul class="feats">
+      <li><b>四種語言</b>繁體中文、English、日本語、한국어，每篇都附原始來源卡片</li>
+      <li><b>編輯規則</b>評分、去重，排除機器人、CI 雜訊與選擇退出的人</li>
+      <li><b>多管道發布</b>網站、RSS、Telegram 頻道與 Threads</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每小時</dd></div>
+    <div><dt>產出</dt><dd>網站 · RSS · Telegram · Threads</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/rep0rter/rep0rter" target="_blank" rel="noopener">rep0rter/rep0rter<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="civic">公民科技</button><button type="button" data-tag="ai">AI 應用</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="site" data-tags="news blog" data-alias="site 網站雷達 Site Radar Monthly traffic rankings and site tech for Taiwanese websites 臺灣網站每月流量排行與網站技術" aria-labelledby="site-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/site-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">site.observe.tw</span>
-        <h3 id="site-name" tabindex="-1">網站<wbr>雷達</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/site-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="site-name" tabindex="-1">網站<wbr>雷達</h2>
+      <span class="domain">site.observe.tw</span>
     </div>
-    <p class="sub">臺灣網站每月流量排行與網站技術</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">彙整 GeneHong 的「Similar Web」試算表與網站流量資料，追蹤<b>臺灣網站的每月 Similarweb 造訪估算</b>、自然搜尋與 AI 導流占比，並提供 Cloudflare Radar 與 Chrome UX Report 熱門度級距。新文易數、部落格觀察的流量數字也從這裡讀取。</p>
-      <ul class="feats">
-        <li><b>網站流量排行</b> — 依標籤與來源篩選，任選兩個月份比較，可下載 CSV</li>
-        <li><b>標籤概況</b> — 跨月份的標籤彙整與排名軌跡，網站標籤開放投票</li>
-        <li><b>網站技術</b> — 以 Wappalyzer 規則偵測各網站首頁用了哪些技術</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每小時</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · CSV</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://site.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/traffic.observe.tw" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/traffic.observe.tw<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="blog">部落格</button></div>
+    <div class="links"><a class="visit" href="https://site.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">臺灣網站的每月流量排行與使用技術</p>
+
   </div>
   <!-- gallery:site -->
   <div class="shot gallery" role="region" data-name="網站雷達" aria-label="網站雷達 功能截圖">
-    <a class="gallery-stage" id="site-shot" href="https://site.observe.tw/#to=202610&amp;from=202609" target="_blank" rel="noopener" aria-label="開啟這一頁 · 網站雷達 · 網站流量排行與月份比較">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-site.avif?v=e188b19ab824" data-url="https://site.observe.tw/#to=202610&amp;from=202609" style="--focus:23% 63%;--zoom:1.8" alt="網站雷達：網站流量排行與月份比較截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-site-tags.avif?v=cc5bcd605523" data-url="https://site.observe.tw/tag/" style="--focus:24% 16%" alt="網站雷達：標籤流量概況截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-site-tech.avif?v=c915cc83b7e3" data-url="https://site.observe.tw/tech/" style="--focus:23% 68%;--zoom:1.8" alt="網站雷達：網站技術分布截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="site-shot" aria-pressed="true">網站<wbr>流量<wbr>排行與<wbr>月份<wbr>比較</button>
       <button type="button" data-slide="1" aria-controls="site-shot" aria-pressed="false">標籤<wbr>流量<wbr>概況</button>
       <button type="button" data-slide="2" aria-controls="site-shot" aria-pressed="false">網站<wbr>技術<wbr>分布</button>
     </div>
+    <a class="gallery-stage" id="site-shot" href="https://site.observe.tw/#to=202610&amp;from=202609" target="_blank" rel="noopener" aria-label="開啟這一頁 · 網站雷達 · 網站流量排行與月份比較">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-site.avif?v=e188b19ab824" data-url="https://site.observe.tw/#to=202610&amp;from=202609" style="--wide-x:170;--wide-y:0;--wide-w:1260;--phone-x:176;--phone-y:66;--phone-w:740" alt="網站雷達：網站流量排行與月份比較截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-site-tags.avif?v=cc5bcd605523" data-url="https://site.observe.tw/tag/" style="--wide-x:170;--wide-y:0;--wide-w:1260;--phone-x:176;--phone-y:320;--phone-w:700" alt="網站雷達：標籤流量概況截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-site-tech.avif?v=c915cc83b7e3" data-url="https://site.observe.tw/tech/" style="--wide-x:170;--wide-y:0;--wide-w:1260;--phone-x:176;--phone-y:360;--phone-w:640" alt="網站雷達：網站技術分布截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:site -->
+  <div class="about">
+    <div>
+
+      <p class="desc">彙整 GeneHong 的「Similar Web」試算表與網站流量資料，追蹤<b>臺灣網站的每月 Similarweb 造訪估算</b>、自然搜尋與 AI 導流占比，並提供 Cloudflare Radar 與 Chrome UX Report 熱門度級距。新文易數、部落格觀察的流量數字也從這裡讀取。</p>
+    </div>
+    <ul class="feats">
+      <li><b>網站流量排行</b>依標籤與來源篩選，任選兩個月份比較，可下載 CSV</li>
+      <li><b>標籤概況</b>跨月份的標籤彙整與排名軌跡，網站標籤開放投票</li>
+      <li><b>網站技術</b>以 Wappalyzer 規則偵測各網站首頁用了哪些技術</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每小時</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · CSV</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/traffic.observe.tw" target="_blank" rel="noopener">skyhong2002/traffic.observe.tw<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="blog">部落格</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="urtube" data-tags="youtube lifelog" data-alias="urtube urtube Understand yourself and find people through what you watch 從真實的觀看紀錄，理解自己、找到同好" aria-labelledby="urtube-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/urtube-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">urtube.observe.tw</span>
-        <h3 id="urtube-name" tabindex="-1">urtube</h3>
-      </div>
+<section class="site" id="urtube" data-tags="youtube lifelog" data-alias="urtube urtube Understand yourself and find people through what you watch 從真實的觀看紀錄，理解自己、找到同好" aria-labelledby="urtube-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/urtube-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="urtube-name" tabindex="-1">urtube</h2>
+      <span class="domain">urtube.observe.tw</span>
     </div>
-    <p class="sub">從真實的觀看紀錄，理解自己、找到同好</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">將 YouTube 觀看紀錄整理成私人的<b>興趣與注意力檔案</b>：透過 Chrome 擴充功能或 Google Takeout ZIP 匯入，回顧觀看時間、頻道與 AI 興趣主題，再依自己的選擇開啟同好探索與分享。</p>
-      <ul class="feats">
-        <li><b>匯入與長期回顧</b> — 擴充功能同步或 Takeout 匯入，回看不同時期的喜好與關注</li>
-        <li><b>同好探索與 Blend</b> — 以共同主題與頻道找到同好，接受好友邀請後比較彼此興趣</li>
-        <li><b>自己控制分享</b> — 新帳號預設私人、同好探索預設關閉，可匯出或刪除資料</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>擴充功能同步 · Takeout 匯入</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · Chrome 擴充</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://urtube.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/urtube.observe.tw" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/urtube.observe.tw<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="youtube">YouTube</button><button type="button" data-tag="lifelog">個人數位足跡</button></div>
+    <div class="links"><a class="visit" href="https://urtube.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">回顧自己的 YouTube 觀看紀錄</p>
+
   </div>
   <!-- gallery:urtube -->
   <div class="shot gallery" role="region" data-name="urtube" aria-label="urtube 功能截圖">
-    <a class="gallery-stage" id="urtube-shot" href="https://urtube.observe.tw/skyhong.tw?lang=zh" target="_blank" rel="noopener" aria-label="開啟這一頁 · urtube · 公開成員的觀看回顧">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-urtube-overview.avif?v=b970925c3baa" data-url="https://urtube.observe.tw/skyhong.tw?lang=zh" style="--focus:30% 14%" alt="urtube：公開成員的觀看回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-urtube-insights.avif?v=6ffcd90040ea" data-url="https://urtube.observe.tw/skyhong.tw/insights?range=365d&amp;sort=duration" style="--focus:30% 66%" alt="urtube：觀看節奏與注意力趨勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-urtube.avif?v=c27f3a1b0aca" data-url="https://urtube.observe.tw/" style="--focus:24% 24%;--zoom:2" alt="urtube：私人觀看回顧介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="urtube-shot" aria-pressed="true">公開<wbr>成員的<wbr>觀看<wbr>回顧</button>
       <button type="button" data-slide="1" aria-controls="urtube-shot" aria-pressed="false">觀看<wbr>節奏與<wbr>注意力<wbr>趨勢</button>
       <button type="button" data-slide="2" aria-controls="urtube-shot" aria-pressed="false">私人<wbr>觀看<wbr>回顧<wbr>介紹</button>
     </div>
+    <a class="gallery-stage" id="urtube-shot" href="https://urtube.observe.tw/skyhong.tw?lang=zh" target="_blank" rel="noopener" aria-label="開啟這一頁 · urtube · 公開成員的觀看回顧">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-urtube-overview.avif?v=b970925c3baa" data-url="https://urtube.observe.tw/skyhong.tw?lang=zh" style="--wide-x:205;--wide-y:50;--wide-w:1200;--phone-x:224;--phone-y:130;--phone-w:640" alt="urtube：公開成員的觀看回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-urtube-insights.avif?v=6ffcd90040ea" data-url="https://urtube.observe.tw/skyhong.tw/insights?range=365d&amp;sort=duration" style="--wide-x:225;--wide-y:280;--wide-w:1150;--phone-x:224;--phone-y:356;--phone-w:700" alt="urtube：觀看節奏與注意力趨勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-urtube.avif?v=c27f3a1b0aca" data-url="https://urtube.observe.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1200;--phone-x:216;--phone-y:190;--phone-w:585" alt="urtube：私人觀看回顧介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:urtube -->
+  <div class="about">
+    <div>
+      <p class="slogan">從真實的觀看紀錄，理解自己、找到同好</p>
+      <p class="desc">將 YouTube 觀看紀錄整理成私人的<b>興趣與注意力檔案</b>：透過 Chrome 擴充功能或 Google Takeout ZIP 匯入，回顧觀看時間、頻道與 AI 興趣主題，再依自己的選擇開啟同好探索與分享。</p>
+    </div>
+    <ul class="feats">
+      <li><b>匯入與長期回顧</b>擴充功能同步或 Takeout 匯入，回看不同時期的喜好與關注</li>
+      <li><b>同好探索與 Blend</b>以共同主題與頻道找到同好，接受好友邀請後比較彼此興趣</li>
+      <li><b>自己控制分享</b>新帳號預設私人、同好探索預設關閉，可匯出或刪除資料</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>擴充功能同步 · Takeout 匯入</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · Chrome 擴充</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/urtube.observe.tw" target="_blank" rel="noopener">skyhong2002/urtube.observe.tw<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="youtube">YouTube</button><button type="button" data-tag="lifelog">個人數位足跡</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="myzilla" data-tags="lifelog" data-alias="myzilla MyZilla My personal portal · browsing in review 我的個人入口 · 瀏覽回顧" aria-labelledby="myzilla-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/myzilla-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">myzilla.observe.tw<span class="badge">邀請制</span></span>
-        <h3 id="myzilla-name" tabindex="-1">MyZilla</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/myzilla-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="myzilla-name" tabindex="-1">MyZilla</h2>
+      <span class="domain">myzilla.observe.tw<span class="badge">邀請制</span></span>
     </div>
-    <p class="sub">我的個人入口 · 瀏覽回顧</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">把 2000 年代的 MyZilla 個人入口重新做一次 —— 網址收藏、網摘、多站搜尋、電影與心情，再加上<b>完整的瀏覽歷史回顧</b>。原始歷史只保留在自己的伺服器，不會公開。</p>
-      <ul class="feats">
-        <li><b>瀏覽回顧</b> — 常訪網站、瀏覽歷史全文搜尋，以及擴充功能量測的前景停留時間</li>
-        <li><b>主題選集與洞察</b> — 整理個人興趣，挑選連結、加上推薦理由，發布可撤銷的分享快照</li>
-        <li><b>帳號與朋友</b> — 邀請制私人帳號，雙方同意後才比較興趣分類</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>即時記錄 · 每日 AI 回顧</dd></div>
-        <div><dt>產出</dt><dd>網站 · Chrome／Firefox 擴充</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit quiet" href="https://myzilla.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/MyZilla" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/MyZilla<span class="sr-only">（新分頁）</span></a>
-    </div>
+    <div class="links"><a class="visit quiet" href="https://myzilla.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">收藏網址，回顧自己的瀏覽紀錄</p>
+
     <p class="access-note">訪客可以看介紹；使用需要邀請碼。</p>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="lifelog">個人數位足跡</button></div>
   </div>
   <!-- gallery:myzilla -->
   <div class="shot gallery" role="region" data-name="MyZilla" aria-label="MyZilla 功能截圖">
-    <a class="gallery-stage" id="myzilla-shot" href="https://myzilla.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · MyZilla · 收藏、網摘與個人入口" aria-describedby="myzilla-caption">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-myzilla.avif?v=5a4d6383d241" data-url="https://myzilla.observe.tw/" style="--focus:53% 14%;--zoom:2.1" alt="MyZilla：收藏、網摘與個人入口截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-myzilla-overview.avif?v=318a3c353d5f" data-url="https://myzilla.observe.tw/" style="--focus:27% 76%" alt="MyZilla：瀏覽回顧與停留時間截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-myzilla-collections.avif?v=86c55d31fede" data-url="https://myzilla.observe.tw/" style="--focus:55% 14%;--zoom:2" alt="MyZilla：主題選集與推薦理由截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="myzilla-shot" aria-pressed="true">收藏、網摘與<wbr>個人<wbr>入口</button>
       <button type="button" data-slide="1" aria-controls="myzilla-shot" aria-pressed="false">瀏覽<wbr>回顧與<wbr>停留<wbr>時間</button>
       <button type="button" data-slide="2" aria-controls="myzilla-shot" aria-pressed="false">主題<wbr>選集與<wbr>推薦<wbr>理由</button>
     </div>
-    <span class="shot-caption" id="myzilla-caption">實際介面 · 合成示範資料</span>
+    <a class="gallery-stage" id="myzilla-shot" href="https://myzilla.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · MyZilla · 收藏、網摘與個人入口" aria-describedby="myzilla-caption">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-myzilla.avif?v=5a4d6383d241" data-url="https://myzilla.observe.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1200;--phone-x:456;--phone-y:84;--phone-w:640" alt="MyZilla：收藏、網摘與個人入口截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-myzilla-overview.avif?v=318a3c353d5f" data-url="https://myzilla.observe.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1200;--phone-x:204;--phone-y:80;--phone-w:700" alt="MyZilla：瀏覽回顧與停留時間截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-myzilla-collections.avif?v=86c55d31fede" data-url="https://myzilla.observe.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1200;--phone-x:456;--phone-y:90;--phone-w:640" alt="MyZilla：主題選集與推薦理由截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-caption" id="myzilla-caption">實際介面 · 合成示範資料</span><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:myzilla -->
+  <div class="about">
+    <div>
+
+      <p class="desc">把 2000 年代的 MyZilla 個人入口重新做一次 —— 網址收藏、網摘、多站搜尋、電影與心情，再加上<b>完整的瀏覽歷史回顧</b>。原始歷史只保留在自己的伺服器，不會公開。</p>
+    </div>
+    <ul class="feats">
+      <li><b>瀏覽回顧</b>常訪網站、瀏覽歷史全文搜尋，以及擴充功能量測的前景停留時間</li>
+      <li><b>主題選集與洞察</b>整理個人興趣，挑選連結、加上推薦理由，發布可撤銷的分享快照</li>
+      <li><b>帳號與朋友</b>邀請制私人帳號，雙方同意後才比較興趣分類</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>即時記錄 · 每日 AI 回顧</dd></div>
+    <div><dt>產出</dt><dd>網站 · Chrome／Firefox 擴充</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/MyZilla" target="_blank" rel="noopener">skyhong2002/MyZilla<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="lifelog">個人數位足跡</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="harmonica" data-tags="social harmonica" data-alias="harmonica 口琴觀測站 Harmonica Observatory Harmonica events, players and sheet music from around the world Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜" aria-labelledby="harmonica-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/harmonica-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">harmonica.observe.tw</span>
-        <h3 id="harmonica-name" tabindex="-1">口琴<wbr>觀測站</h3>
-      </div>
+<section class="site" id="harmonica" data-tags="social harmonica" data-alias="harmonica 口琴觀測站 Harmonica Observatory Harmonica events, players and sheet music from around the world Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜" aria-labelledby="harmonica-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/harmonica-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="harmonica-name" tabindex="-1">口琴<wbr>觀測站</h2>
+      <span class="domain">harmonica.observe.tw</span>
     </div>
-    <p class="sub">Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜</p>
-    <p class="reading" data-pulse="harmonica"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">則口琴貼文</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">從臺灣出發、擴展到全世界的口琴資訊目錄：活動、學生社團、樂團、演奏者、教學工作室、比賽指定曲與樂譜來源。散落在各社群平台與各種語言的公開資訊集中在一起，並保留原文與原始連結。介面支援<b>繁體中文、English、日本語、한국어</b>。</p>
-      <ul class="feats">
-        <li><b>近 24 小時限動牆</b> — 追蹤口琴圈 Instagram Stories 動態</li>
-        <li><b>公開活動日曆</b> — 各國與線上活動，保留原始時區，Google Calendar 與 ICS 訂閱</li>
-        <li><b>來源名錄與樂譜索引</b> — 依國家、區域篩選，比賽曲目可依學年與編制查詢</li>
-        <li><b>開放投稿與資料 API</b> — 補充或更正來源，附 RSS feed 與公開 API</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每 30 分鐘</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS · ICS</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://harmonica.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/harmonica-observatory" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/harmonica-observatory<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="social">社群貼文</button><button type="button" data-tag="harmonica">口琴</button></div>
+    <div class="links"><a class="visit" href="https://harmonica.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">世界各地的口琴活動、演奏者與樂譜</p>
+    <p class="reading" data-pulse="harmonica"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">則口琴貼文 · 累計收錄</span> <span class="when"></span></p>
+
   </div>
   <!-- gallery:harmonica -->
   <div class="shot gallery" role="region" data-name="口琴觀測站" aria-label="口琴觀測站 功能截圖">
-    <a class="gallery-stage" id="harmonica-shot" href="https://harmonica.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 口琴觀測站 · 口琴圈動態與活動">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-harmonica.avif?v=6fe2d409f8d4" data-url="https://harmonica.observe.tw/" style="--focus:83% 56%;--zoom:1.75" alt="口琴觀測站：口琴圈動態與活動截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-harmonica-events.avif?v=23ec6ae1c594" data-url="https://harmonica.observe.tw/events/?lang=zh-Hant" style="--focus:15% 12%;--zoom:1.85" alt="口琴觀測站：全球口琴活動截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-harmonica-scores.avif?v=f71d8e7a913f" data-url="https://harmonica.observe.tw/scores/?lang=zh-Hant" style="--focus:17% 14%" alt="口琴觀測站：比賽曲目與樂譜索引截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="harmonica-shot" aria-pressed="true">口琴圈動態與<wbr>活動</button>
       <button type="button" data-slide="1" aria-controls="harmonica-shot" aria-pressed="false">全球<wbr>口琴<wbr>活動</button>
       <button type="button" data-slide="2" aria-controls="harmonica-shot" aria-pressed="false">比賽<wbr>曲目與<wbr>樂譜<wbr>索引</button>
     </div>
+    <a class="gallery-stage" id="harmonica-shot" href="https://harmonica.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 口琴觀測站 · 口琴圈動態與活動">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-harmonica.avif?v=6fe2d409f8d4" data-url="https://harmonica.observe.tw/" style="--wide-x:130;--wide-y:0;--wide-w:1340;--phone-x:136;--phone-y:66;--phone-w:720" alt="口琴觀測站：口琴圈動態與活動截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-harmonica-events.avif?v=23ec6ae1c594" data-url="https://harmonica.observe.tw/events/?lang=zh-Hant" style="--wide-x:130;--wide-y:0;--wide-w:1340;--phone-x:136;--phone-y:76;--phone-w:700" alt="口琴觀測站：全球口琴活動截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-harmonica-scores.avif?v=f71d8e7a913f" data-url="https://harmonica.observe.tw/scores/?lang=zh-Hant" style="--wide-x:130;--wide-y:0;--wide-w:1340;--phone-x:136;--phone-y:76;--phone-w:700" alt="口琴觀測站：比賽曲目與樂譜索引截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:harmonica -->
+  <div class="about">
+    <div>
+
+      <p class="desc">從臺灣出發、擴展到全世界的口琴資訊目錄：活動、學生社團、樂團、演奏者、教學工作室、比賽指定曲與樂譜來源。散落在各社群平台與各種語言的公開資訊集中在一起，並保留原文與原始連結。介面支援<b>繁體中文、English、日本語、한국어</b>。</p>
+    </div>
+    <ul class="feats">
+      <li><b>近 24 小時限動牆</b>追蹤口琴圈 Instagram Stories 動態</li>
+      <li><b>公開活動日曆</b>各國與線上活動，保留原始時區，Google Calendar 與 ICS 訂閱</li>
+      <li><b>來源名錄與樂譜索引</b>依國家、區域篩選，比賽曲目可依學年與編制查詢</li>
+      <li><b>開放投稿與資料 API</b>補充或更正來源，附 RSS feed 與公開 API</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每 30 分鐘</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS · ICS</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/harmonica-observatory" target="_blank" rel="noopener">skyhong2002/harmonica-observatory<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="social">社群貼文</button><button type="button" data-tag="harmonica">口琴</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="chumei" data-tags="social campus" data-alias="chumei 竹梅活動觀測站 Chumei Campus Events One feed for campus events at NTHU and NYCU 清大 × 陽明交大校園活動貼文河道" aria-labelledby="chumei-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/chumei-logo.png" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">chumei.observe.tw</span>
-        <h3 id="chumei-name" tabindex="-1">竹梅活動<wbr>觀測站</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/chumei-logo.png" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="chumei-name" tabindex="-1">竹梅活動<wbr>觀測站</h2>
+      <span class="domain">chumei.observe.tw</span>
     </div>
-    <p class="sub">清大 × 陽明交大校園活動貼文河道</p>
-    <p class="reading" data-pulse="chumei"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">場校園活動</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">自動彙整<b>清華大學與陽明交通大學</b>的社團與校方公開貼文 ——Instagram、Facebook、Threads、X 與校園公告，經 LLM 抽取活動名稱、時間與地點，整理成可依<b>校區、平台、活動類型與主辦單位</b>篩選的河道。</p>
-      <ul class="feats">
-        <li><b>活動列表與日曆</b> — 迎新、招生、演出、講座一目瞭然</li>
-        <li><b>限動牆</b> — 兩校社團近 24 小時的 Instagram Stories</li>
-        <li><b>多管道訂閱</b> — Telegram 推播、RSS 與 ICS 行事曆</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每 3 小時</dd></div>
-        <div><dt>產出</dt><dd>網站 · RSS · ICS · Telegram · MCP</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://chumei.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/chumei" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/chumei<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="social">社群貼文</button><button type="button" data-tag="campus">校園</button></div>
+    <div class="links"><a class="visit" href="https://chumei.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">清大與陽明交大的校園活動與日曆</p>
+    <p class="reading" data-pulse="chumei"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">場校園活動 · 累計收錄</span> <span class="when"></span></p>
+
   </div>
   <!-- gallery:chumei -->
   <div class="shot gallery" role="region" data-name="竹梅活動觀測站" aria-label="竹梅活動觀測站 功能截圖">
-    <a class="gallery-stage" id="chumei-shot" href="https://chumei.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 竹梅活動觀測站 · 校園公開貼文河道">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-chumei.avif?v=4b7ce691cc1a" data-url="https://chumei.observe.tw/" style="--focus:35% 30%;--zoom:1.85" alt="竹梅活動觀測站：校園公開貼文河道截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-chumei-calendar.avif?v=cac5e1c5f48c" data-url="https://chumei.observe.tw/calendar/" style="--focus:39% 0%" alt="竹梅活動觀測站：兩校活動日曆截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-chumei-events.avif?v=0b6d6c89b528" data-url="https://chumei.observe.tw/events/" style="--focus:49% 84%" alt="竹梅活動觀測站：活動時間與地點截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="chumei-shot" aria-pressed="true">校園<wbr>公開貼文河道</button>
       <button type="button" data-slide="1" aria-controls="chumei-shot" aria-pressed="false">兩校活動<wbr>日曆</button>
       <button type="button" data-slide="2" aria-controls="chumei-shot" aria-pressed="false">活動<wbr>時間與<wbr>地點</button>
     </div>
+    <a class="gallery-stage" id="chumei-shot" href="https://chumei.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 竹梅活動觀測站 · 校園公開貼文河道">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-chumei.avif?v=4b7ce691cc1a" data-url="https://chumei.observe.tw/" style="--wide-x:0;--wide-y:0;--wide-w:1500;--phone-x:280;--phone-y:160;--phone-w:600" alt="竹梅活動觀測站：校園公開貼文河道截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-chumei-calendar.avif?v=cac5e1c5f48c" data-url="https://chumei.observe.tw/calendar/" style="--wide-x:270;--wide-y:0;--wide-w:1330;--phone-x:276;--phone-y:296;--phone-w:640" alt="竹梅活動觀測站：兩校活動日曆截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-chumei-events.avif?v=0b6d6c89b528" data-url="https://chumei.observe.tw/events/" style="--wide-x:330;--wide-y:0;--wide-w:1200;--phone-x:340;--phone-y:350;--phone-w:600" alt="竹梅活動觀測站：活動時間與地點截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:chumei -->
+  <div class="about">
+    <div>
+
+      <p class="desc">自動彙整<b>清華大學與陽明交通大學</b>的社團與校方公開貼文 ——Instagram、Facebook、Threads、X 與校園公告，經 LLM 抽取活動名稱、時間與地點，整理成可依<b>校區、平台、活動類型與主辦單位</b>篩選的河道。</p>
+    </div>
+    <ul class="feats">
+      <li><b>活動列表與日曆</b>迎新、招生、演出、講座一目瞭然</li>
+      <li><b>限動牆</b>兩校社團近 24 小時的 Instagram Stories</li>
+      <li><b>多管道訂閱</b>Telegram 推播、RSS 與 ICS 行事曆</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每 3 小時</dd></div>
+    <div><dt>產出</dt><dd>網站 · RSS · ICS · Telegram · MCP</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/chumei" target="_blank" rel="noopener">skyhong2002/chumei<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="social">社群貼文</button><button type="button" data-tag="campus">校園</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="unicourse" data-tags="campus civic" data-alias="unicourse UniCourse 查課 UniCourse Search courses across universities, with ten years of enrollment 跨校查課，看十年修課人數" aria-labelledby="unicourse-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/unicourse-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">unicourse.observe.tw</span>
-        <h3 id="unicourse-name" tabindex="-1">UniCourse 查課</h3>
-      </div>
+<section class="site" id="unicourse" data-tags="campus civic" data-alias="unicourse UniCourse 查課 UniCourse Search courses across universities, with ten years of enrollment 跨校查課，看十年修課人數" aria-labelledby="unicourse-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/unicourse-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="unicourse-name" tabindex="-1">UniCourse 查課</h2>
+      <span class="domain">unicourse.observe.tw</span>
     </div>
-    <p class="sub">跨校查課，看十年修課人數</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">臺灣大專校院的<b>跨校課程搜尋</b>：用課名、教師或課號查課，比較各校開課班次、名額與歷年修課人數。收錄 147 所學校、自 104 學年起的開課資料，課程頁整理外站討論與站內評價；網站總覽另外盤點全臺學校的查課、選課與第三方工具。</p>
-      <ul class="feats">
-        <li><b>跨校查課</b> — 課名、教師、課號與開課單位一次搜尋，預設最新學期</li>
-        <li><b>歷年修課人數</b> — 同課號各學期的修課人數與名額，以及累計修課排行</li>
-        <li><b>課程網站總覽</b> — 全臺大專校院查課與選課網站的名錄和運作狀態</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>隨各校開課資料匯入</dd></div>
-        <div><dt>產出</dt><dd>網站 · API</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://unicourse.observe.tw/" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/UniCourse-TW/UniCourse" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>UniCourse-TW/UniCourse<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="campus">校園</button><button type="button" data-tag="civic">公民科技</button></div>
+    <div class="links"><a class="visit" href="https://unicourse.observe.tw/" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">跨校查課，看歷年修課人數</p>
+
   </div>
   <!-- gallery:unicourse -->
   <div class="shot gallery" role="region" data-name="UniCourse 查課" aria-label="UniCourse 查課 功能截圖">
-    <a class="gallery-stage" id="unicourse-shot" href="https://unicourse.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · UniCourse 查課 · 跨校查課與累計修課排行">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-unicourse.avif?v=600c16a17be8" data-url="https://unicourse.observe.tw/" style="--focus:29% 16%" alt="UniCourse 查課：跨校查課與累計修課排行截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-unicourse-course.avif?v=31e8c1888de4" data-url="https://unicourse.observe.tw/courses/15051" style="--focus:29% 93%" alt="UniCourse 查課：課程歷年修課人數截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-unicourse-landscape.avif?v=8d7dce4763f9" data-url="https://unicourse.observe.tw/landscape" style="--focus:29% 14%" alt="UniCourse 查課：大專校院課程網站總覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="unicourse-shot" aria-pressed="true">跨校查課與<wbr>累計<wbr>修課<wbr>排行</button>
       <button type="button" data-slide="1" aria-controls="unicourse-shot" aria-pressed="false">課程<wbr>歷年<wbr>修課<wbr>人數</button>
       <button type="button" data-slide="2" aria-controls="unicourse-shot" aria-pressed="false">大專校院課程<wbr>網站<wbr>總覽</button>
     </div>
+    <a class="gallery-stage" id="unicourse-shot" href="https://unicourse.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · UniCourse 查課 · 跨校查課與累計修課排行">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-unicourse.avif?v=600c16a17be8" data-url="https://unicourse.observe.tw/" style="--wide-x:200;--wide-y:0;--wide-w:1200;--phone-x:206;--phone-y:90;--phone-w:640" alt="UniCourse 查課：跨校查課與累計修課排行截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-unicourse-course.avif?v=31e8c1888de4" data-url="https://unicourse.observe.tw/courses/15051" style="--wide-x:200;--wide-y:112;--wide-w:1200;--phone-x:206;--phone-y:490;--phone-w:700" alt="UniCourse 查課：課程歷年修課人數截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-unicourse-landscape.avif?v=8d7dce4763f9" data-url="https://unicourse.observe.tw/landscape" style="--wide-x:200;--wide-y:0;--wide-w:1200;--phone-x:206;--phone-y:84;--phone-w:660" alt="UniCourse 查課：大專校院課程網站總覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:unicourse -->
+  <div class="about">
+    <div>
+
+      <p class="desc">臺灣大專校院的<b>跨校課程搜尋</b>：用課名、教師或課號查課，比較各校開課班次、名額與歷年修課人數。收錄 147 所學校、自 104 學年起的開課資料，課程頁整理外站討論與站內評價；網站總覽另外盤點全臺學校的查課、選課與第三方工具。</p>
+    </div>
+    <ul class="feats">
+      <li><b>跨校查課</b>課名、教師、課號與開課單位一次搜尋，預設最新學期</li>
+      <li><b>歷年修課人數</b>同課號各學期的修課人數與名額，以及累計修課排行</li>
+      <li><b>課程網站總覽</b>全臺大專校院查課與選課網站的名錄和運作狀態</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>隨各校開課資料匯入</dd></div>
+    <div><dt>產出</dt><dd>網站 · API</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/UniCourse-TW/UniCourse" target="_blank" rel="noopener">UniCourse-TW/UniCourse<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="campus">校園</button><button type="button" data-tag="civic">公民科技</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="mayor2026" data-tags="politics social civic" data-alias="mayor2026 2026 市長官方來源觀測站 Mayor 2026 Observatory Official posts from local election candidates across Taiwan 全臺縣市首長候選人的官方發文時間軸" aria-labelledby="mayor2026-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">mayor2026.observe.tw</span>
-        <h3 id="mayor2026-name" tabindex="-1">2026 市長<wbr>官方<wbr>來源<wbr>觀測站</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="mayor2026-name" tabindex="-1">2026 市長<wbr>官方<wbr>來源<wbr>觀測站</h2>
+      <span class="domain">mayor2026.observe.tw</span>
     </div>
-    <p class="sub">全臺縣市首長候選人的官方發文時間軸</p>
-    <p class="reading" data-pulse="mayor2026"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">則候選人發文</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">收錄全臺<b>縣市首長候選人的官方公開發文</b>，跨 Facebook、Instagram、Threads、X、YouTube、Podcast 與官網整理成單一時間軸，並以議題分類比較候選人關注的主題。</p>
-      <ul class="feats">
-        <li><b>全臺縣市總覽</b> — 依縣市查看候選人、陣營與官方來源</li>
-        <li><b>議題選擇器與議題光譜</b> — 看每位候選人談什麼、談多少</li>
-        <li><b>原始來源與抓取狀態</b> — 保留原始貼文連結，公開收錄與更新狀態</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每 6 小時</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://mayor2026.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/mayor2026" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/mayor2026<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="social">社群貼文</button><button type="button" data-tag="civic">公民科技</button></div>
+    <div class="links"><a class="visit" href="https://mayor2026.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">縣市長候選人的官方貼文與議題比較</p>
+    <p class="reading" data-pulse="mayor2026"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">則候選人發文 · 累計收錄</span> <span class="when"></span></p>
+
   </div>
   <!-- gallery:mayor2026 -->
   <div class="shot gallery" role="region" data-name="2026 市長官方來源觀測站" aria-label="2026 市長官方來源觀測站 功能截圖">
-    <a class="gallery-stage" id="mayor2026-shot" href="https://mayor2026.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 2026 市長官方來源觀測站 · 候選人官方發文時間軸">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-mayor2026.avif?v=b93a63360d4a" data-url="https://mayor2026.observe.tw/" style="--focus:33% 16%;--zoom:2" alt="2026 市長官方來源觀測站：候選人官方發文時間軸截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-mayor2026-spectrum.avif?v=6a7ac83e590f" data-url="https://mayor2026.observe.tw/spectrum/" style="--focus:35% 93%;--zoom:1.9" alt="2026 市長官方來源觀測站：候選人議題光譜截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-mayor2026-compare.avif?v=121df34461eb" data-url="https://mayor2026.observe.tw/compare/taipei/" style="--focus:43% 17%" alt="2026 市長官方來源觀測站：同縣市候選人政見比較截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="mayor2026-shot" aria-pressed="true">候選人<wbr>官方<wbr>發文<wbr>時間軸</button>
       <button type="button" data-slide="1" aria-controls="mayor2026-shot" aria-pressed="false">候選人<wbr>議題<wbr>光譜</button>
       <button type="button" data-slide="2" aria-controls="mayor2026-shot" aria-pressed="false">同縣市<wbr>候選人<wbr>政見<wbr>比較</button>
     </div>
+    <a class="gallery-stage" id="mayor2026-shot" href="https://mayor2026.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 2026 市長官方來源觀測站 · 候選人官方發文時間軸">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-mayor2026.avif?v=b93a63360d4a" data-url="https://mayor2026.observe.tw/" style="--wide-x:284;--wide-y:0;--wide-w:1300;--phone-x:288;--phone-y:250;--phone-w:702" alt="2026 市長官方來源觀測站：候選人官方發文時間軸截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-mayor2026-spectrum.avif?v=6a7ac83e590f" data-url="https://mayor2026.observe.tw/spectrum/" style="--wide-x:280;--wide-y:20;--wide-w:1300;--phone-x:284;--phone-y:474;--phone-w:700" alt="2026 市長官方來源觀測站：候選人議題光譜截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-mayor2026-compare.avif?v=121df34461eb" data-url="https://mayor2026.observe.tw/compare/taipei/" style="--wide-x:290;--wide-y:20;--wide-w:1290;--phone-x:300;--phone-y:80;--phone-w:800" alt="2026 市長官方來源觀測站：同縣市候選人政見比較截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:mayor2026 -->
+  <div class="about">
+    <div>
+
+      <p class="desc">收錄全臺<b>縣市首長候選人的官方公開發文</b>，跨 Facebook、Instagram、Threads、X、YouTube、Podcast 與官網整理成單一時間軸，並以議題分類比較候選人關注的主題。</p>
+    </div>
+    <ul class="feats">
+      <li><b>全臺縣市總覽</b>依縣市查看候選人、陣營與官方來源</li>
+      <li><b>議題選擇器與議題光譜</b>看每位候選人談什麼、談多少</li>
+      <li><b>原始來源與抓取狀態</b>保留原始貼文連結，公開收錄與更新狀態</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每 6 小時</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/mayor2026" target="_blank" rel="noopener">skyhong2002/mayor2026<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="social">社群貼文</button><button type="button" data-tag="civic">公民科技</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="tally" data-tags="politics news civic" data-alias="tally 開票畫面觀測站 Election Tally Observatory What each broadcast showed on screen, at the same moment 同一時間，各台開票畫面報了多少票" aria-labelledby="tally-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/tally-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">tally.observe.tw</span>
-        <h3 id="tally-name" tabindex="-1">開票<wbr>畫面<wbr>觀測站</h3>
-      </div>
+<section class="site" id="tally" data-tags="politics news civic" data-alias="tally 開票畫面觀測站 Election Tally Observatory What each broadcast showed on screen, at the same moment 同一時間，各台開票畫面報了多少票" aria-labelledby="tally-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/tally-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="tally-name" tabindex="-1">開票<wbr>畫面<wbr>觀測站</h2>
+      <span class="domain">tally.observe.tw</span>
     </div>
-    <p class="sub">同一時間，各台開票畫面報了多少票</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">把<b>電視台開票直播與中選會報票畫面上顯示的票數</b>依畫面時鐘對齊，比較同一時間各來源報了多少、差多少，每一筆都能點回原始影片。2026 開票夜即時採集各縣市首長票數；2022 的十個直播回放以 OCR 擷取後再複核。畫面票數不是官方結果，也不用來推定舞弊。</p>
-      <ul class="feats">
-        <li><b>即時開票對照</b> — 各台回報的票數範圍、中位數與最新畫面時間</li>
-        <li><b>臺灣選舉地圖</b> — 縣市長、議員與公投，從縣市點到村里查歷屆正式得票</li>
-        <li><b>2022 開票回放</b> — 各頻道依自己的畫面時鐘出點，圓點可回查截圖與影片時間</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>開票夜每 5 秒取樣</dd></div>
-        <div><dt>產出</dt><dd>網站 · JSON</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://tally.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/tally.observe.tw" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/tally.observe.tw<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="civic">公民科技</button></div>
+    <div class="links"><a class="visit" href="https://tally.observe.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">開票夜各台報的票數，對齊時間比較</p>
+
   </div>
   <!-- gallery:tally -->
   <div class="shot gallery" role="region" data-name="開票畫面觀測站" aria-label="開票畫面觀測站 功能截圖">
-    <a class="gallery-stage" id="tally-shot" href="https://tally.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 開票畫面觀測站 · 六都市長開票結果對照">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-tally.avif?v=310d8f9efb54" data-url="https://tally.observe.tw/" style="--focus:23% 19%;--zoom:1.85" alt="開票畫面觀測站：六都市長開票結果對照截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-tally-map.avif?v=7ee1a90bd321" data-url="https://tally.observe.tw/?map=mayor#election-map" style="--focus:24% 8%" alt="開票畫面觀測站：臺灣選舉地圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-tally-replay.avif?v=764edda16d32" data-url="https://tally.observe.tw/status.html?year=2022" style="--focus:24% 8%" alt="開票畫面觀測站：2022 各頻道開票走勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="tally-shot" aria-pressed="true">六都市長開票<wbr>結果<wbr>對照</button>
       <button type="button" data-slide="1" aria-controls="tally-shot" aria-pressed="false">臺灣<wbr>選舉<wbr>地圖</button>
       <button type="button" data-slide="2" aria-controls="tally-shot" aria-pressed="false">2022 各頻道<wbr>開票<wbr>走勢</button>
     </div>
+    <a class="gallery-stage" id="tally-shot" href="https://tally.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 開票畫面觀測站 · 六都市長開票結果對照">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-tally.avif?v=310d8f9efb54" data-url="https://tally.observe.tw/" style="--wide-x:180;--wide-y:0;--wide-w:1240;--phone-x:190;--phone-y:108;--phone-w:600" alt="開票畫面觀測站：六都市長開票結果對照截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-tally-map.avif?v=7ee1a90bd321" data-url="https://tally.observe.tw/?map=mayor#election-map" style="--wide-x:180;--wide-y:0;--wide-w:1240;--phone-x:196;--phone-y:40;--phone-w:760" alt="開票畫面觀測站：臺灣選舉地圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-tally-replay.avif?v=764edda16d32" data-url="https://tally.observe.tw/status.html?year=2022" style="--wide-x:180;--wide-y:40;--wide-w:1240;--phone-x:190;--phone-y:50;--phone-w:840" alt="開票畫面觀測站：2022 各頻道開票走勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:tally -->
+  <div class="about">
+    <div>
+      <p class="slogan">同一時間，各台開票畫面報了多少票</p>
+      <p class="desc">把<b>電視台開票直播與中選會報票畫面上顯示的票數</b>依畫面時鐘對齊，比較同一時間各來源報了多少、差多少，每一筆都能點回原始影片。2026 開票夜即時採集各縣市首長票數；2022 的十個直播回放以 OCR 擷取後再複核。畫面票數不是官方結果，也不用來推定舞弊。</p>
+    </div>
+    <ul class="feats">
+      <li><b>即時開票對照</b>各台回報的票數範圍、中位數與最新畫面時間</li>
+      <li><b>臺灣選舉地圖</b>縣市長、議員與公投，從縣市點到村里查歷屆正式得票</li>
+      <li><b>2022 開票回放</b>各頻道依自己的畫面時鐘出點，圓點可回查截圖與影片時間</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>開票夜每 5 秒取樣</dd></div>
+    <div><dt>產出</dt><dd>網站 · JSON</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/tally.observe.tw" target="_blank" rel="noopener">skyhong2002/tally.observe.tw<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="news">新聞媒體</button><button type="button" data-tag="civic">公民科技</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="puma-academic" data-tags="politics campus civic" data-alias="puma-academic 沈伯洋學界後援會署名地圖 Puma Shen Academic Supporters Map Public academic endorsements as a searchable map and directory 把學界公開署名整理成可搜尋的地圖名錄" aria-labelledby="puma-academic-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">puma-academic.observe.tw</span>
-        <h3 id="puma-academic-name" tabindex="-1">沈伯洋學界<wbr>後援會署名<wbr>地圖</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="puma-academic-name" tabindex="-1">沈伯洋學界<wbr>後援會署名<wbr>地圖</h2>
+      <span class="domain">puma-academic.observe.tw</span>
     </div>
-    <p class="sub">把學界公開署名整理成可搜尋的地圖名錄</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">把沈伯洋學界後援會的<b>公開署名</b>整理成可以按姓名、學校或系所查找的名錄，並依查證過的校區與系館位置標上地圖。人物頁附研究關鍵字、相關研究者與公開來源，每筆署名也有留言板。與 Caro Shih 合作的獨立粉絲專案，原始名單由後援會維護。</p>
-      <ul class="feats">
-        <li><b>校區與系館地圖</b> — 臺灣、離島到海外機構，放大可看到查證過的系館點位</li>
-        <li><b>姓名、學校與系所搜尋</b> — 一次找出相關系所、機構與署名者</li>
-        <li><b>研究關鍵字與相關研究者</b> — 以共同主題串起署名者，並列出可核對的公開來源</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>隨原始名單更新</dd></div>
-        <div><dt>產出</dt><dd>網站 · JSON</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/puma-academic-map" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/puma-academic-map<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="campus">校園</button><button type="button" data-tag="civic">公民科技</button></div>
+    <div class="links"><a class="visit" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">按姓名、學校或地圖查學界公開署名</p>
+
   </div>
   <!-- gallery:puma-academic -->
   <div class="shot gallery" role="region" data-name="沈伯洋學界後援會署名地圖" aria-label="沈伯洋學界後援會署名地圖 功能截圖">
-    <a class="gallery-stage" id="puma-academic-shot" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 沈伯洋學界後援會署名地圖 · 署名分布地圖">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-puma-academic.avif?v=c84590495603" data-url="https://puma-academic.observe.tw/" style="--focus:100% 60%" alt="沈伯洋學界後援會署名地圖：署名分布地圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-puma-academic-campus.avif?v=5821b2b9a669" data-url="https://puma-academic.observe.tw/" style="--focus:0% 0%" alt="沈伯洋學界後援會署名地圖：校區署名名錄截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-puma-academic-dept.avif?v=5b557104bdff" data-url="https://puma-academic.observe.tw/" style="--focus:0% 27%" alt="沈伯洋學界後援會署名地圖：系館點位與署名者截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="puma-academic-shot" aria-pressed="true">署名<wbr>分布<wbr>地圖</button>
       <button type="button" data-slide="1" aria-controls="puma-academic-shot" aria-pressed="false">校區<wbr>署名<wbr>名錄</button>
       <button type="button" data-slide="2" aria-controls="puma-academic-shot" aria-pressed="false">系館點位與<wbr>署名者</button>
     </div>
+    <a class="gallery-stage" id="puma-academic-shot" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · 沈伯洋學界後援會署名地圖 · 署名分布地圖">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-puma-academic.avif?v=c84590495603" data-url="https://puma-academic.observe.tw/" style="--wide-x:0;--wide-y:0;--wide-w:1400;--phone-x:880;--phone-y:240;--phone-w:640" alt="沈伯洋學界後援會署名地圖：署名分布地圖截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-puma-academic-campus.avif?v=5821b2b9a669" data-url="https://puma-academic.observe.tw/" style="--wide-x:0;--wide-y:0;--wide-w:1400;--phone-x:0;--phone-y:0;--phone-w:640" alt="沈伯洋學界後援會署名地圖：校區署名名錄截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-puma-academic-dept.avif?v=5b557104bdff" data-url="https://puma-academic.observe.tw/" style="--wide-x:0;--wide-y:0;--wide-w:1400;--phone-x:0;--phone-y:0;--phone-w:640" alt="沈伯洋學界後援會署名地圖：系館點位與署名者截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:puma-academic -->
+  <div class="about">
+    <div>
+
+      <p class="desc">把沈伯洋學界後援會的<b>公開署名</b>整理成可以按姓名、學校或系所查找的名錄，並依查證過的校區與系館位置標上地圖。人物頁附研究關鍵字、相關研究者與公開來源，每筆署名也有留言板。與 Caro Shih 合作的獨立粉絲專案，原始名單由後援會維護。</p>
+    </div>
+    <ul class="feats">
+      <li><b>校區與系館地圖</b>臺灣、離島到海外機構，放大可看到查證過的系館點位</li>
+      <li><b>姓名、學校與系所搜尋</b>一次找出相關系所、機構與署名者</li>
+      <li><b>研究關鍵字與相關研究者</b>以共同主題串起署名者，並列出可核對的公開來源</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>隨原始名單更新</dd></div>
+    <div><dt>產出</dt><dd>網站 · JSON</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/puma-academic-map" target="_blank" rel="noopener">skyhong2002/puma-academic-map<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="politics">選舉政治</button><button type="button" data-tag="campus">校園</button><button type="button" data-tag="civic">公民科技</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="plaud" data-tags="ai lifelog selfhost" data-alias="plaud localplaud A self-hosted pipeline for Plaud recordings 自架的 Plaud 錄音處理流程" aria-labelledby="plaud-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/localplaud-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">plaud.observe.tw<span class="badge">需登入</span></span>
-        <h3 id="plaud-name" tabindex="-1">localplaud</h3>
-      </div>
+<section class="site" id="plaud" data-tags="ai lifelog selfhost" data-alias="plaud localplaud A self-hosted pipeline for Plaud recordings 自架的 Plaud 錄音處理流程" aria-labelledby="plaud-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/localplaud-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="plaud-name" tabindex="-1">localplaud</h2>
+      <span class="domain">plaud.observe.tw<span class="badge">需登入</span></span>
     </div>
-    <p class="sub">自架的 Plaud 錄音處理流程</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">繼續用實體 Plaud 錄音筆與官方上傳，但<b>轉錄、講者分離、摘要、搜尋與問答</b>全部改在自己的機器上跑 —— 透過官方 Open API 拉回原始音檔，之後的衍生資料都由自己保管。</p>
-      <ul class="feats">
-        <li><b>完整處理流程</b> — 轉檔、轉錄、對齊、講者分離、校正，產生筆記、章節與心智圖</li>
-        <li><b>跨錄音 Ask</b> — 對單一錄音或整個資料庫提問，回答附可播放的引用片段</li>
-        <li><b>自有硬體推論</b> — 部署在實驗室 GPU 主機，可插拔的本地 ASR 與模型</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每 5 分鐘</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · SRT · Markdown</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://skyhong2002.github.io/localplaud/demo/" target="_blank" rel="noopener">公開示範<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a><a class="visit quiet" href="https://plaud.observe.tw" target="_blank" rel="noopener">登入使用<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/localplaud" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/localplaud<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="ai">AI 應用</button><button type="button" data-tag="lifelog">個人數位足跡</button><button type="button" data-tag="selfhost">自架維運</button></div>
+    <div class="links"><a class="visit" href="https://skyhong2002.github.io/localplaud/demo/" target="_blank" rel="noopener">試用公開示範<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a><a class="visit quiet" href="https://plaud.observe.tw" target="_blank" rel="noopener">登入使用<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">自架的錄音轉錄、摘要與問答</p>
+
   </div>
   <!-- gallery:plaud -->
   <div class="shot gallery" role="region" data-name="localplaud" aria-label="localplaud 功能截圖">
-    <a class="gallery-stage" id="plaud-shot" href="https://skyhong2002.github.io/localplaud/demo/" target="_blank" rel="noopener" aria-label="開啟這一頁 · localplaud · 錄音檔案庫" aria-describedby="plaud-caption">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-plaud.avif?v=82379cda753a" data-url="https://skyhong2002.github.io/localplaud/demo/" style="--focus:53% 0%;--zoom:2" alt="localplaud：錄音檔案庫截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-plaud-recording.avif?v=d4225b836d60" data-url="https://skyhong2002.github.io/localplaud/demo/file/904813b8118c1515cb314263?return_to=%2F" style="--focus:86% 25%;--zoom:1.8" alt="localplaud：錄音摘要與行動項目截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-plaud-transcript.avif?v=a9226316c390" data-url="https://skyhong2002.github.io/localplaud/demo/file/904813b8118c1515cb314263?view=corrected&amp;revision=2&amp;tab=transcript&amp;return_to=%2F" style="--focus:86% 13%;--zoom:1.8" alt="localplaud：講者分離與逐字稿截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="plaud-shot" aria-pressed="true">錄音<wbr>檔案庫</button>
       <button type="button" data-slide="1" aria-controls="plaud-shot" aria-pressed="false">錄音<wbr>摘要與<wbr>行動<wbr>項目</button>
       <button type="button" data-slide="2" aria-controls="plaud-shot" aria-pressed="false">講者分離與<wbr>逐字稿</button>
     </div>
-    <span class="shot-caption" id="plaud-caption">實際介面 · 合成示範資料</span>
+    <a class="gallery-stage" id="plaud-shot" href="https://skyhong2002.github.io/localplaud/demo/" target="_blank" rel="noopener" aria-label="開啟這一頁 · localplaud · 錄音檔案庫" aria-describedby="plaud-caption">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-plaud.avif?v=82379cda753a" data-url="https://skyhong2002.github.io/localplaud/demo/" style="--wide-x:0;--wide-y:0;--wide-w:1400;--phone-x:440;--phone-y:38;--phone-w:700" alt="localplaud：錄音檔案庫截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-plaud-recording.avif?v=d4225b836d60" data-url="https://skyhong2002.github.io/localplaud/demo/file/904813b8118c1515cb314263?return_to=%2F" style="--wide-x:600;--wide-y:70;--wide-w:1000;--phone-x:636;--phone-y:180;--phone-w:580" alt="localplaud：錄音摘要與行動項目截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-plaud-transcript.avif?v=a9226316c390" data-url="https://skyhong2002.github.io/localplaud/demo/file/904813b8118c1515cb314263?view=corrected&amp;revision=2&amp;tab=transcript&amp;return_to=%2F" style="--wide-x:600;--wide-y:76;--wide-w:960;--phone-x:636;--phone-y:84;--phone-w:560" alt="localplaud：講者分離與逐字稿截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-caption" id="plaud-caption">實際介面 · 合成示範資料</span><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:plaud -->
+  <div class="about">
+    <div>
+
+      <p class="desc">繼續用實體 Plaud 錄音筆與官方上傳，但<b>轉錄、講者分離、摘要、搜尋與問答</b>全部改在自己的機器上跑 —— 透過官方 Open API 拉回原始音檔，之後的衍生資料都由自己保管。</p>
+    </div>
+    <ul class="feats">
+      <li><b>完整處理流程</b>轉檔、轉錄、對齊、講者分離、校正，產生筆記、章節與心智圖</li>
+      <li><b>跨錄音 Ask</b>對單一錄音或整個資料庫提問，回答附可播放的引用片段</li>
+      <li><b>自有硬體推論</b>部署在實驗室 GPU 主機，可插拔的本地 ASR 與模型</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每 5 分鐘</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · SRT · Markdown</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/localplaud" target="_blank" rel="noopener">skyhong2002/localplaud<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="ai">AI 應用</button><button type="button" data-tag="lifelog">個人數位足跡</button><button type="button" data-tag="selfhost">自架維運</button></dd></div>
+  </dl>
 </section>
 
-<div class="more" id="more">
-  <h2>更多專案</h2>
-  <p>不在 observe.tw 底下，但同樣是最近在做的東西。</p>
-</div>
-
 <section class="site" id="pocketlog" data-tags="ai lifelog selfhost" data-alias="pocketlog PocketLog Your day, in context 你的日常，有跡可循" aria-labelledby="pocketlog-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">Android · Web<span class="badge">開發中</span></span>
-        <h3 id="pocketlog-name" tabindex="-1">PocketLog</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="pocketlog-name" tabindex="-1">PocketLog</h2>
+      <span class="domain">Android · Web<span class="badge">開發中</span></span>
     </div>
-    <p class="sub">你的日常，有跡可循</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">自架的<b>Android 與 web 私人活動日誌</b>：在明確同意後記錄使用中的 App 與選擇開啟的畫面脈絡，整理成可以回顧、分類與修正的時間軸。資料由自己的伺服器保管，AI 分析需要自行設定供應商並開啟。</p>
-      <ul class="feats">
-        <li><b>手機與網頁回顧</b> — 日／週活動卡片、分類修正、每日反思與專注計時</li>
-        <li><b>選擇要記錄的脈絡</b> — App 活動、文字與選用截圖，各自有同意流程、排除與暫停設定</li>
-        <li><b>開發中的私人日誌</b> — Android 14 以上，支援加密離線佇列；尚無穩定版，實機耗電仍待完整驗證</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>選擇開啟後持續記錄</dd></div>
-        <div><dt>產出</dt><dd>Android · Web · API · JSON</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener">查看專案<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
+    <div class="links"><a class="visit" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener">在 GitHub 查看<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">記錄手機活動的自架私人日誌</p>
 
-    </div>
     <p class="access-note">目前沒有公開服務，原始碼在 GitHub。</p>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="ai">AI 應用</button><button type="button" data-tag="lifelog">個人數位足跡</button><button type="button" data-tag="selfhost">自架維運</button></div>
   </div>
   <!-- gallery:pocketlog -->
   <div class="shot gallery" role="region" data-name="PocketLog" aria-label="PocketLog 功能截圖">
-    <a class="gallery-stage" id="pocketlog-shot" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener" aria-label="開啟這一頁 · PocketLog · 每日活動卡片" aria-describedby="pocketlog-caption">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-pocketlog.avif?v=d9a3eaf4d13f" data-url="https://github.com/skyhong2002/PocketLog" style="--focus:12% 59%;--zoom:1.9" alt="PocketLog：每日活動卡片截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-pocketlog-sources.avif?v=d6f78de1497d" data-url="https://github.com/skyhong2002/PocketLog" style="--focus:11% 53%;--zoom:2.1" alt="PocketLog：活動來源與脈絡截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-pocketlog-inspector.avif?v=6f4862e86d8b" data-url="https://github.com/skyhong2002/PocketLog" style="--focus:98% 45%;--zoom:1.75" alt="PocketLog：活動細節與分類截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="pocketlog-shot" aria-pressed="true">每日<wbr>活動<wbr>卡片</button>
       <button type="button" data-slide="1" aria-controls="pocketlog-shot" aria-pressed="false">活動<wbr>來源與<wbr>脈絡</button>
       <button type="button" data-slide="2" aria-controls="pocketlog-shot" aria-pressed="false">活動<wbr>細節與<wbr>分類</button>
     </div>
-    <span class="shot-caption" id="pocketlog-caption">實際 web 介面 · 合成示範資料</span>
+    <a class="gallery-stage" id="pocketlog-shot" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener" aria-label="在 GitHub 查看 · PocketLog · 每日活動卡片" aria-describedby="pocketlog-caption">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-pocketlog.avif?v=d9a3eaf4d13f" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:0;--phone-y:0;--phone-w:800" alt="PocketLog：每日活動卡片截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-pocketlog-sources.avif?v=d6f78de1497d" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:0;--phone-y:0;--phone-w:800" alt="PocketLog：活動來源與脈絡截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-pocketlog-inspector.avif?v=6f4862e86d8b" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:108;--wide-y:0;--wide-w:1492;--phone-x:1160;--phone-y:216;--phone-w:440" alt="PocketLog：活動細節與分類截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-caption" id="pocketlog-caption">實際 web 介面 · 合成示範資料</span><span class="shot-hint">在 GitHub 查看 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:pocketlog -->
+  <div class="about">
+    <div>
+      <p class="slogan">你的日常，有跡可循</p>
+      <p class="desc">自架的<b>Android 與 web 私人活動日誌</b>：在明確同意後記錄使用中的 App 與選擇開啟的畫面脈絡，整理成可以回顧、分類與修正的時間軸。資料由自己的伺服器保管，AI 分析需要自行設定供應商並開啟。</p>
+    </div>
+    <ul class="feats">
+      <li><b>手機與網頁回顧</b>日／週活動卡片、分類修正、每日反思與專注計時</li>
+      <li><b>選擇要記錄的脈絡</b>App 活動、文字與選用截圖，各自有同意流程、排除與暫停設定</li>
+      <li><b>開發中的私人日誌</b>Android 14 以上，支援加密離線佇列；尚無穩定版，實機耗電仍待完整驗證</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>選擇開啟後持續記錄</dd></div>
+    <div><dt>產出</dt><dd>Android · Web · API · JSON</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener">skyhong2002/PocketLog<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="ai">AI 應用</button><button type="button" data-tag="lifelog">個人數位足跡</button><button type="button" data-tag="selfhost">自架維運</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="afterimage" data-tags="lifelog" data-alias="afterimage AfterImage Images that stay after you look away 殘影 · 移開視線後，仍留下的畫面" aria-labelledby="afterimage-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/afterimage-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">afterimage.skyhong.tw</span>
-        <h3 id="afterimage-name" tabindex="-1">AfterImage</h3>
-      </div>
+<section class="site" id="afterimage" data-tags="lifelog" data-alias="afterimage AfterImage Images that stay after you look away 殘影 · 移開視線後，仍留下的畫面" aria-labelledby="afterimage-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/afterimage-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="afterimage-name" tabindex="-1">AfterImage</h2>
+      <span class="domain">afterimage.skyhong.tw</span>
     </div>
-    <p class="sub">殘影 · 移開視線後，仍留下的畫面</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">把多年收藏的桌面與手機桌布整理成<b>可搜尋的視覺記憶庫</b>，保留檔名裡的個人註解，依作品、情緒與裝置瀏覽，再沿著相似畫面、同作品或相近色調繼續聯想。公開畫廊不顯示個人照片。</p>
-      <ul class="feats">
-        <li><b>作品與情緒篩選</b> — 桌面、手機分開瀏覽，保留原始圖片與主要色彩</li>
-        <li><b>沿著畫面聯想</b> — 相似畫面、同作品、同情緒與相近色調，留下這次瀏覽的思緒軌跡</li>
-        <li><b>連回生活中的作品</b> — 結合 infovore 找到近期作品的桌布缺口，登入後可搜尋來源與收藏新圖</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>隨收藏更新</dd></div>
-        <div><dt>產出</dt><dd>Web · API</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://afterimage.skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/afterimage" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/afterimage<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="lifelog">個人數位足跡</button></div>
+    <div class="links"><a class="visit" href="https://afterimage.skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">依作品、情緒與色調翻找桌布收藏</p>
+
   </div>
   <!-- gallery:afterimage -->
   <div class="shot gallery" role="region" data-name="AfterImage" aria-label="AfterImage 功能截圖">
-    <a class="gallery-stage" id="afterimage-shot" href="https://afterimage.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · AfterImage · 桌布視覺畫廊">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-afterimage.avif?v=881f43b07f98" data-url="https://afterimage.skyhong.tw/" style="--focus:0% 0%" alt="AfterImage：桌布視覺畫廊截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-afterimage-work.avif?v=63b9dc1cebfa" data-url="https://afterimage.skyhong.tw/" style="--focus:0% 0%" alt="AfterImage：依作品瀏覽視覺收藏截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-afterimage-detail.avif?v=e9942ad00d1a" data-url="https://afterimage.skyhong.tw/#99f52f81bb15" style="--focus:51% 12%" alt="AfterImage：畫面細節與延伸聯想截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="afterimage-shot" aria-pressed="true">桌布<wbr>視覺<wbr>畫廊</button>
       <button type="button" data-slide="1" aria-controls="afterimage-shot" aria-pressed="false">依作品<wbr>瀏覽<wbr>視覺<wbr>收藏</button>
       <button type="button" data-slide="2" aria-controls="afterimage-shot" aria-pressed="false">畫面<wbr>細節與<wbr>延伸<wbr>聯想</button>
     </div>
+    <a class="gallery-stage" id="afterimage-shot" href="https://afterimage.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · AfterImage · 桌布視覺畫廊">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-afterimage.avif?v=881f43b07f98" data-url="https://afterimage.skyhong.tw/" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:0;--phone-y:0;--phone-w:640" alt="AfterImage：桌布視覺畫廊截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-afterimage-work.avif?v=63b9dc1cebfa" data-url="https://afterimage.skyhong.tw/" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:636;--phone-y:0;--phone-w:640" alt="AfterImage：依作品瀏覽視覺收藏截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-afterimage-detail.avif?v=e9942ad00d1a" data-url="https://afterimage.skyhong.tw/#99f52f81bb15" style="--wide-x:200;--wide-y:50;--wide-w:1200;--phone-x:240;--phone-y:500;--phone-w:800" alt="AfterImage：畫面細節與延伸聯想截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:afterimage -->
+  <div class="about">
+    <div>
+      <p class="slogan">殘影 · 移開視線後，仍留下的畫面</p>
+      <p class="desc">把多年收藏的桌面與手機桌布整理成<b>可搜尋的視覺記憶庫</b>，保留檔名裡的個人註解，依作品、情緒與裝置瀏覽，再沿著相似畫面、同作品或相近色調繼續聯想。公開畫廊不顯示個人照片。</p>
+    </div>
+    <ul class="feats">
+      <li><b>作品與情緒篩選</b>桌面、手機分開瀏覽，保留原始圖片與主要色彩</li>
+      <li><b>沿著畫面聯想</b>相似畫面、同作品、同情緒與相近色調，留下這次瀏覽的思緒軌跡</li>
+      <li><b>連回生活中的作品</b>結合 infovore 找到近期作品的桌布缺口，登入後可搜尋來源與收藏新圖</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>隨收藏更新</dd></div>
+    <div><dt>產出</dt><dd>Web · API</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/afterimage" target="_blank" rel="noopener">skyhong2002/afterimage<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="lifelog">個人數位足跡</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="blog" data-tags="blog lifelog selfhost" data-alias="blog Skychopath. Personal blog 個人部落格" aria-labelledby="blog-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/blog-logo.png" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">skyhong.tw</span>
-        <h3 id="blog-name" tabindex="-1">Skychopath.</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/blog-logo.png" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="blog-name" tabindex="-1">Skychopath.</h2>
+      <span class="domain">skyhong.tw</span>
     </div>
-    <p class="sub">個人部落格</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">寫反思、專案與各種著迷的事。自架 <b>Ghost</b>，主題以官方 Source 為基底自行維護，個人修改集中在獨立的 partials 與樣式，官方更新可以直接合併。</p>
-      <ul class="feats">
-        <li><b>Articles</b> — 長文：反思、專案紀錄與心得</li>
-        <li><b>Fragments</b> — 短篇與零碎的想法</li>
-        <li><b>Now</b> — 現在正在做、在想的事</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>不定期</dd></div>
-        <div><dt>產出</dt><dd>網站 · RSS</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/skychopath-theme" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/skychopath-theme<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="blog">部落格</button><button type="button" data-tag="lifelog">個人數位足跡</button><button type="button" data-tag="selfhost">自架維運</button></div>
+    <div class="links"><a class="visit" href="https://skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">個人部落格：反思、專案與心得</p>
+
   </div>
   <!-- gallery:blog -->
   <div class="shot gallery" role="region" data-name="Skychopath." aria-label="Skychopath. 功能截圖">
-    <a class="gallery-stage" id="blog-shot" href="https://skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · Skychopath. · 個人部落格首頁">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-blog.avif?v=c386731fec41" data-url="https://skyhong.tw/" style="--focus:54% 38%;--zoom:1.85" alt="Skychopath.：個人部落格首頁截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-blog-articles.avif?v=020c6f7e3b46" data-url="https://skyhong.tw/tag/articles/" style="--focus:41% 35%" alt="Skychopath.：長文與專案紀錄截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-blog-now.avif?v=b4e8fa849043" data-url="https://skyhong.tw/now" style="--focus:41% 35%" alt="Skychopath.：現在正在做的事截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="blog-shot" aria-pressed="true">個人<wbr>部落格首頁</button>
       <button type="button" data-slide="1" aria-controls="blog-shot" aria-pressed="false">長文與<wbr>專案<wbr>紀錄</button>
       <button type="button" data-slide="2" aria-controls="blog-shot" aria-pressed="false">現在<wbr>正在<wbr>做的事</button>
     </div>
+    <a class="gallery-stage" id="blog-shot" href="https://skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · Skychopath. · 個人部落格首頁">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-blog.avif?v=c386731fec41" data-url="https://skyhong.tw/" style="--wide-x:130;--wide-y:0;--wide-w:1340;--phone-x:420;--phone-y:196;--phone-w:776" alt="Skychopath.：個人部落格首頁截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-blog-articles.avif?v=020c6f7e3b46" data-url="https://skyhong.tw/tag/articles/" style="--wide-x:130;--wide-y:0;--wide-w:1340;--phone-x:300;--phone-y:170;--phone-w:640" alt="Skychopath.：長文與專案紀錄截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-blog-now.avif?v=b4e8fa849043" data-url="https://skyhong.tw/now" style="--wide-x:130;--wide-y:0;--wide-w:1340;--phone-x:300;--phone-y:170;--phone-w:640" alt="Skychopath.：現在正在做的事截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:blog -->
+  <div class="about">
+    <div>
+
+      <p class="desc">寫反思、專案與各種著迷的事。自架 <b>Ghost</b>，主題以官方 Source 為基底自行維護，個人修改集中在獨立的 partials 與樣式，官方更新可以直接合併。</p>
+    </div>
+    <ul class="feats">
+      <li><b>Articles</b>長文：反思、專案紀錄與心得</li>
+      <li><b>Fragments</b>短篇與零碎的想法</li>
+      <li><b>Now</b>現在正在做、在想的事</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>不定期</dd></div>
+    <div><dt>產出</dt><dd>網站 · RSS</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/skychopath-theme" target="_blank" rel="noopener">skyhong2002/skychopath-theme<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="blog">部落格</button><button type="button" data-tag="lifelog">個人數位足跡</button><button type="button" data-tag="selfhost">自架維運</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="weave" data-tags="meeting ai" data-alias="weave Weave In Keep the thread. Weave everyone in." aria-labelledby="weave-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/weave-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">weave.nycu.ai</span>
-        <h3 id="weave-name" tabindex="-1">Weave In</h3>
-      </div>
+<section class="site" id="weave" data-tags="meeting ai" data-alias="weave Weave In Keep the thread. Weave everyone in." aria-labelledby="weave-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/weave-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="weave-name" tabindex="-1">Weave In</h2>
+      <span class="domain">weave.nycu.ai</span>
     </div>
-    <p class="sub">Keep the thread. Weave everyone in.</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">對抗團體迷思的瀏覽器會議：最多八人共享視訊、螢幕、即時字幕與白板，不需要帳號。<b>2026 Sea × OpenAI Codex Hackathon Taiwan 決賽入圍（Top 5/30）</b>。</p>
-      <ul class="feats">
-        <li><b>Muse</b> — 每個人的私人助理，可打字、口述或即時語音對話</li>
-        <li><b>Omni</b> — 共享引導者，察覺過早收斂、偏題或發言不均，經同意才開口</li>
-        <li><b>WebMCP</b> — Codex 等外部代理可讀取會議脈絡、操作白板</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>會議中即時</dd></div>
-        <div><dt>產出</dt><dd>網站 · WebMCP</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://weave.nycu.ai" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/JacobLinCool/Weave-In" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>JacobLinCool/Weave-In<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="meeting">會議工具</button><button type="button" data-tag="ai">AI 應用</button></div>
+    <div class="links"><a class="visit" href="https://weave.nycu.ai" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">八人以內的 AI 輔助線上會議</p>
+
   </div>
   <!-- gallery:weave -->
   <div class="shot gallery" role="region" data-name="Weave In" aria-label="Weave In 功能截圖">
-    <a class="gallery-stage" id="weave-shot" href="https://weave.nycu.ai/" target="_blank" rel="noopener" aria-label="開啟這一頁 · Weave In · 會議入口與產品介紹">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-weave.avif?v=819d6961e232" data-url="https://weave.nycu.ai/" style="--focus:15% 28%;--zoom:1.95" alt="Weave In：會議入口與產品介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-weave-agents.avif?v=1b2aa41a793f" data-url="https://weave.nycu.ai/#agents" style="--focus:92% 19%;--zoom:1.75" alt="Weave In：Omni、Muse 與 Codex 分工介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-weave-whiteboard.avif?v=e778703c95f1" data-url="https://weave.nycu.ai/#whiteboard" style="--focus:90% 22%;--zoom:1.75" alt="Weave In：共享白板操作示意截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="weave-shot" aria-pressed="true">會議<wbr>入口與<wbr>產品<wbr>介紹</button>
       <button type="button" data-slide="1" aria-controls="weave-shot" aria-pressed="false">Omni、Muse 與 Codex 分工<wbr>介紹</button>
       <button type="button" data-slide="2" aria-controls="weave-shot" aria-pressed="false">共享<wbr>白板<wbr>操作<wbr>示意</button>
     </div>
+    <a class="gallery-stage" id="weave-shot" href="https://weave.nycu.ai/" target="_blank" rel="noopener" aria-label="開啟這一頁 · Weave In · 會議入口與產品介紹">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-weave.avif?v=819d6961e232" data-url="https://weave.nycu.ai/" style="--wide-x:60;--wide-y:0;--wide-w:1480;--phone-x:146;--phone-y:148;--phone-w:780" alt="Weave In：會議入口與產品介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-weave-agents.avif?v=1b2aa41a793f" data-url="https://weave.nycu.ai/#agents" style="--wide-x:140;--wide-y:90;--wide-w:1320;--phone-x:664;--phone-y:104;--phone-w:700" alt="Weave In：Omni、Muse 與 Codex 分工介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-weave-whiteboard.avif?v=e778703c95f1" data-url="https://weave.nycu.ai/#whiteboard" style="--wide-x:150;--wide-y:88;--wide-w:1296;--phone-x:670;--phone-y:106;--phone-w:760" alt="Weave In：共享白板操作示意截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:weave -->
+  <div class="about">
+    <div>
+      <p class="slogan">Keep the thread. Weave everyone in.</p>
+      <p class="desc">對抗團體迷思的瀏覽器會議：最多八人共享視訊、螢幕、即時字幕與白板，不需要帳號。<b>2026 Sea × OpenAI Codex Hackathon Taiwan 決賽入圍（Top 5/30）</b>。</p>
+    </div>
+    <ul class="feats">
+      <li><b>Muse</b>每個人的私人助理，可打字、口述或即時語音對話</li>
+      <li><b>Omni</b>共享引導者，察覺過早收斂、偏題或發言不均，經同意才開口</li>
+      <li><b>WebMCP</b>Codex 等外部代理可讀取會議脈絡、操作白板</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>會議中即時</dd></div>
+    <div><dt>產出</dt><dd>網站 · WebMCP</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/JacobLinCool/Weave-In" target="_blank" rel="noopener">JacobLinCool/Weave-In<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="meeting">會議工具</button><button type="button" data-tag="ai">AI 應用</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="infovore" data-tags="lifelog" data-alias="infovore infovore The rings of a life 生活年輪" aria-labelledby="infovore-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/infovore-logo.png" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">infovore.skyhong.tw</span>
-        <h3 id="infovore-name" tabindex="-1">infovore</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/infovore-logo.png" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="infovore-name" tabindex="-1">infovore</h2>
+      <span class="domain">infovore.skyhong.tw</span>
     </div>
-    <p class="sub">生活年輪</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">彙整玩過、看過、讀過、聽過與參加過的東西，也串起<b>Dayflow 電腦活動、AI 代理工作、健康與地點紀錄</b>。從 Backloggd、Kitsu、stats.fm、Simkl、Hardcover、urtube 等來源整理到 SQLite，依平台呈現更新狀態與自己的生活節奏。</p>
-      <ul class="feats">
-        <li><b>公開時間軸與 Now</b> — 跨平台的近期活動、正在進行的作品，附 RSS 與 JSON API</li>
-        <li><b>時間與年度回顧</b> — 依平台回顧投入的時間，標明估算與重疊的計算方式</li>
-        <li><b>分享卡片與 MCP</b> — 可嵌入的 SVG／PNG／WebP 卡片，以及給 AI 工具查詢的 MCP 端點</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每小時</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS · MCP · 卡片</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://infovore.skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/infovore" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/infovore<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="lifelog">個人數位足跡</button></div>
+    <div class="links"><a class="visit" href="https://infovore.skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">玩、看、讀、聽過的個人紀錄</p>
+
   </div>
   <!-- gallery:infovore -->
   <div class="shot gallery" role="region" data-name="infovore" aria-label="infovore 功能截圖">
-    <a class="gallery-stage" id="infovore-shot" href="https://infovore.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · infovore · 跨平台生活概覽">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-infovore.avif?v=f834567d408b" data-url="https://infovore.skyhong.tw/" style="--focus:28% 13%;--zoom:1.75" alt="infovore：跨平台生活概覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-infovore-time.avif?v=071d0daee981" data-url="https://infovore.skyhong.tw/stats" style="--focus:28% 13%;--zoom:1.75" alt="infovore：時間分布與年度回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-infovore-now.avif?v=9ad8ae7af682" data-url="https://infovore.skyhong.tw/now" style="--focus:29% 16%" alt="infovore：正在進行的作品截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="infovore-shot" aria-pressed="true">跨平台<wbr>生活概覽</button>
       <button type="button" data-slide="1" aria-controls="infovore-shot" aria-pressed="false">時間<wbr>分布與<wbr>年度<wbr>回顧</button>
       <button type="button" data-slide="2" aria-controls="infovore-shot" aria-pressed="false">正在<wbr>進行的<wbr>作品</button>
     </div>
+    <a class="gallery-stage" id="infovore-shot" href="https://infovore.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · infovore · 跨平台生活概覽">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-infovore.avif?v=f834567d408b" data-url="https://infovore.skyhong.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:80;--phone-w:640" alt="infovore：跨平台生活概覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-infovore-time.avif?v=071d0daee981" data-url="https://infovore.skyhong.tw/stats" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:104;--phone-w:640" alt="infovore：時間分布與年度回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-infovore-now.avif?v=9ad8ae7af682" data-url="https://infovore.skyhong.tw/now" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:88;--phone-w:640" alt="infovore：正在進行的作品截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:infovore -->
+  <div class="about">
+    <div>
+      <p class="slogan">生活年輪</p>
+      <p class="desc">彙整玩過、看過、讀過、聽過與參加過的東西，也串起<b>Dayflow 電腦活動、AI 代理工作、健康與地點紀錄</b>。從 Backloggd、Kitsu、stats.fm、Simkl、Hardcover、urtube 等來源整理到 SQLite，依平台呈現更新狀態與自己的生活節奏。</p>
+    </div>
+    <ul class="feats">
+      <li><b>公開時間軸與 Now</b>跨平台的近期活動、正在進行的作品，附 RSS 與 JSON API</li>
+      <li><b>時間與年度回顧</b>依平台回顧投入的時間，標明估算與重疊的計算方式</li>
+      <li><b>分享卡片與 MCP</b>可嵌入的 SVG／PNG／WebP 卡片，以及給 AI 工具查詢的 MCP 端點</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每小時</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS · MCP · 卡片</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/infovore" target="_blank" rel="noopener">skyhong2002/infovore<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="lifelog">個人數位足跡</button></dd></div>
+  </dl>
 </section>
 
-<section class="site flip" id="status" data-tags="selfhost" data-alias="status Sky Status A public operations dashboard for my self-hosted services 自架服務的公開維運儀表板" aria-labelledby="status-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/status-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">status.skyhong.tw</span>
-        <h3 id="status-name" tabindex="-1">Sky Status</h3>
-      </div>
+<section class="site" id="status" data-tags="selfhost" data-alias="status Sky Status A public operations dashboard for my self-hosted services 自架服務的公開維運儀表板" aria-labelledby="status-name">
+  <div class="site-head">
+    <img class="logo" src="/assets/status-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="status-name" tabindex="-1">Sky Status</h2>
+      <span class="domain">status.skyhong.tw</span>
     </div>
-    <p class="sub">自架服務的公開維運儀表板</p>
-    <p class="reading" data-pulse="status"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">個公開服務正常</span> <span class="when"></span></p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">監看所有自架服務的公開端點、Docker 狀態與遠端主機，保留 90 天的可用性歷史；金鑰只留在伺服器端，從不送到瀏覽器。</p>
-      <ul class="feats">
-        <li><b>可用性歷史</b> — 分段 uptime 長條、回應時間與 7／30／90 天統計</li>
-        <li><b>到期監看</b> — TLS 憑證與網域到期（RDAP，.tw 走 WHOIS）</li>
-        <li><b>告警與用量</b> — Discord 斷線／恢復通知、心跳檢查、OpenAI 用量與 Prometheus 指標</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>每分鐘</dd></div>
-        <div><dt>產出</dt><dd>網站 · API · RSS · Prometheus</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://status.skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/status.skyhong.tw" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/status.skyhong.tw<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="selfhost">自架維運</button></div>
+    <div class="links"><a class="visit" href="https://status.skyhong.tw" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">自架服務的狀態與 90 天可用性</p>
+    <p class="reading" data-pulse="status"><span class="sr-only">最新讀數 </span><b>讀取中…</b> <span class="unit">個公開服務正常運作</span> <span class="when"></span></p>
+
   </div>
   <!-- gallery:status -->
   <div class="shot gallery" role="region" data-name="Sky Status" aria-label="Sky Status 功能截圖">
-    <a class="gallery-stage" id="status-shot" href="https://status.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · Sky Status · 自架服務即時狀態">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-status.avif?v=0dabbd519f4f" data-url="https://status.skyhong.tw/" style="--focus:27% 12%;--zoom:1.85" alt="Sky Status：自架服務即時狀態截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-status-products.avif?v=172222b86c7a" data-url="https://status.skyhong.tw/#products" style="--focus:29% 30%;--zoom:1.75" alt="Sky Status：各服務可用性歷史截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-status-certificates.avif?v=dc5b573814cb" data-url="https://status.skyhong.tw/#certificates" style="--focus:25% 27%;--zoom:2" alt="Sky Status：憑證與網域到期監看截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="status-shot" aria-pressed="true">自架服務<wbr>即時<wbr>狀態</button>
       <button type="button" data-slide="1" aria-controls="status-shot" aria-pressed="false">各服務<wbr>可用性<wbr>歷史</button>
       <button type="button" data-slide="2" aria-controls="status-shot" aria-pressed="false">憑證與<wbr>網域<wbr>到期監看</button>
     </div>
+    <a class="gallery-stage" id="status-shot" href="https://status.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · Sky Status · 自架服務即時狀態">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-status.avif?v=0dabbd519f4f" data-url="https://status.skyhong.tw/" style="--wide-x:215;--wide-y:0;--wide-w:1170;--phone-x:220;--phone-y:80;--phone-w:640" alt="Sky Status：自架服務即時狀態截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-status-products.avif?v=172222b86c7a" data-url="https://status.skyhong.tw/#products" style="--wide-x:215;--wide-y:150;--wide-w:1170;--phone-x:220;--phone-y:160;--phone-w:640" alt="Sky Status：各服務可用性歷史截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-status-certificates.avif?v=dc5b573814cb" data-url="https://status.skyhong.tw/#certificates" style="--wide-x:215;--wide-y:150;--wide-w:1170;--phone-x:220;--phone-y:160;--phone-w:580" alt="Sky Status：憑證與網域到期監看截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:status -->
+  <div class="about">
+    <div>
+
+      <p class="desc">監看所有自架服務的公開端點、Docker 狀態與遠端主機，保留 90 天的可用性歷史；金鑰只留在伺服器端，從不送到瀏覽器。</p>
+    </div>
+    <ul class="feats">
+      <li><b>可用性歷史</b>分段 uptime 長條、回應時間與 7／30／90 天統計</li>
+      <li><b>到期監看</b>TLS 憑證與網域到期（RDAP，.tw 走 WHOIS）</li>
+      <li><b>告警與用量</b>Discord 斷線／恢復通知、心跳檢查、OpenAI 用量與 Prometheus 指標</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>每分鐘</dd></div>
+    <div><dt>產出</dt><dd>網站 · API · RSS · Prometheus</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/status.skyhong.tw" target="_blank" rel="noopener">skyhong2002/status.skyhong.tw<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="selfhost">自架維運</button></dd></div>
+  </dl>
 </section>
 
 <section class="site" id="harpscore" data-tags="ai harmonica" data-alias="harpscore HarpScore Helping agents arrange harmonica music and write clear numbered notation 讓 agent 認真編口琴譜，把簡譜寫清楚" aria-labelledby="harpscore-name">
-  <div class="info">
-    <div class="site-head">
-      <img class="logo" src="/assets/harpscore-logo.svg" alt="" width="56" height="56">
-      <div class="site-head-text">
-        <span class="domain">skyhong2002.github.io/harpscore</span>
-        <h3 id="harpscore-name" tabindex="-1">HarpScore</h3>
-      </div>
+  <div class="site-head">
+    <img class="logo" src="/assets/harpscore-logo.svg" alt="" width="64" height="64">
+    <div class="site-head-text">
+      <h2 id="harpscore-name" tabindex="-1">HarpScore</h2>
+      <span class="domain">skyhong2002.github.io/harpscore</span>
     </div>
-    <p class="sub">讓 agent 認真編口琴譜，把簡譜寫清楚</p>
-    <details class="about" open>
-      <summary>介紹與功能<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="desc">給 AI agent 使用的<b>口琴編曲與 MuseScore 簡譜製作 skill</b>：把配器、可吹性、記譜與交付檢查整理成可重用的規則，先試排代表段落，再核對實際譜面與播放。網站提供同一份手冊、曲目展示、需求產生器與下載，讓每次協作的修正能留給下一首。</p>
-      <ul class="feats">
-        <li><b>配器與簡譜規則</b> — 獨奏、鋼琴伴奏與重奏，兼顧樂句交接、Bass／Chord 分工與可吹性</li>
-        <li><b>先試排再驗證</b> — 核對 MuseScore 實際譜面與播放，曲目展示保留各版本與驗收狀態</li>
-        <li><b>需求與可攜下載</b> — 依編制、程度與交付方式產生 agent 指令，下載 skill、文件包與 MuseScore 版式</li>
-      </ul>
-      <dl class="spec">
-        <div><dt>更新</dt><dd>隨編譜經驗更新</dd></div>
-        <div><dt>產出</dt><dd>Web · Skill · MuseScore</dd></div>
-      </dl>
-    </details>
-    <div class="links">
-      <a class="visit" href="https://skyhong2002.github.io/harpscore/" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a>
-      <a class="repo" href="https://github.com/skyhong2002/harpscore" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>skyhong2002/harpscore<span class="sr-only">（新分頁）</span></a>
-    </div>
-    <div class="tags" role="group" aria-label="主題"><button type="button" data-tag="ai">AI 應用</button><button type="button" data-tag="harmonica">口琴</button></div>
+    <div class="links"><a class="visit" href="https://skyhong2002.github.io/harpscore/" target="_blank" rel="noopener">前往網站<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">（新分頁）</span></a></div>
+  </div>
+  <div class="lead">
+    <p class="what">AI agent 編口琴譜的規則與工具</p>
+
   </div>
   <!-- gallery:harpscore -->
   <div class="shot gallery" role="region" data-name="HarpScore" aria-label="HarpScore 功能截圖">
-    <a class="gallery-stage" id="harpscore-shot" href="https://skyhong2002.github.io/harpscore/" target="_blank" rel="noopener" aria-label="開啟這一頁 · HarpScore · MuseScore 外掛與實際譜面">
-      <span class="shot-bar"><i></i><i></i><i></i><span class="shot-hint">開啟這一頁 ↗</span></span>
-      <span class="gallery-frame">
-        <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-harpscore.avif?v=b96706085e26" data-url="https://skyhong2002.github.io/harpscore/" style="--focus:32% 29%" alt="HarpScore：MuseScore 外掛與實際譜面截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-harpscore-pieces.avif?v=1339761928e1" data-url="https://skyhong2002.github.io/harpscore/pieces/" style="--focus:30% 27%" alt="HarpScore：曲目版本與可編輯樂譜截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-harpscore-brief.avif?v=5a354526048b" data-url="https://skyhong2002.github.io/harpscore/brief/" style="--focus:29% 27%" alt="HarpScore：編制與交付需求產生器截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-        </span>
-      </span>
-    </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="harpscore-shot" aria-pressed="true">MuseScore 外掛與<wbr>實際<wbr>譜面</button>
       <button type="button" data-slide="1" aria-controls="harpscore-shot" aria-pressed="false">曲目<wbr>版本與可編輯<wbr>樂譜</button>
       <button type="button" data-slide="2" aria-controls="harpscore-shot" aria-pressed="false">編制與<wbr>交付<wbr>需求<wbr>產生器</button>
     </div>
+    <a class="gallery-stage" id="harpscore-shot" href="https://skyhong2002.github.io/harpscore/" target="_blank" rel="noopener" aria-label="開啟這一頁 · HarpScore · MuseScore 外掛與實際譜面">
+      <span class="gallery-frame">
+        <span class="gallery-images">
+          <img class="gallery-slide" src="/assets/shot-harpscore.avif?v=b96706085e26" data-url="https://skyhong2002.github.io/harpscore/" style="--wide-x:200;--wide-y:0;--wide-w:1200;--phone-x:222;--phone-y:270;--phone-w:600" alt="HarpScore：MuseScore 外掛與實際譜面截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-harpscore-pieces.avif?v=1339761928e1" data-url="https://skyhong2002.github.io/harpscore/pieces/" style="--wide-x:200;--wide-y:0;--wide-w:1200;--phone-x:222;--phone-y:130;--phone-w:780" alt="HarpScore：曲目版本與可編輯樂譜截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-harpscore-brief.avif?v=5a354526048b" data-url="https://skyhong2002.github.io/harpscore/brief/" style="--wide-x:200;--wide-y:0;--wide-w:1200;--phone-x:756;--phone-y:106;--phone-w:620" alt="HarpScore：編制與交付需求產生器截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+        </span>
+        <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
+      </span>
+      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+    </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:harpscore -->
+  <div class="about">
+    <div>
+
+      <p class="desc">給 AI agent 使用的<b>口琴編曲與 MuseScore 簡譜製作 skill</b>：把配器、可吹性、記譜與交付檢查整理成可重用的規則，先試排代表段落，再核對實際譜面與播放。網站提供同一份手冊、曲目展示、需求產生器與下載，讓每次協作的修正能留給下一首。</p>
+    </div>
+    <ul class="feats">
+      <li><b>配器與簡譜規則</b>獨奏、鋼琴伴奏與重奏，兼顧樂句交接、Bass／Chord 分工與可吹性</li>
+      <li><b>先試排再驗證</b>核對 MuseScore 實際譜面與播放，曲目展示保留各版本與驗收狀態</li>
+      <li><b>需求與可攜下載</b>依編制、程度與交付方式產生 agent 指令，下載 skill、文件包與 MuseScore 版式</li>
+    </ul>
+  </div>
+  <dl class="spec">
+    <div><dt>網站更新</dt><dd>隨編譜經驗更新</dd></div>
+    <div><dt>產出</dt><dd>Web · Skill · MuseScore</dd></div>
+    <div><dt>GitHub</dt><dd><a class="repo" href="https://github.com/skyhong2002/harpscore" target="_blank" rel="noopener">skyhong2002/harpscore<span class="sr-only">（新分頁）</span></a></dd></div>
+    <div class="tags"><dt>主題</dt><dd><button type="button" data-tag="ai">AI 應用</button><button type="button" data-tag="harmonica">口琴</button></dd></div>
+  </dl>
 </section>
+      <nav class="pager" aria-label="接著看">
+        <a class="go-prev"><span><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-prev"/></svg>上一個</span><b></b></a>
+        <a class="go-next"><span>下一個<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-next"/></svg></span><b></b></a>
+      </nav>
+    </div>
   </div>
 </main>
-<script>if (matchMedia('(max-width: 800px)').matches) document.querySelectorAll('.about').forEach((d) => { d.open = '#' + d.closest('.site').id === location.hash; });</script>
 
 <footer>
   <div class="wrap">
@@ -1839,7 +1892,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
     </figure>
     <p class="source">這一頁本身也是開源的：<a href="https://github.com/skyhong2002/observe.tw" target="_blank" rel="noopener">skyhong2002/observe.tw</a></p>
     <div class="colophon">
-      <a href="#top">✦ observe.tw</a>
+      <a href="#index">✦ observe.tw</a>
       <span>
         <a href="https://skyhong.tw" target="_blank" rel="noopener">Sky Hong</a>
         <a href="https://github.com/skyhong2002" target="_blank" rel="noopener">GitHub</a>
@@ -1849,7 +1902,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   </div>
 </footer>
 
-<script defer src="/scripts/home.js?v=bbb728d6b726"></script>
-<script defer src="/scripts/gallery.js?v=2df82d92dfa6"></script>
+<script defer src="/scripts/home.js?v=9831655ac7ab"></script>
+<script defer src="/scripts/gallery.js?v=b60edee1d561"></script>
 </body>
 </html>
