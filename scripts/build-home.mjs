@@ -36,17 +36,19 @@ const STRINGS = {
     title: 'observe.tw — 觀測站群',
     description: '自動化觀測站與個人工具：新聞、部落格、網站流量、校園與口琴活動、跨校查課、地方選舉與開票畫面、YouTube 興趣，以及 PocketLog 活動日誌、AfterImage 視覺記憶庫與 HarpScore 口琴編譜 skill。',
     ogDescription: '一群自動化觀測站：持續收集、整理、公開各種值得被記錄的事。',
-    tagline: '一群<b>觀測站</b>的集合：每個子網域都是一個自動化的小系統，持續收集、整理、公開某個值得被記錄的主題。',
+    tagline: (n, m) => `<a href="https://skyhong.tw">Sky Hong</a> 製作與參與的 ${n} 個專案。其中 ${m} 個是<b>觀測站</b>：<span class="nowrap">自動化的小系統</span>，持續收集、整理、公開某個值得被記錄的主題。`,
     skip: '跳到專案目錄', other: { href: '/en/', hreflang: 'en', lang: 'en', text: 'English' },
     index: '專案目錄', search: '搜尋專案', placeholder: '名稱、主題或功能', clearSearch: '清除搜尋',
     topics: '依主題篩選', all: '全部', reset: '顯示全部專案',
     empty: '沒有符合的專案', emptyHint: '換個關鍵字，或回到全部專案。',
     main: '觀測站', more: '更多專案', moreNote: '不在 observe.tw 底下，但同樣是最近在做的東西。',
-    open: (n) => `開啟 ${n}（新分頁）`, openRepo: (n) => `在 GitHub 查看 ${n}（新分頁）`,
+    open: '開啟', openLabel: (label, n) => `${label} ${n}（新分頁）`,
     visit: '前往網站', signIn: '登入使用', project: '查看專案', demo: '公開示範', newTab: '（新分頁）',
     about: '介紹與功能', reading: '最新讀數', cadence: '更新', outputs: '產出', loading: '讀取中…',
     topicLinks: '主題', jump: '目錄', jumpLabel: '所有專案', top: '回到頁首',
     access: { login: '需登入', invite: '邀請制', dev: '開發中' },
+    accessNote: { invite: '訪客可以看介紹；使用需要邀請碼。', dev: '目前沒有公開服務，原始碼在 GitHub。' },
+    backToIndex: '目錄與搜尋',
     quoteBy: '赫密士，對梅蒂恩 · <cite>Final Fantasy XIV：曉月之終途</cite>',
     source: '這一頁本身也是開源的',
     tags: {
@@ -59,17 +61,19 @@ const STRINGS = {
     title: 'observe.tw — a cluster of observatories',
     description: 'Automated observatories and personal tools: news, blogs, website traffic, campus and harmonica events, university courses, local elections and tally broadcasts, YouTube interests, PocketLog activity journals, AfterImage visual memories and the HarpScore harmonica arranging skill.',
     ogDescription: 'Automated observatories that keep collecting, organizing and publishing things worth keeping a record of.',
-    tagline: 'A collection of <b>observatories</b>: each subdomain is a small automated system that keeps collecting, organizing and publishing something worth keeping a record of.',
+    tagline: (n, m) => `${n} projects that <a href="https://skyhong.tw">Sky Hong</a> built or helped build. ${m} of them are <b>observatories</b>: small automated systems that keep collecting, organizing and publishing something worth keeping a record of.`,
     skip: 'Skip to the project directory', other: { href: '/', hreflang: 'zh-Hant', lang: 'zh-Hant', text: '中文' },
     index: 'Projects', search: 'Search projects', placeholder: 'Name, topic or feature', clearSearch: 'Clear search',
     topics: 'Filter by topic', all: 'All', reset: 'Show all projects',
     empty: 'No matching projects', emptyHint: 'Try another word, or go back to all projects.',
     main: 'Observatories', more: 'More projects', moreNote: 'Not under observe.tw, but also things I’ve been building lately.',
-    open: (n) => `Open ${n} (new tab)`, openRepo: (n) => `View ${n} on GitHub (new tab)`,
+    open: 'Open', openLabel: (label, n) => `${label} ${n} (new tab)`,
     visit: 'Visit site', signIn: 'Sign in', project: 'View project', demo: 'Public demo', newTab: ' (new tab)',
     about: 'About and features', reading: 'Latest reading', cadence: 'Updates', outputs: 'Outputs', loading: 'Loading…',
     topicLinks: 'Topics', jump: 'Projects', jumpLabel: 'All projects', top: 'Back to top',
     access: { login: 'Sign-in only', invite: 'Invite only', dev: 'In development' },
+    accessNote: { invite: 'Anyone can read the introduction; using it takes an invite code.', dev: 'No public service yet. The source is on GitHub.' },
+    backToIndex: 'Directory and search',
     quoteBy: 'Hermes, to Meteion · <cite>Final Fantasy XIV: Endwalker</cite>',
     source: 'This page is open source too',
     tags: {
@@ -102,8 +106,8 @@ async function page(lang) {
   const tile = (raw) => {
     const p = local(raw);
     return `        <li data-id="${p.id}">
-          <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${phrase(p.name)}${badge(p)}</span><span class="tile-sub">${esc(p.sub)}</span></span></a>
-          <a class="tile-open" href="${esc(p.url ?? p.repoUrl)}" target="_blank" rel="noopener" aria-label="${esc((p.url ? t.open : t.openRepo)(p.name))}">${icon(p.url ? 'out' : 'github')}</a>
+          <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${phrase(p.name)}${badge(p)}</span><span class="tile-sub">${esc(p.what)}</span></span></a>
+          <a class="tile-open" href="${esc(p.url ?? p.repoUrl)}" target="_blank" rel="noopener" aria-label="${esc(t.openLabel(p.url ? t.open : 'GitHub', p.name))}"><span>${p.url ? t.open : 'GitHub'}${icon('out')}</span></a>
         </li>`;
   };
   const group = (id, title, ids, note = '') => `      <section class="index-group" aria-labelledby="index-${id}">
@@ -116,7 +120,7 @@ ${ids.map((id) => tile(pick(id))).join('\n')}
   const actions = (p) => {
     if (!p.url) return out(p.repoUrl, t.project, 'visit');
     if (p.demoUrl) return out(p.demoUrl, t.demo, 'visit') + out(p.url, t.signIn, 'visit quiet');
-    return out(p.url, t.visit, 'visit');
+    return out(p.url, t.visit, p.access ? 'visit quiet' : 'visit');
   };
   const section = async (raw, index) => {
     const p = local(raw);
@@ -147,7 +151,7 @@ ${p.feats.map(([title, text]) => `        <li><b>${title}</b> — ${text}</li>`)
     <div class="links">
       ${actions(p)}
       ${p.url ? `<a class="repo" href="${esc(p.repoUrl)}" target="_blank" rel="noopener">${icon('github', 14)}${esc(p.repo)}<span class="sr-only">${t.newTab}</span></a>` : ''}
-    </div>
+    </div>${t.accessNote[p.access] ? `\n    <p class="access-note">${t.accessNote[p.access]}</p>` : ''}
     <div class="tags" role="group" aria-label="${t.topicLinks}">${p.tags.map((tag) => `<button type="button" data-tag="${tag}">${t.tags[tag]}</button>`).join('')}</div>
   </div>
   ${await renderGallery(raw, lang)}
@@ -197,17 +201,22 @@ ${SPRITE}
   </div>
 </div>
 <nav class="jump" id="jump" popover aria-label="${t.jumpLabel}">
+${[[t.main, main], [t.more, more]].map(([title, ids]) => `  <h2>${title}</h2>
   <ul>
-${projects.map(local).map((p) => `    <li><a href="#${p.id}">${logo(p, 24)}<span>${phrase(p.name)}</span></a></li>`).join('\n')}
-  </ul>
+${ids.map(pick).map(local).map((p) => `    <li><a href="#${p.id}">${logo(p, 24)}<span>${phrase(p.name)}${badge(p)}</span></a></li>`).join('\n')}
+  </ul>`).join('\n')}
+  <div class="jump-foot">
+    <a href="#index">${icon('search')}${t.backToIndex}</a>
+    <a class="other-lang" href="${t.other.href}" hreflang="${t.other.hreflang}" lang="${t.other.lang}">${t.other.text}</a>
+  </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <a class="lang-switch" href="${t.other.href}" hreflang="${t.other.hreflang}" lang="${t.other.lang}">${t.other.text}</a>
+    <a class="lang-switch other-lang" href="${t.other.href}" hreflang="${t.other.hreflang}" lang="${t.other.lang}">${t.other.text}</a>
     <img class="starbird" src="/assets/starbird.webp" alt="" width="290" height="290">
     <h1>observe<span class="tld">.tw</span></h1>
-    <p class="tagline">${t.tagline}</p>
+    <p class="tagline">${t.tagline(projects.length, main.length)}</p>
   </div>
 </header>
 

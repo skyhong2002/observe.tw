@@ -31,8 +31,8 @@
   border-radius: 50%;
   background: var(--control-edge);
 }
-.shot-bar span { margin-left: auto; }
-.gallery-stage[aria-haspopup] .shot-bar span::before {
+.shot-hint { flex: none; margin-left: auto; }
+.gallery-stage[aria-haspopup] .shot-hint::before {
   content: "";
   display: inline-block;
   width: 15px;
@@ -42,7 +42,7 @@
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.6-1.4L14 14M7 5v4M5 7h4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.gallery-stage:hover .shot-bar span { text-decoration: underline; text-underline-offset: 3px; }
+.gallery-stage:hover .shot-hint { text-decoration: underline; text-underline-offset: 3px; }
 .gallery-frame, .gallery-images {
   display: block;
   position: relative;
@@ -71,6 +71,14 @@
   height: 100%;
   object-fit: contain;
 }
+@media (max-width: 600px) {
+  /* Only clip inside the page frame. The same images move into the viewer. */
+  .gallery-frame { overflow: hidden; }
+  .gallery-frame .gallery-slide {
+    transform: scale(var(--zoom, 1.7));
+    transform-origin: var(--focus, 20% 0%);
+  }
+}
 .gallery-controls:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -97,6 +105,8 @@
   font-weight: 700;
   background: var(--bg, #070a14);
 }
+/* Keep English labels from wrapping to an extra line on selection. */
+.gallery-controls button:lang(en) { font-weight: 500; }
 .gallery-controls [aria-pressed="true"]::after {
   content: "";
   position: absolute;
@@ -112,7 +122,10 @@
   font-size: 13px;
   padding: 7px 12px;
 }
-.gallery .shot-caption { border-top: 1px solid var(--border, #1f2740); }
+.shot-caption { white-space: pre-line; text-wrap: balance; }
+.gallery > .shot-caption { border-top: 1px solid var(--border, #1f2740); }
+.shot-bar .shot-caption { padding: 0; text-align: left; }
+.shot-bar .shot-caption:empty, .shot-bar .shot-caption:not(:empty, [hidden]) ~ i { display: none; }
 .gallery-status.error { color: var(--gold, #d9b46a); }
 .gallery-status:not(.error) {
   position: absolute;
@@ -134,13 +147,13 @@
 }
 @media (max-width: 480px) {
   .gallery-controls button { font-size: 13px; padding-inline: 4px; }
-  .gallery-controls button:lang(en) {
-    font-weight: 500;
-    line-height: 1.35;
-  }
+  .gallery-controls button:lang(en) { line-height: 1.35; }
 }
 @media (max-width: 359px) {
   .gallery-controls button:lang(en) { font-size: 12.5px; letter-spacing: -.015em; padding-inline: 3px; }
+  .shot-bar:lang(en) { padding-inline: 8px; }
+  .gallery-stage[aria-haspopup] .shot-caption ~ .shot-hint::before { display: none; }
+  .gallery > .shot-caption:lang(en) { padding-inline: 6px; font-size: 12px; }
 }
 
 /* The image stack moves into the shared modal. Its frame keeps the page in place. */
@@ -213,7 +226,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   .viewer-scroll .gallery-images { width: max(100%, 160cqh); max-width: 1600px; }
 }
 .viewer-scroll.enlarged .gallery-images { width: 1600px; max-width: none; }
-.viewer-foot .shot-caption:empty { display: none; }
+.viewer-foot .shot-caption[hidden] { display: none; }
+/* Keep the image steady as a mixed-language gallery changes slides. */
+.viewer-foot .shot-caption:empty::before { content: "\00a0"; }
 .viewer-foot .shot-caption { padding-bottom: 0; }
 .viewer-count { min-width: 3em; font-variant-numeric: tabular-nums; text-align: center; }
 .viewer-actions a {

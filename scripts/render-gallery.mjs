@@ -30,16 +30,31 @@ export async function renderGallery(p, lang = 'zh') {
   const labels = shots.map((s) => english ? s.en : s.label);
   const caption = english ? EN[p.id]?.shotCaption : p.shotCaption;
   if (p.shotCaption && !caption) throw new Error(`Missing gallery caption: ${p.id}/${lang}`);
+  const captions = shots.map((s) => [
+    caption, english && s.interfaceLang === 'zh-Hant' && 'Interface shown in Chinese'
+  ].filter(Boolean).join('\n'));
+  const mixed = captions.some((text) => text !== captions[0]);
+  // A language-only note takes the place of the decorative dots. Changing
+  // languages then never adds or removes a row below the tabs.
+  const captionId = `${p.id}-caption`;
+  const note = captions[0] || mixed ? `<span class="shot-caption" id="${captionId}">${esc(captions[0])}</span>` : '';
+  const description = note ? ` aria-describedby="${captionId}"` : '';
   const slides = await Promise.all(shots.map(async (s, i) => {
     const src = await asset(s.src);
     const alt = english ? `${name}: ${labels[i]}` : `${name}：${labels[i]}截圖`;
-    return `          <img class="gallery-slide" ${i ? 'data-src' : 'src'}="${src}" data-url="${esc(s.url)}" alt="${esc(alt)}" width="${s.width}" height="${s.width * 5 / 8}" loading="lazy" decoding="async" draggable="false"${i ? ' hidden' : ''}>`;
+    const crop = [
+      s.focus && `--focus:${s.focus[0]}% ${s.focus[1]}%`,
+      s.zoom && `--zoom:${s.zoom}`
+    ].filter(Boolean).join(';');
+    const style = crop ? ` style="${esc(crop)}"` : '';
+    const slideCaption = mixed ? ` data-caption="${esc(captions[i])}"` : '';
+    return `          <img class="gallery-slide" ${i ? 'data-src' : 'src'}="${src}" data-url="${esc(s.url)}"${style}${slideCaption} alt="${esc(alt)}" width="${s.width}" height="${s.width * 5 / 8}" loading="lazy" decoding="async" draggable="false"${i ? ' hidden' : ''}>`;
   }));
   const open = english ? 'Open this page' : '開啟這一頁';
   return `<!-- gallery:${p.id} -->
   <div class="shot gallery" role="region" data-name="${esc(name)}" aria-label="${esc(name)} ${english ? 'screenshots' : '功能截圖'}">
-    <a class="gallery-stage" id="${p.id}-shot" href="${esc(shots[0].url)}" target="_blank" rel="noopener" aria-label="${open} · ${esc(name)} · ${esc(labels[0])}">
-      <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>${open} ↗</span></span>
+    <a class="gallery-stage" id="${p.id}-shot" href="${esc(shots[0].url)}" target="_blank" rel="noopener" aria-label="${open} · ${esc(name)} · ${esc(labels[0])}"${description}>
+      <span class="shot-bar">${caption ? '' : note}<i></i><i></i><i></i><span class="shot-hint">${open} ↗</span></span>
       <span class="gallery-frame">
         <span class="gallery-images">
 ${slides.join('\n')}
@@ -48,7 +63,7 @@ ${slides.join('\n')}
     </a>
     <div class="gallery-controls" role="group" aria-label="${english ? 'Choose a screenshot' : '選擇截圖'}" hidden>
 ${labels.map((label, i) => `      <button type="button" data-slide="${i}" aria-controls="${p.id}-shot" aria-pressed="${i === 0}">${phrase(label)}</button>`).join('\n')}
-    </div>${caption ? `\n    <span class="shot-caption">${esc(caption)}</span>` : ''}
+    </div>${caption ? `\n    ${note}` : ''}
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
   <!-- /gallery:${p.id} -->`;

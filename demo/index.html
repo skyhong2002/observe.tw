@@ -5,56 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Layout demos — observe.tw">排版 demo — observe.tw</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🔭&lt;/text&gt;&lt;/svg&gt;">
-<link rel="stylesheet" href="/demo/shared.css">
+<link rel="icon" href="/assets/starbird.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
 <style>
-  header { padding-bottom: 24px; }
-  .list { display: grid; gap: 16px; padding-bottom: 32px; }
+  :root {
+    color-scheme: dark;
+    --bg: #070a14;
+    --surface: #0f1424;
+    --border: #1f2740;
+    --text: #d8dee9;
+    --dim: #a3adc2;
+    --accent: #8fd3ff;
+    --gold: #d9b46a;
+    --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  .wrap { max-width: 60rem; margin: auto; padding-inline: clamp(16px, 5vw, 48px); }
+  header { background: linear-gradient(transparent 45%, var(--bg)), url("/assets/sky.webp") center 30% / cover; }
+  .demo-nav { display: flex; justify-content: flex-end; gap: 20px; padding-top: 10px; }
+  .demo-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--accent); font-size: 14px; text-underline-offset: 4px; }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    font: 600 clamp(36px, 8vw, 64px)/1.1 "Cormorant Garamond", serif;
+  }
+  .brand span, .current .no { color: var(--gold); }
+  .brand img { width: min(32%, 168px); height: auto; }
+  h1, h2 { font: 700 1.25rem/1.45 var(--serif); text-wrap: balance; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+  p { margin-top: 4px; color: var(--dim); text-wrap: pretty; }
+  main > p { text-wrap: balance; }
+  .list { display: grid; gap: 12px; padding-block: 24px 48px; }
   .demo {
     display: grid;
-    grid-template-columns: 64px 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 24px;
-    align-items: center;
-    padding: 22px 26px;
+    align-items: baseline;
+    padding: 18px 24px;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--surface);
     color: inherit;
     text-decoration: none;
-    transition: border-color 0.2s, transform 0.2s;
   }
-  .demo:hover { border-color: #364461; transform: translateY(-2px); }
-  .demo .no {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--text-dim);
-  }
-  .demo h2 { font-size: 20px; }
-  .demo p { font-size: 14.5px; color: var(--text-dim); margin-top: 2px; }
-  .demo .path { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--accent); }
-  .demo-nav a { display: flex; align-items: center; min-height: 44px; }
+  .current { border-color: var(--gold); }
+  .demo:hover { border-color: var(--accent); }
+  .demo:hover .path { text-decoration: underline; text-underline-offset: 4px; }
+  .no { color: var(--dim); font: 1rem ui-monospace, monospace; }
+  .demo p { font-size: .9375rem; }
+  .path { color: var(--accent); font: .875rem ui-monospace, monospace; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) {
-    .demo { transition: none; }
-    .demo:hover { transform: none; }
+  @media (max-width: 600px) {
+    .demo { grid-template-columns: auto 1fr; gap: 8px; padding: 16px; }
+    .demo div { grid-column: 1 / -1; }
+    .path { grid-area: 1 / 2; justify-self: end; }
+    .demo h2 { font-size: 1.125rem; }
   }
-  @media (max-width: 640px) {
-    .demo { grid-template-columns: 1fr; gap: 8px; }
+  @media (forced-colors: active) {
+    .current { border: 3px double Highlight; }
+    a:focus-visible { outline-color: Highlight; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="scope">🔭</div>
-    <h1 data-en="Layout demos">排版 demo</h1>
-    <p class="tagline" data-en="Compare the current home page with three design studies and the previous layout.">比較目前的首頁、三種視覺設計和改版前的首頁。</p>
+    <div id="nav"></div>
+    <div class="brand">
+      <div>observe<span>.tw</span></div>
+      <img src="/assets/starbird.webp" width="290" height="290" alt="">
+    </div>
   </div>
 </header>
 <main class="wrap">
+  <h1 data-en="Layout demos">排版 demo</h1>
+  <p data-en="Compare the current home page with three design studies and the previous layout.">比較目前的首頁、三種視覺設計和改版前的首頁。</p>
   <div class="list">
     <a class="demo current" href="/" data-path="/">
       <span class="no">00</span>
@@ -83,7 +117,6 @@
     </a>
   </div>
 </main>
-<div id="nav"></div>
 <script type="module">
   import { LANG, href, DEMO_NAV } from '/demo/common.js';
 

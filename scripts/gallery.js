@@ -94,6 +94,7 @@
   document.body.append(dialog);
   const viewport = dialog.querySelector('.viewer-scroll');
   const zoom = dialog.querySelector('.viewer-zoom');
+  const viewerCaption = dialog.querySelector('.shot-caption');
   const viewerStatus = dialog.querySelector('.gallery-status');
   let active;
 
@@ -153,7 +154,8 @@
     const images = gallery.querySelector('.gallery-images');
     const slides = [...images.querySelectorAll('img')];
     const buttons = [...gallery.querySelectorAll('[data-slide]')];
-    const hint = stage.querySelector('.shot-bar span');
+    const hint = stage.querySelector('.shot-hint');
+    const caption = gallery.querySelector('.shot-caption');
     const status = gallery.querySelector('.gallery-status');
     const name = gallery.dataset.name;
     let current = 0;
@@ -163,6 +165,8 @@
 
     function updateViewer() {
       dialog.querySelector('#viewer-label').textContent = buttons[current].textContent;
+      viewerCaption.hidden = !caption;
+      viewerCaption.textContent = caption?.textContent ?? '';
       dialog.querySelector('.viewer-count').textContent = `${current + 1} / ${slides.length}`;
       dialog.querySelector('a').href = stage.href;
       positionImage();
@@ -175,8 +179,13 @@
       else stage.setAttribute('aria-haspopup', 'dialog');
       stage.setAttribute('aria-label', `${hint.textContent} · ${name} · ${buttons[current].textContent}`);
       frame.classList.toggle('unavailable', failed);
+      if (caption) {
+        caption.hidden = failed;
+        if (failed) stage.removeAttribute('aria-describedby');
+        else stage.setAttribute('aria-describedby', caption.id);
+      }
       if (failed) {
-        frame.dataset.error = t('無法載入截圖，點此重試', 'Screenshot unavailable. Tap to retry.');
+        frame.dataset.error = t('無法載入截圖', 'Screenshot unavailable');
         announce(status, frame.dataset.error);
       }
     }
@@ -222,6 +231,7 @@
       current = target;
       images.removeAttribute('aria-busy');
       stage.href = next.dataset.url;
+      if (next.hasAttribute('data-caption')) caption.textContent = next.dataset.caption;
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
       describe();
       const label = buttons[current].textContent;
@@ -269,7 +279,6 @@
       active = viewer;
       viewport.append(images);
       dialog.querySelector('#viewer-title').textContent = name;
-      dialog.querySelector('.shot-caption').textContent = gallery.querySelector('.shot-caption')?.textContent || '';
       announce(viewerStatus, '');
       updateViewer();
       document.documentElement.classList.add('gallery-open');

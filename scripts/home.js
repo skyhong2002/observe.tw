@@ -11,6 +11,7 @@
   const more = $('#more');
   const bar = $('.bar');
   const jump = $('#jump');
+  const topicCount = new Map(topics.map((b) => [b, $('span', b)]));
   const topicName = Object.fromEntries(topics.map((b) => [b.dataset.tag, b.firstChild.textContent.trim()]));
   const tiles = Object.fromEntries($$('.tiles li').map((li) => [li.dataset.id, li]));
   const haystack = new Map(sites.map((s) => [s, fold([
@@ -22,10 +23,16 @@
   /* Filter: topic and search words narrow the directory and the sections together. */
   function apply() {
     const words = fold(query).split(' ').filter(Boolean);
+    const found = sites.filter((s) => words.every((w) => haystack.get(s).includes(w)));
+    for (const [b, el] of topicCount) {
+      const n = found.filter((s) => !b.dataset.tag || s.dataset.tags.split(' ').includes(b.dataset.tag)).length;
+      el.textContent = n;
+      b.classList.toggle('zero', !n);
+    }
     let shown = 0;
     let shownMore = 0;
     for (const site of sites) {
-      const match = (!tag || site.dataset.tags.split(' ').includes(tag)) && words.every((w) => haystack.get(site).includes(w));
+      const match = (!tag || site.dataset.tags.split(' ').includes(tag)) && found.includes(site);
       site.hidden = !match;
       tiles[site.id].hidden = !match;
       site.classList.toggle('flip', match && shown % 2 === 1);
@@ -139,10 +146,10 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href^="#"]');
     const target = a && document.getElementById(a.hash.slice(1));
+    if (target && jump.matches(':popover-open')) jump.hidePopover();
     if (!target?.matches('.site')) return;
     if (target.hidden) clear();
     $('.about', target).open = true;
-    if (jump.matches(':popover-open')) jump.hidePopover();
     // Not left to the browser: Firefox drops the focus when it follows the link itself.
     e.preventDefault();
     history.pushState(null, '', a.hash);
@@ -164,7 +171,7 @@
     if (next === current) return;
     current = next;
     $('.bar-current').textContent = current ? $('h3', current).textContent : '';
-    for (const a of $$('a', jump)) {
+    for (const a of $$('li a', jump)) {
       if (current && a.hash === `#${current.id}`) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     }
@@ -179,10 +186,9 @@
   addEventListener('resize', queue);
 
   // Switching language keeps the filter and the section.
-  $('.lang-switch').addEventListener('click', (e) => {
-    const params = new URLSearchParams(location.search);
-    e.currentTarget.search = params.toString();
-    e.currentTarget.hash = location.hash;
+  for (const a of $$('.other-lang')) a.addEventListener('click', () => {
+    a.search = location.search;
+    a.hash = current ? current.id : location.hash;
   });
 
   /* Readings published hourly in pulse.json. */
