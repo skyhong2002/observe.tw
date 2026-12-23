@@ -47,6 +47,7 @@
     const text = query.trim();
     const active = [tag && topicName[tag], text && (en ? `“${text}”` : `「${text}」`)].filter(Boolean).join(' · ');
     $('.result').textContent = !active ? '' : en ? `${active}: ${shown} ${shown === 1 ? 'project' : 'projects'}` : `${active}：${shown} 個專案`;
+    $('.result').classList.toggle('none', !shown);
     const chip = $('.bar-filter');
     chip.hidden = !active;
     $('span', chip).textContent = active;
@@ -135,13 +136,18 @@
   const narrow = matchMedia('(max-width: 800px)');
   narrow.addEventListener('change', () => $$('.about').forEach((d) => { d.open = !narrow.matches; }));
   document.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href^="#"]');
     const target = a && document.getElementById(a.hash.slice(1));
     if (!target?.matches('.site')) return;
     if (target.hidden) clear();
     $('.about', target).open = true;
     if (jump.matches(':popover-open')) jump.hidePopover();
-    setTimeout(() => $('h3', target).focus({ preventScroll: true }));
+    // Not left to the browser: Firefox drops the focus when it follows the link itself.
+    e.preventDefault();
+    history.pushState(null, '', a.hash);
+    target.scrollIntoView();
+    $('h3', target).focus({ preventScroll: true });
   });
 
   /* Bar: appears once the directory is out of view and names the current section. */
@@ -206,7 +212,7 @@
       const ok = typeof item?.value === 'number' && !Number.isNaN(Date.parse(item.at));
       el.classList.remove('pending');
       el.classList.toggle('failed', !ok);
-      $('b', el).textContent = ok ? number(item.value) : en ? 'Unavailable right now' : '暫時讀不到';
+      $('b', el).textContent = ok ? number(item.value) : en ? 'Reading unavailable right now' : '目前無法取得讀數';
       if (!ok) continue;
       el.classList.toggle('stale', Boolean(item.stale) || Date.now() - new Date(item.at) >= DAY);
       $('.when', el).textContent = when(item.at);

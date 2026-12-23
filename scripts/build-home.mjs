@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { PROJECTS } from '../demo/projects.js';
 import { EN } from '../demo/projects.en.js';
-import { renderGallery } from './render-gallery.mjs';
+import { renderGallery, phrase } from './render-gallery.mjs';
 
 const main = ['tag', 'youtube', 'blogs', 'rep0rter', 'site', 'urtube', 'myzilla', 'harmonica', 'chumei', 'unicourse', 'mayor2026', 'tally', 'puma-academic', 'plaud'];
 const more = ['pocketlog', 'afterimage', 'blog', 'weave', 'infovore', 'status', 'harpscore'];
@@ -102,7 +102,7 @@ async function page(lang) {
   const tile = (raw) => {
     const p = local(raw);
     return `        <li data-id="${p.id}">
-          <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${esc(p.name)}${badge(p)}</span><span class="tile-sub">${esc(p.sub)}</span></span></a>
+          <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${phrase(p.name)}${badge(p)}</span><span class="tile-sub">${esc(p.sub)}</span></span></a>
           <a class="tile-open" href="${esc(p.url ?? p.repoUrl)}" target="_blank" rel="noopener" aria-label="${esc((p.url ? t.open : t.openRepo)(p.name))}">${icon(p.url ? 'out' : 'github')}</a>
         </li>`;
   };
@@ -129,7 +129,7 @@ ${ids.map((id) => tile(pick(id))).join('\n')}
       ${logo(p, 56)}
       <div class="site-head-text">
         <span class="domain">${esc(p.domain)}${badge(p)}</span>
-        <h3 id="${p.id}-name" tabindex="-1">${esc(p.name)}</h3>
+        <h3 id="${p.id}-name" tabindex="-1">${phrase(p.name)}</h3>
       </div>
     </div>
     <p class="sub">${p.sub}</p>
@@ -198,7 +198,7 @@ ${SPRITE}
 </div>
 <nav class="jump" id="jump" popover aria-label="${t.jumpLabel}">
   <ul>
-${projects.map(local).map((p) => `    <li><a href="#${p.id}">${logo(p, 24)}${esc(p.name)}</a></li>`).join('\n')}
+${projects.map(local).map((p) => `    <li><a href="#${p.id}">${logo(p, 24)}<span>${phrase(p.name)}</span></a></li>`).join('\n')}
   </ul>
 </nav>
 

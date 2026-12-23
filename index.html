@@ -127,6 +127,7 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .tile { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0; color: inherit; text-decoration: none; }
 .tile .logo { width: 40px; height: 40px; border-radius: 9px; }
 .tile-text { min-width: 0; line-height: 1.45; }
+.tile-name, .site h3, .jump a { word-break: keep-all; overflow-wrap: anywhere; }
 .tile-name { display: block; font-size: 15.5px; font-weight: 600; text-wrap: balance; }
 .tile-sub { display: block; margin-top: 1px; color: var(--text-dim); font-size: 13px; text-wrap: pretty; }
 .tile:hover .tile-name { color: var(--accent); }
@@ -137,6 +138,9 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .empty b { color: var(--text); font-size: 17px; }
 .reset { min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-size: 14.5px; }
 .reset:hover { border-color: var(--accent); }
+
+/* The empty message already says it. */
+.result.none { position: absolute; clip-path: inset(50%); }
 
 /* Project sections */
 .site {
@@ -360,7 +364,8 @@ cite { font-style: normal; }
   border: none;
   padding: 10px 8px;
   text-wrap: balance;
-  overflow-wrap: break-word;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .gallery-controls button + button { border-left: 1px solid var(--control-edge); }
 .gallery-controls [aria-pressed="true"] {
@@ -478,7 +483,11 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   width: min(100%, 1600px);
   max-width: 160cqh;
 }
-.viewer-scroll.enlarged { touch-action: auto; }
+.viewer-scroll.pans { touch-action: auto; }
+/* Upright phones start with the image filling the height, to be panned sideways. */
+@media (orientation: portrait) {
+  .viewer-scroll .gallery-images { width: max(100%, 160cqh); max-width: 1600px; }
+}
 .viewer-scroll.enlarged .gallery-images { width: 1600px; max-width: none; }
 .viewer-foot .shot-caption:empty { display: none; }
 .viewer-foot .shot-caption { padding-bottom: 0; }
@@ -524,27 +533,27 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
 </div>
 <nav class="jump" id="jump" popover aria-label="所有專案">
   <ul>
-    <li><a href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="24" height="24">新文易數</a></li>
-    <li><a href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="24" height="24">有影儀表板</a></li>
-    <li><a href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="24" height="24">部落格觀察</a></li>
-    <li><a href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="24" height="24">rep0rter</a></li>
-    <li><a href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="24" height="24">網站雷達</a></li>
-    <li><a href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="24" height="24">urtube</a></li>
-    <li><a href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="24" height="24">MyZilla</a></li>
-    <li><a href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="24" height="24">口琴觀測站</a></li>
-    <li><a href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="24" height="24">竹梅活動觀測站</a></li>
-    <li><a href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="24" height="24">UniCourse 查課</a></li>
-    <li><a href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="24" height="24">2026 市長官方來源觀測站</a></li>
-    <li><a href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="24" height="24">開票畫面觀測站</a></li>
-    <li><a href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="24" height="24">沈伯洋學界後援會署名地圖</a></li>
-    <li><a href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="24" height="24">localplaud</a></li>
-    <li><a href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="24" height="24">PocketLog</a></li>
-    <li><a href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="24" height="24">AfterImage</a></li>
-    <li><a href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="24" height="24">Skychopath.</a></li>
-    <li><a href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="24" height="24">Weave In</a></li>
-    <li><a href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="24" height="24">infovore</a></li>
-    <li><a href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="24" height="24">Sky Status</a></li>
-    <li><a href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="24" height="24">HarpScore</a></li>
+    <li><a href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="24" height="24"><span>新文易數</span></a></li>
+    <li><a href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="24" height="24"><span>有影儀表板</span></a></li>
+    <li><a href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="24" height="24"><span>部落格觀察</span></a></li>
+    <li><a href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="24" height="24"><span>rep0rter</span></a></li>
+    <li><a href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="24" height="24"><span>網站<wbr>雷達</span></a></li>
+    <li><a href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="24" height="24"><span>urtube</span></a></li>
+    <li><a href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="24" height="24"><span>MyZilla</span></a></li>
+    <li><a href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="24" height="24"><span>口琴<wbr>觀測站</span></a></li>
+    <li><a href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="24" height="24"><span>竹梅活動<wbr>觀測站</span></a></li>
+    <li><a href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="24" height="24"><span>UniCourse 查課</span></a></li>
+    <li><a href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="24" height="24"><span>2026 市長<wbr>官方<wbr>來源<wbr>觀測站</span></a></li>
+    <li><a href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="24" height="24"><span>開票<wbr>畫面<wbr>觀測站</span></a></li>
+    <li><a href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="24" height="24"><span>沈伯洋學界<wbr>後援會署名<wbr>地圖</span></a></li>
+    <li><a href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="24" height="24"><span>localplaud</span></a></li>
+    <li><a href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="24" height="24"><span>PocketLog</span></a></li>
+    <li><a href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="24" height="24"><span>AfterImage</span></a></li>
+    <li><a href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="24" height="24"><span>Skychopath.</span></a></li>
+    <li><a href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="24" height="24"><span>Weave In</span></a></li>
+    <li><a href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="24" height="24"><span>infovore</span></a></li>
+    <li><a href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="24" height="24"><span>Sky Status</span></a></li>
+    <li><a href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="24" height="24"><span>HarpScore</span></a></li>
   </ul>
 </nav>
 
@@ -605,7 +614,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
           <a class="tile-open" href="https://rep0rter.observe.tw" target="_blank" rel="noopener" aria-label="開啟 rep0rter（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="site">
-          <a class="tile" href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">網站雷達</span><span class="tile-sub">臺灣網站每月流量排行與網站技術</span></span></a>
+          <a class="tile" href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">網站<wbr>雷達</span><span class="tile-sub">臺灣網站每月流量排行與網站技術</span></span></a>
           <a class="tile-open" href="https://site.observe.tw" target="_blank" rel="noopener" aria-label="開啟 網站雷達（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="urtube">
@@ -617,11 +626,11 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
           <a class="tile-open" href="https://myzilla.observe.tw" target="_blank" rel="noopener" aria-label="開啟 MyZilla（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="harmonica">
-          <a class="tile" href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">口琴觀測站</span><span class="tile-sub">Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜</span></span></a>
+          <a class="tile" href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">口琴<wbr>觀測站</span><span class="tile-sub">Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜</span></span></a>
           <a class="tile-open" href="https://harmonica.observe.tw" target="_blank" rel="noopener" aria-label="開啟 口琴觀測站（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="chumei">
-          <a class="tile" href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">竹梅活動觀測站</span><span class="tile-sub">清大 × 陽明交大校園活動貼文河道</span></span></a>
+          <a class="tile" href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">竹梅活動<wbr>觀測站</span><span class="tile-sub">清大 × 陽明交大校園活動貼文河道</span></span></a>
           <a class="tile-open" href="https://chumei.observe.tw" target="_blank" rel="noopener" aria-label="開啟 竹梅活動觀測站（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="unicourse">
@@ -629,15 +638,15 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
           <a class="tile-open" href="https://unicourse.observe.tw/" target="_blank" rel="noopener" aria-label="開啟 UniCourse 查課（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="mayor2026">
-          <a class="tile" href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">2026 市長官方來源觀測站</span><span class="tile-sub">全臺縣市首長候選人的官方發文時間軸</span></span></a>
+          <a class="tile" href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">2026 市長<wbr>官方<wbr>來源<wbr>觀測站</span><span class="tile-sub">全臺縣市首長候選人的官方發文時間軸</span></span></a>
           <a class="tile-open" href="https://mayor2026.observe.tw" target="_blank" rel="noopener" aria-label="開啟 2026 市長官方來源觀測站（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="tally">
-          <a class="tile" href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">開票畫面觀測站</span><span class="tile-sub">同一時間，各台開票畫面報了多少票</span></span></a>
+          <a class="tile" href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">開票<wbr>畫面<wbr>觀測站</span><span class="tile-sub">同一時間，各台開票畫面報了多少票</span></span></a>
           <a class="tile-open" href="https://tally.observe.tw" target="_blank" rel="noopener" aria-label="開啟 開票畫面觀測站（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="puma-academic">
-          <a class="tile" href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">沈伯洋學界後援會署名地圖</span><span class="tile-sub">把學界公開署名整理成可搜尋的地圖名錄</span></span></a>
+          <a class="tile" href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">沈伯洋學界<wbr>後援會署名<wbr>地圖</span><span class="tile-sub">把學界公開署名整理成可搜尋的地圖名錄</span></span></a>
           <a class="tile-open" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" aria-label="開啟 沈伯洋學界後援會署名地圖（新分頁）"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
         </li>
         <li data-id="plaud">
@@ -730,9 +739,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="tag-shot" aria-pressed="true">新聞焦點與熱門關鍵字</button>
-      <button type="button" data-slide="1" aria-controls="tag-shot" aria-pressed="false">同題不同標與事件脈絡</button>
-      <button type="button" data-slide="2" aria-controls="tag-shot" aria-pressed="false">媒體報導關係</button>
+      <button type="button" data-slide="0" aria-controls="tag-shot" aria-pressed="true">新聞<wbr>焦點與<wbr>熱門<wbr>關鍵字</button>
+      <button type="button" data-slide="1" aria-controls="tag-shot" aria-pressed="false">同題不同標與<wbr>事件<wbr>脈絡</button>
+      <button type="button" data-slide="2" aria-controls="tag-shot" aria-pressed="false">媒體<wbr>報導<wbr>關係</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -783,9 +792,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="youtube-shot" aria-pressed="true">熱門關鍵字與頻道動態</button>
-      <button type="button" data-slide="1" aria-controls="youtube-shot" aria-pressed="false">直播熱度排行</button>
-      <button type="button" data-slide="2" aria-controls="youtube-shot" aria-pressed="false">每日議題與各台觀點</button>
+      <button type="button" data-slide="0" aria-controls="youtube-shot" aria-pressed="true">熱門<wbr>關鍵字與<wbr>頻道<wbr>動態</button>
+      <button type="button" data-slide="1" aria-controls="youtube-shot" aria-pressed="false">直播<wbr>熱度<wbr>排行</button>
+      <button type="button" data-slide="2" aria-controls="youtube-shot" aria-pressed="false">每日<wbr>議題與各台觀點</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -836,9 +845,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="blogs-shot" aria-pressed="true">共同話題與部落格引用</button>
-      <button type="button" data-slide="1" aria-controls="blogs-shot" aria-pressed="false">文章中的引用段落</button>
-      <button type="button" data-slide="2" aria-controls="blogs-shot" aria-pressed="false">部落格引用關係圖</button>
+      <button type="button" data-slide="0" aria-controls="blogs-shot" aria-pressed="true">共同<wbr>話題與<wbr>部落格引用</button>
+      <button type="button" data-slide="1" aria-controls="blogs-shot" aria-pressed="false">文章<wbr>中的<wbr>引用<wbr>段落</button>
+      <button type="button" data-slide="2" aria-controls="blogs-shot" aria-pressed="false">部落格引用<wbr>關係圖</button>
     </div>
     <span class="shot-caption">共同話題 · 文章引用 · 關係圖</span>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
@@ -890,7 +899,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
       <button type="button" data-slide="0" aria-controls="rep0rter-shot" aria-pressed="true">多語社群報導</button>
-      <button type="button" data-slide="1" aria-controls="rep0rter-shot" aria-pressed="false">報導與原始來源</button>
+      <button type="button" data-slide="1" aria-controls="rep0rter-shot" aria-pressed="false">報導與<wbr>原始<wbr>來源</button>
       <button type="button" data-slide="2" aria-controls="rep0rter-shot" aria-pressed="false">英文社群報導</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
@@ -904,7 +913,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <img class="logo" src="/assets/site-logo.svg" alt="" width="56" height="56">
       <div class="site-head-text">
         <span class="domain">site.observe.tw</span>
-        <h3 id="site-name" tabindex="-1">網站雷達</h3>
+        <h3 id="site-name" tabindex="-1">網站<wbr>雷達</h3>
       </div>
     </div>
     <p class="sub">臺灣網站每月流量排行與網站技術</p>
@@ -940,9 +949,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="site-shot" aria-pressed="true">網站流量排行與月份比較</button>
-      <button type="button" data-slide="1" aria-controls="site-shot" aria-pressed="false">標籤流量概況</button>
-      <button type="button" data-slide="2" aria-controls="site-shot" aria-pressed="false">網站技術分布</button>
+      <button type="button" data-slide="0" aria-controls="site-shot" aria-pressed="true">網站<wbr>流量<wbr>排行與<wbr>月份<wbr>比較</button>
+      <button type="button" data-slide="1" aria-controls="site-shot" aria-pressed="false">標籤<wbr>流量<wbr>概況</button>
+      <button type="button" data-slide="2" aria-controls="site-shot" aria-pressed="false">網站<wbr>技術<wbr>分布</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -991,9 +1000,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="urtube-shot" aria-pressed="true">公開成員的觀看回顧</button>
-      <button type="button" data-slide="1" aria-controls="urtube-shot" aria-pressed="false">觀看節奏與注意力趨勢</button>
-      <button type="button" data-slide="2" aria-controls="urtube-shot" aria-pressed="false">私人觀看回顧介紹</button>
+      <button type="button" data-slide="0" aria-controls="urtube-shot" aria-pressed="true">公開<wbr>成員的<wbr>觀看<wbr>回顧</button>
+      <button type="button" data-slide="1" aria-controls="urtube-shot" aria-pressed="false">觀看<wbr>節奏與<wbr>注意力<wbr>趨勢</button>
+      <button type="button" data-slide="2" aria-controls="urtube-shot" aria-pressed="false">私人<wbr>觀看<wbr>回顧<wbr>介紹</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1042,9 +1051,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="myzilla-shot" aria-pressed="true">收藏、網摘與個人入口</button>
-      <button type="button" data-slide="1" aria-controls="myzilla-shot" aria-pressed="false">瀏覽回顧與停留時間</button>
-      <button type="button" data-slide="2" aria-controls="myzilla-shot" aria-pressed="false">主題選集與推薦理由</button>
+      <button type="button" data-slide="0" aria-controls="myzilla-shot" aria-pressed="true">收藏、網摘與<wbr>個人<wbr>入口</button>
+      <button type="button" data-slide="1" aria-controls="myzilla-shot" aria-pressed="false">瀏覽<wbr>回顧與<wbr>停留<wbr>時間</button>
+      <button type="button" data-slide="2" aria-controls="myzilla-shot" aria-pressed="false">主題<wbr>選集與<wbr>推薦<wbr>理由</button>
     </div>
     <span class="shot-caption">實際介面 · 合成示範資料</span>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
@@ -1058,7 +1067,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <img class="logo" src="/assets/harmonica-logo.svg" alt="" width="56" height="56">
       <div class="site-head-text">
         <span class="domain">harmonica.observe.tw</span>
-        <h3 id="harmonica-name" tabindex="-1">口琴觀測站</h3>
+        <h3 id="harmonica-name" tabindex="-1">口琴<wbr>觀測站</h3>
       </div>
     </div>
     <p class="sub">Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜</p>
@@ -1096,9 +1105,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="harmonica-shot" aria-pressed="true">口琴圈動態與活動</button>
-      <button type="button" data-slide="1" aria-controls="harmonica-shot" aria-pressed="false">全球口琴活動</button>
-      <button type="button" data-slide="2" aria-controls="harmonica-shot" aria-pressed="false">比賽曲目與樂譜索引</button>
+      <button type="button" data-slide="0" aria-controls="harmonica-shot" aria-pressed="true">口琴圈動態與<wbr>活動</button>
+      <button type="button" data-slide="1" aria-controls="harmonica-shot" aria-pressed="false">全球<wbr>口琴<wbr>活動</button>
+      <button type="button" data-slide="2" aria-controls="harmonica-shot" aria-pressed="false">比賽<wbr>曲目與<wbr>樂譜<wbr>索引</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1111,7 +1120,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <img class="logo" src="/assets/chumei-logo.png" alt="" width="56" height="56">
       <div class="site-head-text">
         <span class="domain">chumei.observe.tw</span>
-        <h3 id="chumei-name" tabindex="-1">竹梅活動觀測站</h3>
+        <h3 id="chumei-name" tabindex="-1">竹梅活動<wbr>觀測站</h3>
       </div>
     </div>
     <p class="sub">清大 × 陽明交大校園活動貼文河道</p>
@@ -1148,9 +1157,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="chumei-shot" aria-pressed="true">校園公開貼文河道</button>
-      <button type="button" data-slide="1" aria-controls="chumei-shot" aria-pressed="false">兩校活動日曆</button>
-      <button type="button" data-slide="2" aria-controls="chumei-shot" aria-pressed="false">活動時間與地點</button>
+      <button type="button" data-slide="0" aria-controls="chumei-shot" aria-pressed="true">校園<wbr>公開貼文河道</button>
+      <button type="button" data-slide="1" aria-controls="chumei-shot" aria-pressed="false">兩校活動<wbr>日曆</button>
+      <button type="button" data-slide="2" aria-controls="chumei-shot" aria-pressed="false">活動<wbr>時間與<wbr>地點</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1199,9 +1208,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="unicourse-shot" aria-pressed="true">跨校查課與累計修課排行</button>
-      <button type="button" data-slide="1" aria-controls="unicourse-shot" aria-pressed="false">課程歷年修課人數</button>
-      <button type="button" data-slide="2" aria-controls="unicourse-shot" aria-pressed="false">大專校院課程網站總覽</button>
+      <button type="button" data-slide="0" aria-controls="unicourse-shot" aria-pressed="true">跨校查課與<wbr>累計<wbr>修課<wbr>排行</button>
+      <button type="button" data-slide="1" aria-controls="unicourse-shot" aria-pressed="false">課程<wbr>歷年<wbr>修課<wbr>人數</button>
+      <button type="button" data-slide="2" aria-controls="unicourse-shot" aria-pressed="false">大專校院課程<wbr>網站<wbr>總覽</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1214,7 +1223,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="56" height="56">
       <div class="site-head-text">
         <span class="domain">mayor2026.observe.tw</span>
-        <h3 id="mayor2026-name" tabindex="-1">2026 市長官方來源觀測站</h3>
+        <h3 id="mayor2026-name" tabindex="-1">2026 市長<wbr>官方<wbr>來源<wbr>觀測站</h3>
       </div>
     </div>
     <p class="sub">全臺縣市首長候選人的官方發文時間軸</p>
@@ -1251,9 +1260,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="mayor2026-shot" aria-pressed="true">候選人官方發文時間軸</button>
-      <button type="button" data-slide="1" aria-controls="mayor2026-shot" aria-pressed="false">候選人議題光譜</button>
-      <button type="button" data-slide="2" aria-controls="mayor2026-shot" aria-pressed="false">同縣市候選人政見比較</button>
+      <button type="button" data-slide="0" aria-controls="mayor2026-shot" aria-pressed="true">候選人<wbr>官方<wbr>發文<wbr>時間軸</button>
+      <button type="button" data-slide="1" aria-controls="mayor2026-shot" aria-pressed="false">候選人<wbr>議題<wbr>光譜</button>
+      <button type="button" data-slide="2" aria-controls="mayor2026-shot" aria-pressed="false">同縣市<wbr>候選人<wbr>政見<wbr>比較</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1266,7 +1275,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <img class="logo" src="/assets/tally-logo.svg" alt="" width="56" height="56">
       <div class="site-head-text">
         <span class="domain">tally.observe.tw</span>
-        <h3 id="tally-name" tabindex="-1">開票畫面觀測站</h3>
+        <h3 id="tally-name" tabindex="-1">開票<wbr>畫面<wbr>觀測站</h3>
       </div>
     </div>
     <p class="sub">同一時間，各台開票畫面報了多少票</p>
@@ -1302,9 +1311,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="tally-shot" aria-pressed="true">六都市長開票結果對照</button>
-      <button type="button" data-slide="1" aria-controls="tally-shot" aria-pressed="false">臺灣選舉地圖</button>
-      <button type="button" data-slide="2" aria-controls="tally-shot" aria-pressed="false">2022 各頻道開票走勢</button>
+      <button type="button" data-slide="0" aria-controls="tally-shot" aria-pressed="true">六都市長開票<wbr>結果<wbr>對照</button>
+      <button type="button" data-slide="1" aria-controls="tally-shot" aria-pressed="false">臺灣<wbr>選舉<wbr>地圖</button>
+      <button type="button" data-slide="2" aria-controls="tally-shot" aria-pressed="false">2022 各頻道<wbr>開票<wbr>走勢</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1317,7 +1326,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="56" height="56">
       <div class="site-head-text">
         <span class="domain">puma-academic.observe.tw</span>
-        <h3 id="puma-academic-name" tabindex="-1">沈伯洋學界後援會署名地圖</h3>
+        <h3 id="puma-academic-name" tabindex="-1">沈伯洋學界<wbr>後援會署名<wbr>地圖</h3>
       </div>
     </div>
     <p class="sub">把學界公開署名整理成可搜尋的地圖名錄</p>
@@ -1353,9 +1362,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="puma-academic-shot" aria-pressed="true">署名分布地圖</button>
-      <button type="button" data-slide="1" aria-controls="puma-academic-shot" aria-pressed="false">校區署名名錄</button>
-      <button type="button" data-slide="2" aria-controls="puma-academic-shot" aria-pressed="false">系館點位與署名者</button>
+      <button type="button" data-slide="0" aria-controls="puma-academic-shot" aria-pressed="true">署名<wbr>分布<wbr>地圖</button>
+      <button type="button" data-slide="1" aria-controls="puma-academic-shot" aria-pressed="false">校區<wbr>署名<wbr>名錄</button>
+      <button type="button" data-slide="2" aria-controls="puma-academic-shot" aria-pressed="false">系館點位與<wbr>署名者</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1404,9 +1413,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="plaud-shot" aria-pressed="true">錄音檔案庫</button>
-      <button type="button" data-slide="1" aria-controls="plaud-shot" aria-pressed="false">錄音摘要與行動項目</button>
-      <button type="button" data-slide="2" aria-controls="plaud-shot" aria-pressed="false">講者分離與逐字稿</button>
+      <button type="button" data-slide="0" aria-controls="plaud-shot" aria-pressed="true">錄音<wbr>檔案庫</button>
+      <button type="button" data-slide="1" aria-controls="plaud-shot" aria-pressed="false">錄音<wbr>摘要與<wbr>行動<wbr>項目</button>
+      <button type="button" data-slide="2" aria-controls="plaud-shot" aria-pressed="false">講者分離與<wbr>逐字稿</button>
     </div>
     <span class="shot-caption">實際介面 · 合成示範資料</span>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
@@ -1461,9 +1470,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="pocketlog-shot" aria-pressed="true">每日活動卡片</button>
-      <button type="button" data-slide="1" aria-controls="pocketlog-shot" aria-pressed="false">活動來源與脈絡</button>
-      <button type="button" data-slide="2" aria-controls="pocketlog-shot" aria-pressed="false">活動細節與分類</button>
+      <button type="button" data-slide="0" aria-controls="pocketlog-shot" aria-pressed="true">每日<wbr>活動<wbr>卡片</button>
+      <button type="button" data-slide="1" aria-controls="pocketlog-shot" aria-pressed="false">活動<wbr>來源與<wbr>脈絡</button>
+      <button type="button" data-slide="2" aria-controls="pocketlog-shot" aria-pressed="false">活動<wbr>細節與<wbr>分類</button>
     </div>
     <span class="shot-caption">實際 web 介面 · 合成示範資料</span>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
@@ -1513,9 +1522,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="afterimage-shot" aria-pressed="true">桌布視覺畫廊</button>
-      <button type="button" data-slide="1" aria-controls="afterimage-shot" aria-pressed="false">依作品瀏覽視覺收藏</button>
-      <button type="button" data-slide="2" aria-controls="afterimage-shot" aria-pressed="false">畫面細節與延伸聯想</button>
+      <button type="button" data-slide="0" aria-controls="afterimage-shot" aria-pressed="true">桌布<wbr>視覺<wbr>畫廊</button>
+      <button type="button" data-slide="1" aria-controls="afterimage-shot" aria-pressed="false">依作品<wbr>瀏覽<wbr>視覺<wbr>收藏</button>
+      <button type="button" data-slide="2" aria-controls="afterimage-shot" aria-pressed="false">畫面<wbr>細節與<wbr>延伸<wbr>聯想</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1564,9 +1573,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="blog-shot" aria-pressed="true">個人部落格首頁</button>
-      <button type="button" data-slide="1" aria-controls="blog-shot" aria-pressed="false">長文與專案紀錄</button>
-      <button type="button" data-slide="2" aria-controls="blog-shot" aria-pressed="false">現在正在做的事</button>
+      <button type="button" data-slide="0" aria-controls="blog-shot" aria-pressed="true">個人<wbr>部落格首頁</button>
+      <button type="button" data-slide="1" aria-controls="blog-shot" aria-pressed="false">長文與<wbr>專案<wbr>紀錄</button>
+      <button type="button" data-slide="2" aria-controls="blog-shot" aria-pressed="false">現在<wbr>正在<wbr>做的事</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1615,9 +1624,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="weave-shot" aria-pressed="true">會議入口與產品介紹</button>
-      <button type="button" data-slide="1" aria-controls="weave-shot" aria-pressed="false">Omni、Muse 與 Codex 分工介紹</button>
-      <button type="button" data-slide="2" aria-controls="weave-shot" aria-pressed="false">共享白板操作示意</button>
+      <button type="button" data-slide="0" aria-controls="weave-shot" aria-pressed="true">會議<wbr>入口與<wbr>產品<wbr>介紹</button>
+      <button type="button" data-slide="1" aria-controls="weave-shot" aria-pressed="false">Omni、Muse 與 Codex 分工<wbr>介紹</button>
+      <button type="button" data-slide="2" aria-controls="weave-shot" aria-pressed="false">共享<wbr>白板<wbr>操作<wbr>示意</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1666,9 +1675,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="infovore-shot" aria-pressed="true">跨平台生活概覽</button>
-      <button type="button" data-slide="1" aria-controls="infovore-shot" aria-pressed="false">時間分布與年度回顧</button>
-      <button type="button" data-slide="2" aria-controls="infovore-shot" aria-pressed="false">正在進行的作品</button>
+      <button type="button" data-slide="0" aria-controls="infovore-shot" aria-pressed="true">跨平台<wbr>生活概覽</button>
+      <button type="button" data-slide="1" aria-controls="infovore-shot" aria-pressed="false">時間<wbr>分布與<wbr>年度<wbr>回顧</button>
+      <button type="button" data-slide="2" aria-controls="infovore-shot" aria-pressed="false">正在<wbr>進行的<wbr>作品</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1718,9 +1727,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="status-shot" aria-pressed="true">自架服務即時狀態</button>
-      <button type="button" data-slide="1" aria-controls="status-shot" aria-pressed="false">各服務可用性歷史</button>
-      <button type="button" data-slide="2" aria-controls="status-shot" aria-pressed="false">憑證與網域到期監看</button>
+      <button type="button" data-slide="0" aria-controls="status-shot" aria-pressed="true">自架服務<wbr>即時<wbr>狀態</button>
+      <button type="button" data-slide="1" aria-controls="status-shot" aria-pressed="false">各服務<wbr>可用性<wbr>歷史</button>
+      <button type="button" data-slide="2" aria-controls="status-shot" aria-pressed="false">憑證與<wbr>網域<wbr>到期監看</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1769,9 +1778,9 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="harpscore-shot" aria-pressed="true">MuseScore 外掛與實際譜面</button>
-      <button type="button" data-slide="1" aria-controls="harpscore-shot" aria-pressed="false">曲目版本與可編輯樂譜</button>
-      <button type="button" data-slide="2" aria-controls="harpscore-shot" aria-pressed="false">編制與交付需求產生器</button>
+      <button type="button" data-slide="0" aria-controls="harpscore-shot" aria-pressed="true">MuseScore 外掛與<wbr>實際<wbr>譜面</button>
+      <button type="button" data-slide="1" aria-controls="harpscore-shot" aria-pressed="false">曲目<wbr>版本與可編輯<wbr>樂譜</button>
+      <button type="button" data-slide="2" aria-controls="harpscore-shot" aria-pressed="false">編制與<wbr>交付<wbr>需求<wbr>產生器</button>
     </div>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1799,7 +1808,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   </div>
 </footer>
 
-<script defer src="/scripts/home.js?v=028f12065d52"></script>
-<script defer src="/scripts/gallery.js?v=8c9c190a5421"></script>
+<script defer src="/scripts/home.js?v=d4f557c40dba"></script>
+<script defer src="/scripts/gallery.js?v=d418a47b89f4"></script>
 </body>
 </html>

@@ -88,7 +88,8 @@
   border: none;
   padding: 10px 8px;
   text-wrap: balance;
-  overflow-wrap: break-word;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .gallery-controls button + button { border-left: 1px solid var(--control-edge); }
 .gallery-controls [aria-pressed="true"] {
@@ -206,7 +207,11 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   width: min(100%, 1600px);
   max-width: 160cqh;
 }
-.viewer-scroll.enlarged { touch-action: auto; }
+.viewer-scroll.pans { touch-action: auto; }
+/* Upright phones start with the image filling the height, to be panned sideways. */
+@media (orientation: portrait) {
+  .viewer-scroll .gallery-images { width: max(100%, 160cqh); max-width: 1600px; }
+}
 .viewer-scroll.enlarged .gallery-images { width: 1600px; max-width: none; }
 .viewer-foot .shot-caption:empty { display: none; }
 .viewer-foot .shot-caption { padding-bottom: 0; }

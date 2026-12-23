@@ -107,9 +107,13 @@
       viewport.scrollHeight * y - viewport.clientHeight / 2);
   }
 
+  // Dragging pans when the image is wider than the screen, else it changes slide.
+  const pans = () => viewport.scrollWidth > viewport.clientWidth + 1;
+
   function setZoom(enlarged, x, y) {
     viewport.classList.toggle('enlarged', enlarged);
-    zoom.textContent = enlarged ? t('縮至全圖', 'Fit image') : t('放大', 'Enlarge');
+    zoom.textContent = enlarged ? t('縮小', 'Zoom out') : t('放大', 'Enlarge');
+    viewport.classList.toggle('pans', pans());
     positionImage(x, y);
   }
 
@@ -119,11 +123,11 @@
   dialog.querySelector('.viewer-next').addEventListener('click', () => active.move(1));
   dialog.addEventListener('keydown', (e) => {
     // Give the focused scroll area native keyboard panning at full size.
-    if (e.target === viewport && viewport.classList.contains('enlarged')) return;
+    if (e.target === viewport && pans()) return;
     active.navigate(e);
   });
   swipe(viewport, (step) => {
-    if (!viewport.classList.contains('enlarged')) active.move(step);
+    if (!pans()) active.move(step);
   });
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog || e.target === viewport) dialog.close();
@@ -270,7 +274,7 @@
       updateViewer();
       document.documentElement.classList.add('gallery-open');
       dialog.showModal();
-      setZoom(matchMedia('(max-width: 700px) and (orientation: portrait)').matches, x, y);
+      setZoom(false, x, y);
     });
 
     slides[0].addEventListener('error', describe);

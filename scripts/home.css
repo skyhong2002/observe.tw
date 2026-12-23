@@ -101,6 +101,7 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .tile { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0; color: inherit; text-decoration: none; }
 .tile .logo { width: 40px; height: 40px; border-radius: 9px; }
 .tile-text { min-width: 0; line-height: 1.45; }
+.tile-name, .site h3, .jump a { word-break: keep-all; overflow-wrap: anywhere; }
 .tile-name { display: block; font-size: 15.5px; font-weight: 600; text-wrap: balance; }
 .tile-sub { display: block; margin-top: 1px; color: var(--text-dim); font-size: 13px; text-wrap: pretty; }
 .tile:hover .tile-name { color: var(--accent); }
@@ -111,6 +112,9 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .empty b { color: var(--text); font-size: 17px; }
 .reset { min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-size: 14.5px; }
 .reset:hover { border-color: var(--accent); }
+
+/* The empty message already says it. */
+.result.none { position: absolute; clip-path: inset(50%); }
 
 /* Project sections */
 .site {

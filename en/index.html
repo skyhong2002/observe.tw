@@ -127,6 +127,7 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .tile { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0; color: inherit; text-decoration: none; }
 .tile .logo { width: 40px; height: 40px; border-radius: 9px; }
 .tile-text { min-width: 0; line-height: 1.45; }
+.tile-name, .site h3, .jump a { word-break: keep-all; overflow-wrap: anywhere; }
 .tile-name { display: block; font-size: 15.5px; font-weight: 600; text-wrap: balance; }
 .tile-sub { display: block; margin-top: 1px; color: var(--text-dim); font-size: 13px; text-wrap: pretty; }
 .tile:hover .tile-name { color: var(--accent); }
@@ -137,6 +138,9 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar) { display: none; }
 .empty b { color: var(--text); font-size: 17px; }
 .reset { min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-size: 14.5px; }
 .reset:hover { border-color: var(--accent); }
+
+/* The empty message already says it. */
+.result.none { position: absolute; clip-path: inset(50%); }
 
 /* Project sections */
 .site {
@@ -360,7 +364,8 @@ cite { font-style: normal; }
   border: none;
   padding: 10px 8px;
   text-wrap: balance;
-  overflow-wrap: break-word;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .gallery-controls button + button { border-left: 1px solid var(--control-edge); }
 .gallery-controls [aria-pressed="true"] {
@@ -478,7 +483,11 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   width: min(100%, 1600px);
   max-width: 160cqh;
 }
-.viewer-scroll.enlarged { touch-action: auto; }
+.viewer-scroll.pans { touch-action: auto; }
+/* Upright phones start with the image filling the height, to be panned sideways. */
+@media (orientation: portrait) {
+  .viewer-scroll .gallery-images { width: max(100%, 160cqh); max-width: 1600px; }
+}
 .viewer-scroll.enlarged .gallery-images { width: 1600px; max-width: none; }
 .viewer-foot .shot-caption:empty { display: none; }
 .viewer-foot .shot-caption { padding-bottom: 0; }
@@ -524,27 +533,27 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
 </div>
 <nav class="jump" id="jump" popover aria-label="All projects">
   <ul>
-    <li><a href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="24" height="24">News Tags</a></li>
-    <li><a href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="24" height="24">YouTube Board</a></li>
-    <li><a href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="24" height="24">Blog Watch</a></li>
-    <li><a href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="24" height="24">rep0rter</a></li>
-    <li><a href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="24" height="24">Site Radar</a></li>
-    <li><a href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="24" height="24">urtube</a></li>
-    <li><a href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="24" height="24">MyZilla</a></li>
-    <li><a href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="24" height="24">Harmonica Observatory</a></li>
-    <li><a href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="24" height="24">Chumei Campus Events</a></li>
-    <li><a href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="24" height="24">UniCourse</a></li>
-    <li><a href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="24" height="24">Mayor 2026 Observatory</a></li>
-    <li><a href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="24" height="24">Election Tally Observatory</a></li>
-    <li><a href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="24" height="24">Puma Shen Academic Supporters Map</a></li>
-    <li><a href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="24" height="24">localplaud</a></li>
-    <li><a href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="24" height="24">PocketLog</a></li>
-    <li><a href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="24" height="24">AfterImage</a></li>
-    <li><a href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="24" height="24">Skychopath.</a></li>
-    <li><a href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="24" height="24">Weave In</a></li>
-    <li><a href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="24" height="24">infovore</a></li>
-    <li><a href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="24" height="24">Sky Status</a></li>
-    <li><a href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="24" height="24">HarpScore</a></li>
+    <li><a href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="24" height="24"><span>News Tags</span></a></li>
+    <li><a href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="24" height="24"><span>YouTube Board</span></a></li>
+    <li><a href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="24" height="24"><span>Blog Watch</span></a></li>
+    <li><a href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="24" height="24"><span>rep0rter</span></a></li>
+    <li><a href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="24" height="24"><span>Site Radar</span></a></li>
+    <li><a href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="24" height="24"><span>urtube</span></a></li>
+    <li><a href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="24" height="24"><span>MyZilla</span></a></li>
+    <li><a href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="24" height="24"><span>Harmonica Observatory</span></a></li>
+    <li><a href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="24" height="24"><span>Chumei Campus Events</span></a></li>
+    <li><a href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="24" height="24"><span>UniCourse</span></a></li>
+    <li><a href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="24" height="24"><span>Mayor 2026 Observatory</span></a></li>
+    <li><a href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="24" height="24"><span>Election Tally Observatory</span></a></li>
+    <li><a href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="24" height="24"><span>Puma Shen Academic Supporters Map</span></a></li>
+    <li><a href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="24" height="24"><span>localplaud</span></a></li>
+    <li><a href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="24" height="24"><span>PocketLog</span></a></li>
+    <li><a href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="24" height="24"><span>AfterImage</span></a></li>
+    <li><a href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="24" height="24"><span>Skychopath.</span></a></li>
+    <li><a href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="24" height="24"><span>Weave In</span></a></li>
+    <li><a href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="24" height="24"><span>infovore</span></a></li>
+    <li><a href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="24" height="24"><span>Sky Status</span></a></li>
+    <li><a href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="24" height="24"><span>HarpScore</span></a></li>
   </ul>
 </nav>
 
@@ -1799,7 +1808,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   </div>
 </footer>
 
-<script defer src="/scripts/home.js?v=028f12065d52"></script>
-<script defer src="/scripts/gallery.js?v=8c9c190a5421"></script>
+<script defer src="/scripts/home.js?v=d4f557c40dba"></script>
+<script defer src="/scripts/gallery.js?v=d418a47b89f4"></script>
 </body>
 </html>

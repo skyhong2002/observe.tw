@@ -4,6 +4,18 @@ import { SCREENSHOTS } from '../demo/screenshots.js';
 import { EN } from '../demo/projects.en.js';
 
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+// Narrow Chinese labels wrap between whole words: mark the places where a
+// line may break and let CSS (word-break: keep-all) forbid the rest.
+const words = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
+export function phrase(text) {
+  const parts = [...words.segment(text)].map((w) => w.segment);
+  return parts.map((part, i) => {
+    const before = parts[i - 1] ?? '';
+    const canBreak = /^[一-鿿]{2,}$/.test(part) && (/[一-鿿]{2,}$/.test(before) || /^[與的、]$/.test(before));
+    return (canBreak ? '<wbr>' : '') + esc(part);
+  }).join('');
+}
 const versions = new Map();
 async function asset(src) {
   if (!versions.has(src)) versions.set(src, createHash('sha256').update(await readFile(new URL(`../assets/${src}`, import.meta.url))).digest('hex').slice(0, 12));
@@ -35,7 +47,7 @@ ${slides.join('\n')}
       </span>
     </a>
     <div class="gallery-controls" role="group" aria-label="${english ? 'Choose a screenshot' : '選擇截圖'}" hidden>
-${labels.map((label, i) => `      <button type="button" data-slide="${i}" aria-controls="${p.id}-shot" aria-pressed="${i === 0}">${esc(label)}</button>`).join('\n')}
+${labels.map((label, i) => `      <button type="button" data-slide="${i}" aria-controls="${p.id}-shot" aria-pressed="${i === 0}">${phrase(label)}</button>`).join('\n')}
     </div>${caption ? `\n    <span class="shot-caption">${esc(caption)}</span>` : ''}
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
