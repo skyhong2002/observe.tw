@@ -30,12 +30,17 @@
     font-weight: 600;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 1px #4b5878;
+    -webkit-text-stroke: 1px var(--text-dim);
   }
   .demo h2 { font-size: 20px; }
   .demo p { font-size: 14.5px; color: var(--text-dim); margin-top: 2px; }
   .demo .path { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--accent); }
-  .demo.current .no { -webkit-text-stroke-color: var(--text-faint); }
+  .demo-nav a { display: flex; align-items: center; min-height: 44px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .demo { transition: none; }
+    .demo:hover { transform: none; }
+  }
   @media (max-width: 640px) {
     .demo { grid-template-columns: 1fr; gap: 8px; }
   }
@@ -46,19 +51,19 @@
   <div class="wrap">
     <div class="scope">🔭</div>
     <h1 data-en="Layout demos">排版 demo</h1>
-    <p class="tagline" data-en="The observer theme — Hermes, his starbirds and Elpis from Final Fantasy XIV — three small variations on the current page. The layout and content stay the same; only the styling changes.">「觀測者」主題，以現在的首頁為底的三個微調版本，靈感來自《Final Fantasy XIV》的赫密士、星鳥與 Elpis。版面和內容都不動，只改樣式。</p>
+    <p class="tagline" data-en="Compare the current home page with three design studies and the previous layout.">比較目前的首頁、三種視覺設計和改版前的首頁。</p>
   </div>
 </header>
-<div class="wrap">
+<main class="wrap">
   <div class="list">
     <a class="demo current" href="/" data-path="/">
       <span class="no">00</span>
-      <div><h2 data-en="Current home page">目前的首頁</h2><p data-en="One long list, topic filters and a &quot;more projects&quot; divider. The baseline to compare against.">一條長清單、主題篩選、「更多專案」分隔。比較用的基準。</p></div>
+      <div><h2 data-en="Current home page">目前的首頁</h2><p data-en="Browse the latest project directory.">瀏覽最新的專案目錄。</p></div>
       <span class="path">/</span>
     </a>
     <a class="demo" href="/demo/5/">
       <span class="no">05</span>
-      <div><h2 data-en="The original, lightly re-tuned">原版微調</h2><p data-en="The current home page, layout untouched. Only the mood changes: a starry header, a small starbird instead of the telescope, a serif wordmark with a gold .tw, gold buttons, and the quote in the footer note.">現在的首頁，版面完全不動，只換氣質：星空頁首、小星鳥取代望遠鏡、襯線字標題配金色 .tw、金色按鈕，引言放在頁尾。</p></div>
+      <div><h2 data-en="The original, lightly re-tuned">原版微調</h2><p data-en="The original layout with a starry header, a small starbird instead of the telescope, a serif wordmark with a gold .tw, gold buttons, and the quote in the footer note.">沿用原本的版面，換上星空頁首、小星鳥取代望遠鏡、襯線字標題配金色 .tw、金色按鈕，引言放在頁尾。</p></div>
       <span class="path">/demo/5/</span>
     </a>
     <a class="demo" href="/demo/6/">
@@ -71,8 +76,13 @@
       <div><h2 data-en="Starbird header">星鳥頁首</h2><p data-en="Demo 5 with the large starbird gliding beside the title instead of the small icon. Everything below the header is unchanged.">5 的小星鳥換成一隻在標題旁緩慢滑翔的大星鳥，頁首以下完全不變。</p></div>
       <span class="path">/demo/7/</span>
     </a>
+    <a class="demo" href="/demo/8/">
+      <span class="no">08</span>
+      <div><h2 data-en="Home page before the redesign (Dec 2026)">改版前的首頁（2026-12）</h2><p data-en="A snapshot of the Chinese home page with topic filters and screenshot carousels.">保留當時的中文首頁、主題篩選和截圖輪播。</p></div>
+      <span class="path">/demo/8/</span>
+    </a>
   </div>
-</div>
+</main>
 <div id="nav"></div>
 <script type="module">
   import { LANG, href, DEMO_NAV } from '/demo/common.js';
