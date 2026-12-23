@@ -12,7 +12,7 @@ export function phrase(text) {
   const parts = [...words.segment(text)].map((w) => w.segment);
   return parts.map((part, i) => {
     const before = parts[i - 1] ?? '';
-    const canBreak = /^[一-鿿]{2,}$/.test(part) && (/[一-鿿]{2,}$/.test(before) || /^[與的、]$/.test(before));
+    const canBreak = /^[與的、]$/.test(before) || (/^[一-鿿]{2,}$/.test(part) && /[一-鿿]{2,}$/.test(before));
     return (canBreak ? '<wbr>' : '') + esc(part);
   }).join('');
 }
