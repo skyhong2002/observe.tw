@@ -102,7 +102,8 @@
     zoom.hidden = viewport.clientWidth >= 1600 && viewport.clientHeight >= 1000;
   }).observe(viewport);
 
-  function positionImage(x = 0.5, y = 0) {
+  // Start at the top left, where a page has its title and navigation.
+  function positionImage(x = 0, y = 0) {
     viewport.scrollTo(viewport.scrollWidth * x - viewport.clientWidth / 2,
       viewport.scrollHeight * y - viewport.clientHeight / 2);
   }
@@ -110,7 +111,10 @@
   // Dragging pans when the image is wider than the screen, else it changes slide.
   const pans = () => viewport.scrollWidth > viewport.clientWidth + 1;
 
-  function setZoom(enlarged, x, y) {
+  function setZoom(enlarged) {
+    // Keep whatever is in the middle of the screen in the middle.
+    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+    const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
     viewport.classList.toggle('enlarged', enlarged);
     zoom.textContent = enlarged ? t('縮小', 'Zoom out') : t('放大', 'Enlarge');
     viewport.classList.toggle('pans', pans());
@@ -256,10 +260,6 @@
       e.preventDefault();
       if (active) return;
       if (frame.classList.contains('unavailable')) return show(current);
-      const rect = frame.getBoundingClientRect();
-      const tapped = e.detail && frame.contains(e.target);
-      const x = tapped ? (e.clientX - rect.left) / rect.width : 0.5;
-      const y = tapped ? (e.clientY - rect.top) / rect.height : 0;
       if (!slides[current].naturalWidth) {
         const ticket = request;
         try { await prepare(slides[current]); } catch { return; }
@@ -274,7 +274,8 @@
       updateViewer();
       document.documentElement.classList.add('gallery-open');
       dialog.showModal();
-      setZoom(false, x, y);
+      setZoom(false);
+      positionImage();
     });
 
     slides[0].addEventListener('error', describe);

@@ -213,7 +213,7 @@ cite { font-style: normal; }
   .jump ul { columns: 2; }
 }
 @media (max-width: 800px) {
-  .starbird { width: 220px; right: -56px; top: -44px; opacity: 0.4; }
+  .starbird { width: 220px; right: -56px; top: -44px; opacity: 0.5; mask-image: linear-gradient(to left, #000 35%, transparent 78%); }
   .site { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 44px 0; }
   .site.flip .shot { order: 0; }
   .more { padding-top: 48px; }
