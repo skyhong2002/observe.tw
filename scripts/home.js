@@ -161,14 +161,12 @@
     filter();
     refresh();
   });
-  const search = () => {
-    query = input.value;
+  input.addEventListener('input', () => {
+    // Half-typed Zhuyin matches nothing; search for the finished characters.
+    query = input.value.replace(/[\u3105-\u312F\u02CA\u02C7\u02CB\u02D9]/g, '');
     filter();
     refresh();
-  };
-  // Half-typed Zhuyin matches nothing; wait for the finished characters.
-  input.addEventListener('input', (e) => { if (!e.isComposing) search(); });
-  input.addEventListener('compositionend', search);
+  });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.isComposing) input.blur();
   });

@@ -267,7 +267,9 @@
         requested = current;
         images.removeAttribute('aria-busy');
         frame.prepend(images);
-        stage.focus({ preventScroll: true });
+        // After going back, another project is showing.
+        const opener = stage.getClientRects().length ? stage : document.querySelector('.site.open h2');
+        opener?.focus({ preventScroll: true });
       }
     };
     stage.addEventListener('click', async (e) => {

@@ -129,8 +129,10 @@ ${ids.map((id) => tile(pick(id))).join('\n')}
   };
   const section = async (raw) => {
     const p = local(raw);
-    // The other language's name and the id are searchable but not shown.
-    const alias = [p.id, raw.name, EN[p.id]?.name, EN[p.id]?.sub, raw.sub].filter(Boolean).join(' ');
+    // Searchable without being read from the page: the id, the name in the other
+    // language, and the outputs, except that nearly every project has a website.
+    const outputs = p.label.outputs.filter((o) => !['網站', 'Web'].includes(o));
+    const alias = [p.id, raw.name, EN[p.id]?.name, EN[p.id]?.sub, raw.sub, ...outputs].filter(Boolean).join(' ');
     const pulse = raw.pulse && !personal.has(p.id) && `<p class="reading" data-pulse="${p.id}"><span class="sr-only">${t.reading} </span><b>${t.loading}</b> <span class="unit">${esc(p.pulseLabel ?? raw.pulse.label)}</span> <span class="when"></span></p>`;
     return `<section class="site" id="${p.id}" data-tags="${p.tags.join(' ')}" data-alias="${esc(alias)}" aria-labelledby="${p.id}-name">
   <div class="site-head">
