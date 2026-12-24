@@ -137,6 +137,8 @@
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog || e.target === viewport) dialog.close();
   });
+  // Going back changes the page underneath.
+  addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
   dialog.addEventListener('close', () => {
     active.restore();
     active = null;

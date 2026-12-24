@@ -115,7 +115,7 @@ async function page(lang) {
           <a class="tile-open" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(t.openLabel(label, p.name))}"><span>${label}${icon('out')}</span></a>
         </li>`;
   };
-  const group = (id, title, ids, note = '') => `      <section class="index-group" aria-labelledby="index-${id}">
+  const group = (id, title, ids, note = '') => `      <section class="index-group"${id === 'more' ? ' id="more"' : ''} aria-labelledby="index-${id}">
         <h3 id="index-${id}">${title} <span>${ids.length}</span></h3>${note ? `<p>${note}</p>` : ''}
         <ul class="tiles">
 ${ids.map((id) => tile(pick(id))).join('\n')}
@@ -191,7 +191,7 @@ ${p.feats.map(([title, text]) => `      <li><b>${title}</b>${text}</li>`).join('
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
-<script>document.documentElement.className = /^#(?!index$|top$)./.test(location.hash) ? 'js project' : 'js'</script>
+<script>document.documentElement.className = /^#(?!index$|top$|more$)./.test(location.hash) ? 'js project' : 'js'</script>
 <style>
 ${css.trim()}
 </style>

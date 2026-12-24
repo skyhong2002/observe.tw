@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
-<script>document.documentElement.className = /^#(?!index$|top$)./.test(location.hash) ? 'js project' : 'js'</script>
+<script>document.documentElement.className = /^#(?!index$|top$|more$)./.test(location.hash) ? 'js project' : 'js'</script>
 <style>
 :root {
   --bg: #070a14;
@@ -158,6 +158,8 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar, .hint) { display: non
 .console { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 52px; }
 html:not(.js) .console { display: block; }
 .sites { width: 100%; max-width: var(--detail); }
+/* An address like #tag opens at the very top, not under the bar. */
+.js .site { scroll-margin-top: 200px; }
 .site { padding-top: 32px; }
 html:not(.js) .site { padding: 48px 0; border-top: 1px solid var(--border); }
 .site-head { display: flex; align-items: center; gap: 16px; }
@@ -675,7 +677,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
         </li>
         </ul>
       </section>
-      <section class="index-group" aria-labelledby="index-more">
+      <section class="index-group" id="more" aria-labelledby="index-more">
         <h3 id="index-more">更多專案 <span>7</span></h3><p>不在 observe.tw 底下，但同樣是最近在做的東西。</p>
         <ul class="tiles">
         <li data-id="pocketlog">
@@ -1038,20 +1040,20 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   <!-- gallery:urtube -->
   <div class="shot gallery" role="region" data-name="urtube" aria-label="urtube 功能截圖">
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="urtube-shot" aria-pressed="true">公開<wbr>成員的<wbr>觀看<wbr>回顧</button>
-      <button type="button" data-slide="1" aria-controls="urtube-shot" aria-pressed="false">觀看<wbr>節奏與<wbr>注意力<wbr>趨勢</button>
-      <button type="button" data-slide="2" aria-controls="urtube-shot" aria-pressed="false">私人<wbr>觀看<wbr>回顧<wbr>介紹</button>
+      <button type="button" data-slide="0" aria-controls="urtube-shot" aria-pressed="true">私人<wbr>觀看<wbr>回顧<wbr>介紹</button>
+      <button type="button" data-slide="1" aria-controls="urtube-shot" aria-pressed="false">公開<wbr>成員的<wbr>觀看<wbr>回顧</button>
+      <button type="button" data-slide="2" aria-controls="urtube-shot" aria-pressed="false">觀看<wbr>節奏與<wbr>注意力<wbr>趨勢</button>
     </div>
-    <a class="gallery-stage" id="urtube-shot" href="https://urtube.observe.tw/skyhong.tw?lang=zh" target="_blank" rel="noopener" aria-label="開啟這一頁 · urtube · 公開成員的觀看回顧">
+    <a class="gallery-stage" id="urtube-shot" href="https://urtube.observe.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · urtube · 私人觀看回顧介紹" aria-describedby="urtube-caption">
       <span class="gallery-frame">
         <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-urtube-overview.avif?v=b970925c3baa" data-url="https://urtube.observe.tw/skyhong.tw?lang=zh" style="--wide-x:205;--wide-y:50;--wide-w:1200;--phone-x:224;--phone-y:130;--phone-w:640" alt="urtube：公開成員的觀看回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-urtube-insights.avif?v=6ffcd90040ea" data-url="https://urtube.observe.tw/skyhong.tw/insights?range=365d&amp;sort=duration" style="--wide-x:225;--wide-y:280;--wide-w:1150;--phone-x:224;--phone-y:356;--phone-w:700" alt="urtube：觀看節奏與注意力趨勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-urtube.avif?v=c27f3a1b0aca" data-url="https://urtube.observe.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1200;--phone-x:216;--phone-y:190;--phone-w:585" alt="urtube：私人觀看回顧介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" src="/assets/shot-urtube.avif?v=c27f3a1b0aca" data-url="https://urtube.observe.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1200;--phone-x:216;--phone-y:190;--phone-w:585" data-caption="" alt="urtube：私人觀看回顧介紹截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-urtube-overview-masked.avif?v=d4f54b52225a" data-url="https://urtube.observe.tw/skyhong.tw?lang=zh" style="--wide-x:205;--wide-y:330;--wide-w:1070;--phone-x:224;--phone-y:384;--phone-w:640" data-caption="個人數字已遮蔽" alt="urtube：公開成員的觀看回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-urtube-insights-masked.avif?v=f833e12eb52d" data-url="https://urtube.observe.tw/skyhong.tw/insights?range=365d&amp;sort=duration" style="--wide-x:225;--wide-y:280;--wide-w:1150;--phone-x:224;--phone-y:356;--phone-w:700" data-caption="個人數字已遮蔽" alt="urtube：觀看節奏與注意力趨勢截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
         </span>
         <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
       </span>
-      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+      <span class="shot-bar"><span class="shot-caption" id="urtube-caption"></span><span class="shot-hint">開啟這一頁 ↗</span></span>
     </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1733,20 +1735,20 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   <!-- gallery:infovore -->
   <div class="shot gallery" role="region" data-name="infovore" aria-label="infovore 功能截圖">
     <div class="gallery-controls" role="group" aria-label="選擇截圖" hidden>
-      <button type="button" data-slide="0" aria-controls="infovore-shot" aria-pressed="true">跨平台<wbr>生活概覽</button>
-      <button type="button" data-slide="1" aria-controls="infovore-shot" aria-pressed="false">時間<wbr>分布與<wbr>年度<wbr>回顧</button>
-      <button type="button" data-slide="2" aria-controls="infovore-shot" aria-pressed="false">正在<wbr>進行的<wbr>作品</button>
+      <button type="button" data-slide="0" aria-controls="infovore-shot" aria-pressed="true">正在<wbr>進行的<wbr>作品</button>
+      <button type="button" data-slide="1" aria-controls="infovore-shot" aria-pressed="false">跨平台<wbr>生活概覽</button>
+      <button type="button" data-slide="2" aria-controls="infovore-shot" aria-pressed="false">時間<wbr>分布與<wbr>年度<wbr>回顧</button>
     </div>
-    <a class="gallery-stage" id="infovore-shot" href="https://infovore.skyhong.tw/" target="_blank" rel="noopener" aria-label="開啟這一頁 · infovore · 跨平台生活概覽">
+    <a class="gallery-stage" id="infovore-shot" href="https://infovore.skyhong.tw/now" target="_blank" rel="noopener" aria-label="開啟這一頁 · infovore · 正在進行的作品" aria-describedby="infovore-caption">
       <span class="gallery-frame">
         <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-infovore.avif?v=f834567d408b" data-url="https://infovore.skyhong.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:80;--phone-w:640" alt="infovore：跨平台生活概覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-infovore-time.avif?v=071d0daee981" data-url="https://infovore.skyhong.tw/stats" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:104;--phone-w:640" alt="infovore：時間分布與年度回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
-          <img class="gallery-slide" data-src="/assets/shot-infovore-now.avif?v=9ad8ae7af682" data-url="https://infovore.skyhong.tw/now" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:88;--phone-w:640" alt="infovore：正在進行的作品截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" src="/assets/shot-infovore-now-masked.avif?v=c27562f5dbc1" data-url="https://infovore.skyhong.tw/now" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:88;--phone-w:640" alt="infovore：正在進行的作品截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-infovore-masked.avif?v=704dd0b1f4ca" data-url="https://infovore.skyhong.tw/" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:80;--phone-w:640" alt="infovore：跨平台生活概覽截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" data-src="/assets/shot-infovore-time-masked.avif?v=27aee0f3a1c4" data-url="https://infovore.skyhong.tw/stats" style="--wide-x:195;--wide-y:0;--wide-w:1210;--phone-x:216;--phone-y:104;--phone-w:640" alt="infovore：時間分布與年度回顧截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
         </span>
         <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
       </span>
-      <span class="shot-bar"><span class="shot-hint">開啟這一頁 ↗</span></span>
+      <span class="shot-bar"><span class="shot-caption" id="infovore-caption">個人數字已遮蔽</span><span class="shot-hint">開啟這一頁 ↗</span></span>
     </a>
     <span class="gallery-status" role="status" aria-atomic="true"></span>
   </div>
@@ -1902,7 +1904,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   </div>
 </footer>
 
-<script defer src="/scripts/home.js?v=9831655ac7ab"></script>
-<script defer src="/scripts/gallery.js?v=b60edee1d561"></script>
+<script defer src="/scripts/home.js?v=ec535fa99e5d"></script>
+<script defer src="/scripts/gallery.js?v=b1b8ac31a787"></script>
 </body>
 </html>

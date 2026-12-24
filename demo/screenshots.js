@@ -2,6 +2,7 @@
 // The page shows a readable part of each one: [x, y, width] in source pixels,
 // always 16:10, "wide" on larger screens and "phone" on phones. Pick edges that
 // fall in empty space and keep a heading in view. The viewer shows the whole image.
+// "masked" files are copies with my own statistics and whereabouts blurred out.
 export const SCREENSHOTS = {
   "tag": [
     {
@@ -180,28 +181,6 @@ export const SCREENSHOTS = {
   ],
   "urtube": [
     {
-      "src": "shot-urtube-overview.avif",
-      "url": "https://urtube.observe.tw/skyhong.tw?lang=zh",
-      "label": "公開成員的觀看回顧",
-      "en": "A public member’s viewing recap",
-      "interfaceLang": "zh-Hant",
-      "wide": [205, 50, 1200],
-      "phone": [224, 130, 640],
-      "width": 1600,
-      "date": "2026-12-04"
-    },
-    {
-      "src": "shot-urtube-insights.avif",
-      "url": "https://urtube.observe.tw/skyhong.tw/insights?range=365d&sort=duration",
-      "label": "觀看節奏與注意力趨勢",
-      "en": "Viewing patterns and attention trends",
-      "interfaceLang": "zh-Hant",
-      "wide": [225, 280, 1150],
-      "phone": [224, 356, 700],
-      "width": 1600,
-      "date": "2026-12-04"
-    },
-    {
       "src": "shot-urtube.avif",
       "url": "https://urtube.observe.tw/",
       "label": "私人觀看回顧介紹",
@@ -209,6 +188,30 @@ export const SCREENSHOTS = {
       "interfaceLang": "zh-Hant",
       "wide": [195, 0, 1200],
       "phone": [216, 190, 585],
+      "width": 1600,
+      "date": "2026-12-04"
+    },
+    {
+      "src": "shot-urtube-overview-masked.avif",
+      "masked": true,
+      "url": "https://urtube.observe.tw/skyhong.tw?lang=zh",
+      "label": "公開成員的觀看回顧",
+      "en": "A public member’s viewing recap",
+      "interfaceLang": "zh-Hant",
+      "wide": [205, 330, 1070],
+      "phone": [224, 384, 640],
+      "width": 1600,
+      "date": "2026-12-04"
+    },
+    {
+      "src": "shot-urtube-insights-masked.avif",
+      "masked": true,
+      "url": "https://urtube.observe.tw/skyhong.tw/insights?range=365d&sort=duration",
+      "label": "觀看節奏與注意力趨勢",
+      "en": "Viewing patterns and attention trends",
+      "interfaceLang": "zh-Hant",
+      "wide": [225, 280, 1150],
+      "phone": [224, 356, 700],
       "width": 1600,
       "date": "2026-12-04"
     }
@@ -536,7 +539,20 @@ export const SCREENSHOTS = {
   ],
   "infovore": [
     {
-      "src": "shot-infovore.avif",
+      "src": "shot-infovore-now-masked.avif",
+      "masked": true,
+      "url": "https://infovore.skyhong.tw/now",
+      "label": "正在進行的作品",
+      "en": "Works in progress",
+      "interfaceLang": "en",
+      "wide": [195, 0, 1210],
+      "phone": [216, 88, 640],
+      "width": 1600,
+      "date": "2026-12-04"
+    },
+    {
+      "src": "shot-infovore-masked.avif",
+      "masked": true,
       "url": "https://infovore.skyhong.tw/",
       "label": "跨平台生活概覽",
       "en": "Life across platforms",
@@ -547,24 +563,14 @@ export const SCREENSHOTS = {
       "date": "2026-12-04"
     },
     {
-      "src": "shot-infovore-time.avif",
+      "src": "shot-infovore-time-masked.avif",
+      "masked": true,
       "url": "https://infovore.skyhong.tw/stats",
       "label": "時間分布與年度回顧",
       "en": "Time distribution and yearly reviews",
       "interfaceLang": "en",
       "wide": [195, 0, 1210],
       "phone": [216, 104, 640],
-      "width": 1600,
-      "date": "2026-12-04"
-    },
-    {
-      "src": "shot-infovore-now.avif",
-      "url": "https://infovore.skyhong.tw/now",
-      "label": "正在進行的作品",
-      "en": "Works in progress",
-      "interfaceLang": "en",
-      "wide": [195, 0, 1210],
-      "phone": [216, 88, 640],
       "width": 1600,
       "date": "2026-12-04"
     }

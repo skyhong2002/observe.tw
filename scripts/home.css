@@ -132,6 +132,8 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar, .hint) { display: non
 .console { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 52px; }
 html:not(.js) .console { display: block; }
 .sites { width: 100%; max-width: var(--detail); }
+/* An address like #tag opens at the very top, not under the bar. */
+.js .site { scroll-margin-top: 200px; }
 .site { padding-top: 32px; }
 html:not(.js) .site { padding: 48px 0; border-top: 1px solid var(--border); }
 .site-head { display: flex; align-items: center; gap: 16px; }

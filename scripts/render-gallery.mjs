@@ -31,7 +31,7 @@ export async function renderGallery(p, lang = 'zh') {
   const caption = english ? EN[p.id]?.shotCaption : p.shotCaption;
   if (p.shotCaption && !caption) throw new Error(`Missing gallery caption: ${p.id}/${lang}`);
   const captions = shots.map((s) => [
-    caption, english && s.interfaceLang === 'zh-Hant' && 'Interface shown in Chinese'
+    caption, s.masked && (english ? 'Personal figures hidden' : '個人數字已遮蔽'), english && s.interfaceLang === 'zh-Hant' && 'Interface shown in Chinese'
   ].filter(Boolean).join(' · '));
   const mixed = captions.some((text) => text !== captions[0]);
   const captionId = `${p.id}-caption`;

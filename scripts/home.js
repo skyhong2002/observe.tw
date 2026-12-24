@@ -13,7 +13,10 @@
   const entries = $$('.tiles li, .rail li');
   const nameOf = (site) => $('h2', site).textContent;
   const hasTag = (site, t) => !t || site.dataset.tags.split(' ').includes(t);
-  const haystack = new Map(sites.map((s) => [s, fold(`${s.dataset.alias} ${s.textContent}`)]));
+  // What describes the project, without the button labels and notes they all share.
+  const haystack = new Map(sites.map((s) => [s, fold([
+    s.dataset.alias, ...$$('h2, .domain, .what, .about, .tags button, .gallery-controls button', s).map((el) => el.textContent),
+  ].join(' '))]));
   let tag = '';
   let query = '';
   let shown = sites; // what the topic and the search leave
@@ -95,6 +98,7 @@
   const refresh = () => history.replaceState(history.state, '', address(current?.id));
 
   function openProject(site) {
+    if (site === current) return top();
     leave();
     view(site);
     history.pushState(null, '', address(site.id));
@@ -109,7 +113,7 @@
       history.pushState(null, '', address());
     }
     top(from ? indexY : 0);
-    $(from ? `.tile[href="#${from.id}"]` : '#index')?.focus({ preventScroll: Boolean(from) });
+    $(from ? `.tile[href="#${from.id}"]` : '#index')?.focus({ preventScroll: indexY > 0 });
   }
   function clear() {
     tag = query = input.value = '';
@@ -157,11 +161,14 @@
     filter();
     refresh();
   });
-  input.addEventListener('input', () => {
+  const search = () => {
     query = input.value;
     filter();
     refresh();
-  });
+  };
+  // Half-typed Zhuyin matches nothing; wait for the finished characters.
+  input.addEventListener('input', (e) => { if (!e.isComposing) search(); });
+  input.addEventListener('compositionend', search);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.isComposing) input.blur();
   });
