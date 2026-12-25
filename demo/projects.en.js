@@ -2,6 +2,7 @@
 // Traditional Chinese original in projects.js.
 export const EN = {
   harmonica: {
+    what: 'Harmonica events, players and sheet music worldwide',
     name: 'Harmonica Observatory',
     sub: 'Harmonica events, players and sheet music from around the world',
     desc: 'A directory of the harmonica world that started in Taiwan and grew global: events, student clubs, ensembles, players, teaching studios, contest pieces and sheet-music sources. Public posts scattered across platforms and languages are gathered in one place, with the original text and links kept intact. The interface speaks <b>繁體中文, English, 日本語 and 한국어</b>.',
@@ -12,9 +13,10 @@ export const EN = {
       ['Open submissions and data API', 'add or correct sources, plus an RSS feed and public API'],
     ],
     label: { subject: 'Harmonica events, players and sheet-music sources worldwide', cadence: 'Every 30 min', outputs: ['Web', 'API', 'RSS', 'ICS'] },
-    pulseLabel: 'harmonica posts',
+    pulseLabel: 'harmonica posts collected',
   },
   chumei: {
+    what: 'Campus events at NTHU and NYCU, with a calendar',
     name: 'Chumei Campus Events',
     sub: 'One feed for campus events at NTHU and NYCU',
     desc: 'Collects public posts from clubs and offices at <b>National Tsing Hua University and National Yang Ming Chiao Tung University</b> — Instagram, Facebook, Threads, X and campus notices. An LLM pulls out each event’s name, time and place, and the result is a feed you can filter by <b>campus, platform, event type and organizer</b>.',
@@ -24,9 +26,10 @@ export const EN = {
       ['Subscribe anywhere', 'Telegram alerts, RSS and ICS calendars'],
     ],
     label: { subject: '470+ clubs and offices at NTHU and NYCU', cadence: 'Every 3 hours', outputs: ['Web', 'RSS', 'ICS', 'Telegram', 'MCP'] },
-    pulseLabel: 'campus events',
+    pulseLabel: 'campus events collected',
   },
   mayor2026: {
+    what: 'Official posts by city and county candidates, by topic',
     name: 'Mayor 2026 Observatory',
     sub: 'Official posts from local election candidates across Taiwan',
     desc: 'Collects the <b>official public posts of city and county leadership candidates across Taiwan</b>. Facebook, Instagram, Threads, X, YouTube, podcasts and official websites come together in one timeline, with issue categories for comparing what each candidate focuses on.',
@@ -36,9 +39,10 @@ export const EN = {
       ['Sources and collection status', 'original post links with public coverage and update status'],
     ],
     label: { subject: 'Official posts from city and county leadership candidates across Taiwan', cadence: 'Every 6 hours', outputs: ['Web', 'API', 'RSS'] },
-    pulseLabel: 'candidate posts',
+    pulseLabel: 'candidate posts collected',
   },
   tag: {
+    what: 'Compare how outlets headline and report the same story',
     name: 'News Tags',
     sub: 'One story, every outlet’s headline',
     desc: 'Collects public articles from <b>Taiwanese and selected international news sources</b>, organizing tags, events, issues, outlets and bylines into data you can compare: rising keywords, each outlet’s headline for the same story, and text similarity and explicit citations between reports.',
@@ -51,6 +55,7 @@ export const EN = {
     pulseLabel: 'stories · last 24 h',
   },
   site: {
+    what: 'Monthly traffic rankings and technology of Taiwanese sites',
     name: 'Site Radar',
     sub: 'Monthly traffic rankings and site tech for Taiwanese websites',
     desc: 'Brings together GeneHong’s “Similar Web” spreadsheet and website traffic data: <b>monthly Similarweb visit estimates for Taiwanese websites</b>, organic-search and AI referral shares, and popularity bands from Cloudflare Radar and the Chrome UX Report. News Tags and Blog Watch read their traffic figures from here too.',
@@ -62,7 +67,7 @@ export const EN = {
     label: { subject: 'Traffic, popularity and technology of Taiwanese websites', cadence: 'Hourly', outputs: ['Web', 'API', 'CSV'] },
   },
   blogs: {
-    shotCaption: 'Shared topics · Article references · Link network',
+    what: 'What independent blogs discuss, and who cites whom',
     name: 'Blog Watch',
     sub: 'Every kind of life, each written its own way',
     desc: 'A sister site to tag.observe.tw that turns the same methods on <b>independent blogs</b>: it collects articles from public RSS, Atom and sitemaps, then finds where blogs quote one another in their posts and which topics many of them are writing about right now.',
@@ -73,9 +78,10 @@ export const EN = {
       ['Finds new blogs', 'weekly discovery; a candidate is added only once its feed and homepage check out'],
     ],
     label: { subject: 'Independent blog articles, citations and shared topics', cadence: 'Hourly', outputs: ['Web', 'API', 'RSS', 'OPML'] },
-    pulseLabel: 'blog posts',
+    pulseLabel: 'blog posts collected',
   },
   rep0rter: {
+    what: 'Short AI-written news from civic-tech communities',
     sub: 'An AI reporter for the civic-tech community',
     desc: 'Every hour it reads the public workspaces of civic-tech communities such as <b>g0v, Code for Korea and Code for Japan</b> — Slack, GitHub, Mastodon, RSS and public Notion — picks out the progress worth knowing about, and writes it up as short news stories.',
     feats: [
@@ -87,6 +93,7 @@ export const EN = {
     pulseLabel: 'stories on the homepage',
   },
   youtube: {
+    what: 'What YouTube channels are airing right now',
     name: 'YouTube Board',
     sub: 'One story, every channel’s take',
     desc: 'A dashboard of <b>over three thousand public YouTube channels and more than a million videos</b>: what news, TV and political channels are streaming right now, which issues are heating up, and how each channel covers the same story, by matching video titles against News Tags.',
@@ -100,6 +107,7 @@ export const EN = {
     pulseLabel: 'views this week',
   },
   urtube: {
+    what: 'Import your YouTube history and look back at it',
     sub: 'Understand yourself and find people through what you watch',
     desc: 'Turns YouTube watch history into a private <b>archive of interests and attention</b>. Import with the Chrome extension or a Google Takeout ZIP, review watch time, channels and AI interest topics, then choose whether to enable discovery and sharing.',
     feats: [
@@ -131,6 +139,7 @@ export const EN = {
     label: { subject: 'One person’s first reaction', cadence: 'On demand', outputs: ['Web', 'TXT', 'JSON'] },
   },
   myzilla: {
+    what: 'Keep bookmarks and clippings, review your browsing',
     shotCaption: 'Actual interface · Synthetic demo data',
     sub: 'My personal portal · browsing in review',
     desc: 'A remake of MyZilla, the 2000s personal portal — bookmarks, clippings, multi-site search, movies and moods — plus a <b>full review of your browsing history</b>. The raw history stays on my own server and is never published.',
@@ -142,6 +151,7 @@ export const EN = {
     label: { subject: 'My browsing history and foreground time', cadence: 'Recorded live · daily AI review', outputs: ['Web', 'Chrome / Firefox extension'] },
   },
   plaud: {
+    what: 'Self-hosted transcripts, summaries and Q&A for recordings',
     shotCaption: 'Actual interface · Synthetic demo data',
     sub: 'A self-hosted pipeline for Plaud recordings',
     desc: 'Keep using the Plaud recorder and its official upload, but run <b>transcription, speaker diarization, summaries, search and Q&amp;A</b> on my own machines — the raw audio comes back through Plaud’s Open API, and everything derived from it stays with me.',
@@ -155,6 +165,7 @@ export const EN = {
     ph: 'Private service · sign-in required',
   },
   weave: {
+    what: 'Browser meetings for eight, with AI to balance discussion',
     desc: 'Browser meetings that push back on groupthink: up to eight people share video, screens, live captions and a whiteboard, no account needed. <b>Finalist at the 2026 Sea × OpenAI Codex Hackathon Taiwan (top 5 of 30)</b>.',
     feats: [
       ['Muse', 'a private assistant for each person — type, dictate or talk in real time'],
@@ -164,6 +175,7 @@ export const EN = {
     label: { subject: 'Online meetings of up to 8 people', cadence: 'Live, during meetings', outputs: ['Web', 'WebMCP'] },
   },
   blog: {
+    what: 'Personal blog: reflections, projects and notes',
     sub: 'Personal blog',
     desc: 'Reflections, projects and whatever I’m obsessed with lately. Self-hosted <b>Ghost</b> with a theme maintained on top of the official Source theme; my changes live in separate partials and styles, so upstream updates merge cleanly.',
     feats: [
@@ -174,6 +186,7 @@ export const EN = {
     label: { subject: 'Reflections, projects and obsessions', cadence: 'Whenever I write', outputs: ['Web', 'RSS'] },
   },
   infovore: {
+    what: 'A personal log of games, shows, books and music',
     sub: 'The rings of a life',
     desc: 'Everything I play, watch, read, listen to and attend, alongside <b>Dayflow computer activity, AI agent work, health and location records</b>. Backloggd, Kitsu, stats.fm, Simkl, Hardcover, urtube and other sources are organized in SQLite, with each platform’s sync status and a view of my daily rhythm.',
     feats: [
@@ -185,6 +198,7 @@ export const EN = {
     pulseLabel: 'life-log entries',
   },
   pocketlog: {
+    what: 'A self-hosted private journal of phone activity',
     shotCaption: 'Actual web interface · Synthetic demo data',
     sub: 'Your day, in context',
     desc: 'A self-hosted <b>private activity journal for Android and the web</b>. With explicit consent, it records app usage and optional screen context into a timeline you can review, categorize and correct. Your own server keeps the data; AI analysis requires provider setup and a separate opt-in.',
@@ -197,6 +211,7 @@ export const EN = {
     ph: 'Android · Web private journal · In development',
   },
   afterimage: {
+    what: 'Browse a wallpaper collection by work, mood and color',
     sub: 'Images that stay after you look away',
     desc: 'Years of desktop and phone wallpapers become a <b>searchable collection of visual memories</b>. Personal filename captions stay intact. Browse by work, emotion and device, then follow similar images, shared works or related colors. Personal photos stay out of the public gallery.',
     feats: [
@@ -208,6 +223,7 @@ export const EN = {
     ph: 'AfterImage · Public wallpaper gallery',
   },
   status: {
+    what: 'Live status and 90-day uptime of self-hosted services',
     sub: 'A public operations dashboard for my self-hosted services',
     desc: 'Watches the public endpoints, Docker state and remote hosts behind everything I self-host, and keeps 90 days of availability history. Keys stay on the server and never reach the browser.',
     feats: [
@@ -219,6 +235,7 @@ export const EN = {
     pulseLabel: 'public services up',
   },
   harpscore: {
+    what: 'Rules and tools for AI agents that arrange harmonica music',
     sub: 'Helping agents arrange harmonica music and write clear numbered notation',
     desc: 'A <b>harmonica arranging and MuseScore numbered-notation skill for AI agents</b>. Reusable rules cover instrumentation, playability, notation and delivery checks: try a representative passage first, then inspect the actual score and playback. The website offers the same handbook, score editions, a brief builder and downloads, so lessons from one collaboration carry into the next piece.',
     feats: [
@@ -229,6 +246,7 @@ export const EN = {
     label: { subject: 'Harmonica arranging and numbered notation', cadence: 'As arranging experience grows', outputs: ['Web', 'Skill', 'MuseScore'] },
   },
   tally: {
+    what: 'Vote counts each broadcaster showed, matched by time',
     name: 'Election Tally Observatory',
     sub: 'What each broadcast showed on screen, at the same moment',
     desc: 'Aligns the <b>vote counts shown on TV election-night broadcasts and Central Election Commission feeds</b> by their on-screen clocks, comparing what each source reported at the same time, with every figure linking back to the original video. On the 2026 election night it captures city and county leadership tallies live; ten 2022 broadcast replays were extracted with OCR and then reviewed. On-screen counts are not official results and are not used to infer fraud.',
@@ -240,6 +258,7 @@ export const EN = {
     label: { subject: 'Vote counts shown on broadcasters\' and CEC tally screens', cadence: 'Every 5 seconds on election night', outputs: ['Web', 'JSON'] },
   },
   'puma-academic': {
+    what: 'Find public academic endorsements by name, school or map',
     name: 'Puma Shen Academic Supporters Map',
     sub: 'Public academic endorsements as a searchable map and directory',
     desc: 'Turns the <b>public endorsements</b> of the academic support group for Puma Shen into a directory searchable by name, university or department, placed on the map at verified campuses and department buildings. Profiles show research keywords, related researchers and public sources, and every signature has a comment board. An independent fan project made with Caro Shih; the support group maintains the original list.',
@@ -251,6 +270,7 @@ export const EN = {
     label: { subject: 'Public signatures of an academic support group', cadence: 'Follows the original list', outputs: ['Web', 'JSON'] },
   },
   unicourse: {
+    what: 'Search courses across universities, with past enrollment',
     name: 'UniCourse',
     sub: 'Search courses across universities, with ten years of enrollment',
     desc: '<b>Cross-university course search</b> for Taiwan: look up courses by title, instructor or course code, and compare sections, capacity and enrollment history across schools. It covers 147 institutions with offerings since 2015, gathers outside discussions and on-site reviews on each course page, and maps every university\'s course search, registration and third-party tools.',

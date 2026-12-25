@@ -11,6 +11,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/harmonica-logo.svg",
     "boxed": false,
+    "what": "世界各地的口琴活動、演奏者與樂譜",
     "sub": "Harmonica Observatory · 世界各地的口琴活動、演奏者與樂譜",
     "desc": "從臺灣出發、擴展到全世界的口琴資訊目錄：活動、學生社團、樂團、演奏者、教學工作室、比賽指定曲與樂譜來源。散落在各社群平台與各種語言的公開資訊集中在一起，並保留原文與原始連結。介面支援<b>繁體中文、English、日本語、한국어</b>。",
     "feats": [
@@ -50,7 +51,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 285
-    ,"pulse": { "url": "https://harmonica.observe.tw/api/v1/catalog", "label": "則口琴貼文", "pick": (b) => JSON.parse(b).stats.posts }
+    ,"pulse": { "url": "https://harmonica.observe.tw/api/v1/catalog", "label": "則口琴貼文 · 累計收錄", "pick": (b) => JSON.parse(b).stats.posts }
   },
   {
     "id": "chumei",
@@ -63,6 +64,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/chumei-logo.png",
     "boxed": false,
+    "what": "清大與陽明交大的校園活動與日曆",
     "sub": "清大 × 陽明交大校園活動貼文河道",
     "desc": "自動彙整<b>清華大學與陽明交通大學</b>的社團與校方公開貼文 ——Instagram、Facebook、Threads、X 與校園公告，經 LLM 抽取活動名稱、時間與地點，整理成可依<b>校區、平台、活動類型與主辦單位</b>篩選的河道。",
     "feats": [
@@ -99,7 +101,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 411
-    ,"pulse": { "url": "https://chumei.observe.tw/api/events.json", "label": "場校園活動", "pick": (b) => JSON.parse(b).events.length }
+    ,"pulse": { "url": "https://chumei.observe.tw/api/events.json", "label": "場校園活動 · 累計收錄", "pick": (b) => JSON.parse(b).events.length }
   },
   {
     "id": "mayor2026",
@@ -113,6 +115,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/mayor2026-logo.svg",
     "boxed": false,
+    "what": "縣市長候選人的官方貼文與議題比較",
     "sub": "全臺縣市首長候選人的官方發文時間軸",
     "desc": "收錄全臺<b>縣市首長候選人的官方公開發文</b>，跨 Facebook、Instagram、Threads、X、YouTube、Podcast 與官網整理成單一時間軸，並以議題分類比較候選人關注的主題。",
     "feats": [
@@ -147,7 +150,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 77
-    ,"pulse": { "url": "https://mayor2026.observe.tw/api/status.json", "label": "則候選人發文", "pick": (b) => JSON.parse(b).metrics.totalPosts }
+    ,"pulse": { "url": "https://mayor2026.observe.tw/api/status.json", "label": "則候選人發文 · 累計收錄", "pick": (b) => JSON.parse(b).metrics.totalPosts }
   },
   {
     "id": "tag",
@@ -160,6 +163,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/tag-logo.svg",
     "boxed": false,
+    "what": "比較各家媒體怎麼報同一則新聞",
     "sub": "同一件事，各家怎麼說",
     "desc": "收集<b>臺灣與部分國際新聞來源</b>的公開文章，把標籤、事件、議題、媒體與署名整理成可以比較的資料：正在升溫的關鍵字、同一件事在各家的標題寫法，以及報導之間的內文相似與明示引用關係。",
     "feats": [
@@ -207,6 +211,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/site-logo.svg",
     "boxed": false,
+    "what": "臺灣網站的每月流量排行與使用技術",
     "sub": "臺灣網站每月流量排行與網站技術",
     "desc": "彙整 GeneHong 的「Similar Web」試算表與網站流量資料，追蹤<b>臺灣網站的每月 Similarweb 造訪估算</b>、自然搜尋與 AI 導流占比，並提供 Cloudflare Radar 與 Chrome UX Report 熱門度級距。新文易數、部落格觀察的流量數字也從這裡讀取。",
     "feats": [
@@ -252,6 +257,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/blogs-logo.svg",
     "boxed": false,
+    "what": "獨立部落格在聊什麼、誰引用了誰",
     "sub": "每一種生活，各自怎麼寫",
     "desc": "新文易數的姊妹站，把同一套方法用在<b>獨立部落格</b>：從公開的 RSS、Atom 與 sitemap 收錄文章，找出部落格之間在正文裡互相引用的段落，以及近期大家都在寫的共同話題。",
     "feats": [
@@ -279,7 +285,6 @@ export const PROJECTS = [
     "shot": "shot-blogs.webp",
     "shotWidth": 1080,
     "shotUrl": "https://weblog.tw/",
-    "shotCaption": "共同話題 · 文章引用 · 關係圖",
     "ph": null,
     "label": {
       "since": "2026-10",
@@ -293,7 +298,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 262
-    ,"pulse": { "url": "https://weblog.tw/", "label": "篇部落格文章", "pick": (b) => Number(b.replace(/<[^>]*>/g, ' ').match(/已收錄\s*(\d+)\s*篇文章/)[1]) }
+    ,"pulse": { "url": "https://weblog.tw/", "label": "篇部落格文章 · 累計收錄", "pick": (b) => Number(b.replace(/<[^>]*>/g, ' ').match(/已收錄\s*(\d+)\s*篇文章/)[1]) }
   },
   {
     "id": "rep0rter",
@@ -307,6 +312,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/rep0rter-logo.png",
     "boxed": false,
+    "what": "AI 寫的公民科技社群短篇報導",
     "sub": "公民科技社群的 AI 記者",
     "desc": "每小時讀過 <b>g0v、Code for Korea、Code for Japan</b> 等公民科技社群的公開協作空間 ——Slack、GitHub、Mastodon、RSS 與公開 Notion，挑出值得關注的進展，寫成短篇報導。",
     "feats": [
@@ -356,6 +362,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/youtube-logo.svg?v=feb7d2685dfb",
     "boxed": false,
+    "what": "各家 YouTube 頻道在播什麼",
     "sub": "同一件事，各台怎麼說",
     "desc": "觀測<b>三千多個公開 YouTube 頻道、百萬支以上影片</b>：新聞台、電視台與政治頻道正在直播什麼、哪些議題在升溫，並以新文易數的新聞標籤比對影片標題，看各台怎麼談同一件事。",
     "feats": [
@@ -407,6 +414,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/urtube-logo.svg",
     "boxed": false,
+    "what": "回顧自己的 YouTube 觀看紀錄",
     "sub": "從真實的觀看紀錄，理解自己、找到同好",
     "desc": "將 YouTube 觀看紀錄整理成私人的<b>興趣與注意力檔案</b>：透過 Chrome 擴充功能或 Google Takeout ZIP 匯入，回顧觀看時間、頻道與 AI 興趣主題，再依自己的選擇開啟同好探索與分享。",
     "feats": [
@@ -544,9 +552,11 @@ export const PROJECTS = [
     ],
     "name": "MyZilla",
     "domain": "myzilla.observe.tw",
+    "access": "invite",
     "private": false,
     "logo": "assets/myzilla-logo.svg",
     "boxed": false,
+    "what": "收藏網址，回顧自己的瀏覽紀錄",
     "sub": "我的個人入口 · 瀏覽回顧",
     "desc": "把 2000 年代的 MyZilla 個人入口重新做一次 —— 網址收藏、網摘、多站搜尋、電影與心情，再加上<b>完整的瀏覽歷史回顧</b>。原始歷史只保留在自己的伺服器，不會公開。",
     "feats": [
@@ -591,9 +601,12 @@ export const PROJECTS = [
     ],
     "name": "localplaud",
     "domain": "plaud.observe.tw",
+    "access": "login",
+    "demoUrl": "https://skyhong2002.github.io/localplaud/demo/",
     "private": true,
     "logo": "assets/localplaud-logo.svg",
     "boxed": false,
+    "what": "自架的錄音轉錄、摘要與問答",
     "sub": "自架的 Plaud 錄音處理流程",
     "desc": "繼續用實體 Plaud 錄音筆與官方上傳，但<b>轉錄、講者分離、摘要、搜尋與問答</b>全部改在自己的機器上跑 —— 透過官方 Open API 拉回原始音檔，之後的衍生資料都由自己保管。",
     "feats": [
@@ -643,6 +656,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/weave-logo.svg",
     "boxed": false,
+    "what": "八人以內的 AI 輔助線上會議",
     "sub": "Keep the thread. Weave everyone in.",
     "desc": "對抗團體迷思的瀏覽器會議：最多八人共享視訊、螢幕、即時字幕與白板，不需要帳號。<b>2026 Sea × OpenAI Codex Hackathon Taiwan 決賽入圍（Top 5/30）</b>。",
     "feats": [
@@ -689,6 +703,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/blog-logo.png",
     "boxed": false,
+    "what": "個人部落格：反思、專案與心得",
     "sub": "個人部落格",
     "desc": "寫反思、專案與各種著迷的事。自架 <b>Ghost</b>，主題以官方 Source 為基底自行維護，個人修改集中在獨立的 partials 與樣式，官方更新可以直接合併。",
     "feats": [
@@ -733,6 +748,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/infovore-logo.png",
     "boxed": false,
+    "what": "玩、看、讀、聽過的個人紀錄",
     "sub": "生活年輪",
     "desc": "彙整玩過、看過、讀過、聽過與參加過的東西，也串起<b>Dayflow 電腦活動、AI 代理工作、健康與地點紀錄</b>。從 Backloggd、Kitsu、stats.fm、Simkl、Hardcover、urtube 等來源整理到 SQLite，依平台呈現更新狀態與自己的生活節奏。",
     "feats": [
@@ -781,6 +797,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/status-logo.svg",
     "boxed": false,
+    "what": "自架服務的狀態與 90 天可用性",
     "sub": "自架服務的公開維運儀表板",
     "desc": "監看所有自架服務的公開端點、Docker 狀態與遠端主機，保留 90 天的可用性歷史；金鑰只留在伺服器端，從不送到瀏覽器。",
     "feats": [
@@ -816,7 +833,7 @@ export const PROJECTS = [
       ]
     },
     "commits": 60
-    ,"pulse": { "url": "https://status.skyhong.tw/metrics", "label": "個公開服務正常", "pick": (b) => (b.match(/^sky_up\{kind="target"[^}]*\} 1$/gm) || []).length }
+    ,"pulse": { "url": "https://status.skyhong.tw/metrics", "label": "個公開服務正常運作", "pick": (b) => (b.match(/^sky_up\{kind="target"[^}]*\} 1$/gm) || []).length }
   },
   {
     "id": "pocketlog",
@@ -827,9 +844,11 @@ export const PROJECTS = [
     ],
     "name": "PocketLog",
     "domain": "Android · Web",
+    "access": "dev",
     "private": true,
     "logo": "assets/pocketlog-logo.svg",
     "boxed": false,
+    "what": "記錄手機活動的自架私人日誌",
     "sub": "你的日常，有跡可循",
     "desc": "自架的<b>Android 與 web 私人活動日誌</b>：在明確同意後記錄使用中的 App 與選擇開啟的畫面脈絡，整理成可以回顧、分類與修正的時間軸。資料由自己的伺服器保管，AI 分析需要自行設定供應商並開啟。",
     "feats": [
@@ -876,6 +895,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/afterimage-logo.svg",
     "boxed": false,
+    "what": "依作品、情緒與色調翻找桌布收藏",
     "sub": "殘影 · 移開視線後，仍留下的畫面",
     "desc": "把多年收藏的桌面與手機桌布整理成<b>可搜尋的視覺記憶庫</b>，保留檔名裡的個人註解，依作品、情緒與裝置瀏覽，再沿著相似畫面、同作品或相近色調繼續聯想。公開畫廊不顯示個人照片。",
     "feats": [
@@ -920,6 +940,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/harpscore-logo.svg",
     "boxed": false,
+    "what": "AI agent 編口琴譜的規則與工具",
     "sub": "讓 agent 認真編口琴譜，把簡譜寫清楚",
     "desc": "給 AI agent 使用的<b>口琴編曲與 MuseScore 簡譜製作 skill</b>：把配器、可吹性、記譜與交付檢查整理成可重用的規則，先試排代表段落，再核對實際譜面與播放。網站提供同一份手冊、曲目展示、需求產生器與下載，讓每次協作的修正能留給下一首。",
     "feats": [
@@ -966,6 +987,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/tally-logo.svg",
     "boxed": false,
+    "what": "開票夜各台報的票數，對齊時間比較",
     "sub": "同一時間，各台開票畫面報了多少票",
     "desc": "把<b>電視台開票直播與中選會報票畫面上顯示的票數</b>依畫面時鐘對齊，比較同一時間各來源報了多少、差多少，每一筆都能點回原始影片。2026 開票夜即時採集各縣市首長票數；2022 的十個直播回放以 OCR 擷取後再複核。畫面票數不是官方結果，也不用來推定舞弊。",
     "feats": [
@@ -1010,7 +1032,8 @@ export const PROJECTS = [
     "domain": "puma-academic.observe.tw",
     "private": false,
     "logo": "assets/puma-academic-logo.png",
-    "boxed": false,
+    "boxed": true,
+    "what": "按姓名、學校或地圖查學界公開署名",
     "sub": "把學界公開署名整理成可搜尋的地圖名錄",
     "desc": "把沈伯洋學界後援會的<b>公開署名</b>整理成可以按姓名、學校或系所查找的名錄，並依查證過的校區與系館位置標上地圖。人物頁附研究關鍵字、相關研究者與公開來源，每筆署名也有留言板。與 Caro Shih 合作的獨立粉絲專案，原始名單由後援會維護。",
     "feats": [
@@ -1055,6 +1078,7 @@ export const PROJECTS = [
     "private": false,
     "logo": "assets/unicourse-logo.svg",
     "boxed": false,
+    "what": "跨校查課，看歷年修課人數",
     "sub": "跨校查課，看十年修課人數",
     "desc": "臺灣大專校院的<b>跨校課程搜尋</b>：用課名、教師或課號查課，比較各校開課班次、名額與歷年修課人數。收錄 147 所學校、自 104 學年起的開課資料，課程頁整理外站討論與站內評價；網站總覽另外盤點全臺學校的查課、選課與第三方工具。",
     "feats": [

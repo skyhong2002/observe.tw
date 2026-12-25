@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 找不到這個頁面 — observe.tw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { color-scheme: dark; }
+  body {
+    background: #070a14;
+    color: #d8dee9;
+    font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  header {
+    background: linear-gradient(transparent 45%, #070a14), url("/assets/sky.webp") center 30% / cover;
+  }
+  .wrap { max-width: 62rem; padding-inline: clamp(20px, 6vw, 64px); margin: auto; }
+  header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: clamp(24px, 9vh, 100px) clamp(16px, 5vh, 56px);
+  }
+  .brand { font: 600 clamp(36px, 8vw, 64px)/1.1 "Cormorant Garamond", serif; }
+  .brand span, .code { color: #d9b46a; }
+  img { width: min(34%, 260px); }
+  .code { font: 1.125rem/1.5 ui-monospace, monospace; letter-spacing: .12em; }
+  h1 { font: 700 clamp(1.6rem, 5vw, 2.25rem)/1.4 "Noto Serif TC", serif; margin: 8px 0 4px; }
+  .why { color: #a3adc2; margin-bottom: 24px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 24px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: #8fd3ff; text-underline-offset: .28em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid #8fd3ff; outline-offset: 4px; }
+  .home { background: #d9b46a; color: #070a14; font-weight: 600; padding: 8px 18px; border: 1px solid transparent; border-radius: 8px; text-decoration: none; }
+  .home:hover { background: #edd098; }
+  @media (max-height: 480px) {
+    header .wrap { padding-block: 8px; }
+    img { max-width: 130px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .why { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">observe<span>.tw</span></div>
+    <img src="/assets/starbird.webp" alt="">
+  </div>
+</header>
+<main class="wrap">
+  <p class="code">404</p>
+  <h1>找不到這個頁面</h1>
+  <p class="why">網址可能打錯了，或是頁面已經搬走。</p>
+  <nav>
+    <a class="home" href="/">回首頁</a>
+    <a class="directory" href="/#index">瀏覽專案目錄</a>
+  </nav>
+  <noscript><a href="/en/" lang="en">Page not found · English home page</a></noscript>
+</main>
+<script>
+  if (location.pathname.startsWith('/en/')) {
+    document.documentElement.lang = 'en';
+    document.title = '404 Page not found — observe.tw';
+    document.querySelector('h1').textContent = 'Page not found';
+    document.querySelector('.why').textContent = 'The address may be mistyped, or the page has moved.';
+    const home = document.querySelector('.home');
+    home.href = '/en/';
+    home.textContent = 'Back home';
+    const directory = document.querySelector('.directory');
+    directory.href = '/en/#index';
+    directory.textContent = 'Project directory';
+  }
+</script>
+</body>
+</html>

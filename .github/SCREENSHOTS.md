@@ -6,6 +6,8 @@
 
 MyZilla：在暫存 checkout `12a0aaa5dfc730d049aaeea8fe791586a63d0978`（仍是預設分支最新版）執行原有前端與 `docs/design-review/tools/seed.mjs`，使用獨立 SQLite 與合成資料。PocketLog：從 checkout `f28746bd344fbaebcf475f560f1430405ee1d3e3` 建置原有 server 與 web UI，在獨立 SQLite 日誌加入合成活動後重拍時間表、清單與所選活動詳情。兩者均未讀取正式私人資料。localplaud：官方唯讀 demo，合成資料。Weave In 補圖為公開產品頁的代理分工與白板示意，未模擬實際會議。urtube 與 infovore 為公開頁面。新文易數的公開網址對自動化瀏覽器回應 Cloudflare 驗證頁，改從同一份正式服務的主機本機埠取景。有影儀表板、部落格觀察為未登入狀態；Sky Status 以英文介面、UniCourse 與 PocketLog 以淺色主題取景，其餘為深色。
 
+urtube 與 infovore 有五張經過遮蔽，頁面上會標註「個人數字已遮蔽」。更換或重拍時維持遮蔽。
+
 資料與功能名稱維護在 `demo/screenshots.js`。
 
 | 專案 | 功能畫面 | 來源 | 瀏覽器尺寸 | 日期／來源備註 |

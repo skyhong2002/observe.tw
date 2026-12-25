@@ -5,60 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Layout demos — observe.tw">排版 demo — observe.tw</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🔭&lt;/text&gt;&lt;/svg&gt;">
-<link rel="stylesheet" href="/demo/shared.css">
+<link rel="icon" href="/assets/starbird.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+TC:wght@700&display=swap">
 <style>
-  header { padding-bottom: 24px; }
-  .list { display: grid; gap: 16px; padding-bottom: 32px; }
+  :root {
+    color-scheme: dark;
+    --bg: #070a14;
+    --surface: #0f1424;
+    --border: #1f2740;
+    --text: #d8dee9;
+    --dim: #a3adc2;
+    --accent: #8fd3ff;
+    --gold: #d9b46a;
+    --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  .wrap { max-width: 60rem; margin: auto; padding-inline: clamp(16px, 5vw, 48px); }
+  header { background: linear-gradient(transparent 45%, var(--bg)), url("/assets/sky.webp") center 30% / cover; }
+  .demo-nav { display: flex; justify-content: flex-end; gap: 20px; padding-top: 10px; }
+  .demo-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--accent); font-size: 14px; text-underline-offset: 4px; }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    font: 600 clamp(36px, 8vw, 64px)/1.1 "Cormorant Garamond", serif;
+  }
+  .brand span, .current .no { color: var(--gold); }
+  .brand img { width: min(32%, 168px); height: auto; }
+  h1, h2 { font: 700 1.25rem/1.45 var(--serif); text-wrap: balance; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+  p { margin-top: 4px; color: var(--dim); text-wrap: pretty; }
+  main > p { text-wrap: balance; }
+  .list { display: grid; gap: 12px; padding-block: 24px 48px; }
   .demo {
     display: grid;
-    grid-template-columns: 64px 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 24px;
-    align-items: center;
-    padding: 22px 26px;
+    align-items: baseline;
+    padding: 18px 24px;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--surface);
     color: inherit;
     text-decoration: none;
-    transition: border-color 0.2s, transform 0.2s;
   }
-  .demo:hover { border-color: #364461; transform: translateY(-2px); }
-  .demo .no {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px #4b5878;
+  .current { border-color: var(--gold); }
+  .demo:hover { border-color: var(--accent); }
+  .demo:hover .path { text-decoration: underline; text-underline-offset: 4px; }
+  .no { color: var(--dim); font: 1rem ui-monospace, monospace; }
+  .demo p { font-size: .9375rem; }
+  .path { color: var(--accent); font: .875rem ui-monospace, monospace; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 600px) {
+    .demo { grid-template-columns: auto 1fr; gap: 8px; padding: 16px; }
+    .demo div { grid-column: 1 / -1; }
+    .path { grid-area: 1 / 2; justify-self: end; }
+    .demo h2 { font-size: 1.125rem; }
   }
-  .demo h2 { font-size: 20px; }
-  .demo p { font-size: 14.5px; color: var(--text-dim); margin-top: 2px; }
-  .demo .path { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--accent); }
-  .demo.current .no { -webkit-text-stroke-color: var(--text-faint); }
-  @media (max-width: 640px) {
-    .demo { grid-template-columns: 1fr; gap: 8px; }
+  @media (forced-colors: active) {
+    .current { border: 3px double Highlight; }
+    a:focus-visible { outline-color: Highlight; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="scope">🔭</div>
-    <h1 data-en="Layout demos">排版 demo</h1>
-    <p class="tagline" data-en="The observer theme — Hermes, his starbirds and Elpis from Final Fantasy XIV — three small variations on the current page. The layout and content stay the same; only the styling changes.">「觀測者」主題，以現在的首頁為底的三個微調版本，靈感來自《Final Fantasy XIV》的赫密士、星鳥與 Elpis。版面和內容都不動，只改樣式。</p>
+    <div id="nav"></div>
+    <div class="brand">
+      <div>observe<span>.tw</span></div>
+      <img src="/assets/starbird.webp" width="290" height="290" alt="">
+    </div>
   </div>
 </header>
-<div class="wrap">
+<main class="wrap">
+  <h1 data-en="Layout demos">排版 demo</h1>
+  <p data-en="Compare the current home page with three design studies and the previous layout.">比較目前的首頁、三種視覺設計和改版前的首頁。</p>
   <div class="list">
     <a class="demo current" href="/" data-path="/">
       <span class="no">00</span>
-      <div><h2 data-en="Current home page">目前的首頁</h2><p data-en="One long list, topic filters and a &quot;more projects&quot; divider. The baseline to compare against.">一條長清單、主題篩選、「更多專案」分隔。比較用的基準。</p></div>
+      <div><h2 data-en="Current home page">目前的首頁</h2><p data-en="Browse the latest project directory.">瀏覽最新的專案目錄。</p></div>
       <span class="path">/</span>
     </a>
     <a class="demo" href="/demo/5/">
       <span class="no">05</span>
-      <div><h2 data-en="The original, lightly re-tuned">原版微調</h2><p data-en="The current home page, layout untouched. Only the mood changes: a starry header, a small starbird instead of the telescope, a serif wordmark with a gold .tw, gold buttons, and the quote in the footer note.">現在的首頁，版面完全不動，只換氣質：星空頁首、小星鳥取代望遠鏡、襯線字標題配金色 .tw、金色按鈕，引言放在頁尾。</p></div>
+      <div><h2 data-en="The original, lightly re-tuned">原版微調</h2><p data-en="The original layout with a starry header, a small starbird instead of the telescope, a serif wordmark with a gold .tw, gold buttons, and the quote in the footer note.">沿用原本的版面，換上星空頁首、小星鳥取代望遠鏡、襯線字標題配金色 .tw、金色按鈕，引言放在頁尾。</p></div>
       <span class="path">/demo/5/</span>
     </a>
     <a class="demo" href="/demo/6/">
@@ -71,9 +110,13 @@
       <div><h2 data-en="Starbird header">星鳥頁首</h2><p data-en="Demo 5 with the large starbird gliding beside the title instead of the small icon. Everything below the header is unchanged.">5 的小星鳥換成一隻在標題旁緩慢滑翔的大星鳥，頁首以下完全不變。</p></div>
       <span class="path">/demo/7/</span>
     </a>
+    <a class="demo" href="/demo/8/">
+      <span class="no">08</span>
+      <div><h2 data-en="Home page before the redesign (Dec 2026)">改版前的首頁（2026-12）</h2><p data-en="A snapshot of the Chinese home page with topic filters and screenshot carousels.">保留當時的中文首頁、主題篩選和截圖輪播。</p></div>
+      <span class="path">/demo/8/</span>
+    </a>
   </div>
-</div>
-<div id="nav"></div>
+</main>
 <script type="module">
   import { LANG, href, DEMO_NAV } from '/demo/common.js';
 
