@@ -272,7 +272,7 @@ cite { font-style: normal; }
   .starbird { width: 130px; top: -26px; }
   .lang-switch { top: -42px; }
   .tagline { margin-top: 6px; max-width: calc(100% - 170px); font-size: 15px; }
-  .index-group { margin-top: 14px; }
+  .index-group { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .starbird { animation: none; }

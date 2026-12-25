@@ -141,17 +141,23 @@
   // The open viewer is its own step in the history: Back closes only the viewer,
   // Forward opens it again, and closing it by hand takes the same step back.
   const openers = {};
+  let refocus;
   function followHistory() {
     const id = history.state?.viewer;
+    // Firefox drops the focus when it goes back.
+    refocus?.focus({ preventScroll: true });
+    refocus = null;
     if (id && !dialog.open) openers[id]?.(false);
     else if (!id && dialog.open) dialog.close();
   }
   addEventListener('popstate', followHistory);
   dialog.addEventListener('close', () => {
-    active.restore();
+    const opener = active.restore();
     active = null;
     document.documentElement.classList.remove('gallery-open');
-    if (history.state?.viewer) history.back();
+    if (!history.state?.viewer) return;
+    refocus = opener;
+    history.back();
   });
 
   function announce(status, message, error = false) {
@@ -279,6 +285,7 @@
         // After going back, another project is showing.
         const opener = stage.getClientRects().length ? stage : document.querySelector('.site.open h2');
         opener?.focus({ preventScroll: true });
+        return opener;
       }
     };
     stage.addEventListener('click', (e) => {
