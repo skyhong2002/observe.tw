@@ -38,16 +38,16 @@ const STRINGS = {
     title: 'observe.tw — 觀測站群',
     description: '自動化觀測站與個人工具：新聞、部落格、網站流量、校園與口琴活動、跨校查課、地方選舉與開票畫面、YouTube 興趣，以及 PocketLog 活動日誌、AfterImage 視覺記憶庫與 HarpScore 口琴編譜 skill。',
     ogDescription: '一群自動化觀測站：持續收集、整理、公開各種值得被記錄的事。',
-    tagline: (n, m) => `<a href="https://skyhong.tw">Sky Hong</a> 製作與參與的 ${n} 個專案。其中 ${m} 個是<b>觀測站</b>：<span class="nowrap">自動化的小系統</span>，持續收集、整理、公開某個值得被記錄的主題。`,
+    tagline: (n, m) => `<a href="https://skyhong.tw">Sky Hong</a> 製作與參與的 ${n} 個專案，其中 ${m} 個是自動化的<b>觀測站</b><span class="wide-only">：持續收集、整理、公開某個值得被記錄的主題</span>。`,
     skip: '跳到專案目錄', other: { href: '/en/', hreflang: 'en', lang: 'en', text: 'English' },
     index: '專案目錄', search: '搜尋專案', placeholder: '名稱、主題或功能', clearSearch: '清除搜尋',
     topics: '依主題篩選', all: '全部', reset: '顯示全部專案',
     empty: '沒有符合的專案', emptyHint: '換個關鍵字，或回到全部專案。',
     main: '觀測站', more: '更多專案', moreNote: '不在 observe.tw 底下，但同樣是最近在做的東西。',
-    open: '開啟', openLabel: (label, n) => `${label} ${n}（新分頁）`,
+    open: '前往', openLabel: (label, n) => `${label} ${n}（新分頁）`,
     visit: '前往網站', signIn: '登入使用', project: '在 GitHub 查看', demo: '試用公開示範', demoShort: '示範', newTab: '（新分頁）',
     reading: '最新讀數', cadence: '網站更新', outputs: '產出', loading: '讀取中…',
-    hint: '選一個看介紹與截圖，或直接開啟網站。',
+    hint: '點名稱看介紹與截圖，或直接前往網站。', moreTopics: '全部主題',
     topicLinks: '主題', back: '目錄', jumpLabel: '所有專案', prev: '上一個', next: '下一個', turn: '前後專案', onward: '接著看',
     access: { login: '需登入', invite: '邀請制', dev: '開發中' },
     accessNote: { invite: '訪客可以看介紹；使用需要邀請碼。', dev: '目前沒有公開服務，原始碼在 GitHub。' },
@@ -63,16 +63,16 @@ const STRINGS = {
     title: 'observe.tw — a cluster of observatories',
     description: 'Automated observatories and personal tools: news, blogs, website traffic, campus and harmonica events, university courses, local elections and tally broadcasts, YouTube interests, PocketLog activity journals, AfterImage visual memories and the HarpScore harmonica arranging skill.',
     ogDescription: 'Automated observatories that keep collecting, organizing and publishing things worth keeping a record of.',
-    tagline: (n, m) => `${n} projects that <a href="https://skyhong.tw">Sky Hong</a> built or helped build. ${m} of them are <b>observatories</b>: small automated systems that keep collecting, organizing and publishing something worth keeping a record of.`,
+    tagline: (n, m) => `${n} projects that <a href="https://skyhong.tw">Sky Hong</a> built or helped build, ${m} of them automated <b>observatories</b><span class="wide-only"> that keep collecting, organizing and publishing something worth keeping a record of</span>.`,
     skip: 'Skip to the project directory', other: { href: '/', hreflang: 'zh-Hant', lang: 'zh-Hant', text: '中文' },
     index: 'Projects', search: 'Search projects', placeholder: 'Name, topic or feature', clearSearch: 'Clear search',
     topics: 'Filter by topic', all: 'All', reset: 'Show all projects',
     empty: 'No matching projects', emptyHint: 'Try another word, or go back to all projects.',
     main: 'Observatories', more: 'More projects', moreNote: 'Not under observe.tw, but also things I’ve been building lately.',
-    open: 'Open', openLabel: (label, n) => `${label} ${n} (new tab)`,
+    open: 'Visit', openLabel: (label, n) => `${label} ${n} (new tab)`,
     visit: 'Visit site', signIn: 'Sign in', project: 'View on GitHub', demo: 'Try the public demo', demoShort: 'Demo', newTab: ' (new tab)',
     reading: 'Latest reading', cadence: 'Site updates', outputs: 'Outputs', loading: 'Loading…',
-    hint: 'Pick one for details and screenshots, or open the site directly.',
+    hint: 'Pick a name for details and screenshots, or visit the site directly.', moreTopics: 'All topics',
     topicLinks: 'Topics', back: 'Projects', jumpLabel: 'All projects', prev: 'Previous', next: 'Next', turn: 'Neighboring projects', onward: 'Continue with',
     access: { login: 'Sign-in only', invite: 'Invite only', dev: 'In development' },
     accessNote: { invite: 'Anyone can read the introduction; using it takes an invite code.', dev: 'No public service yet. The source is on GitHub.' },
@@ -92,6 +92,7 @@ const SPRITE = `<svg class="sprite" aria-hidden="true">
   <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
 </svg>`;
 
@@ -111,7 +112,7 @@ async function page(lang) {
     // The quick link goes where a visitor without an account can get in.
     const [href, label] = p.demoUrl ? [p.demoUrl, t.demoShort] : p.url ? [p.url, t.open] : [p.repoUrl, 'GitHub'];
     return `        <li data-id="${p.id}">
-          <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${phrase(p.name)}${badge(p)}</span><span class="tile-sub">${esc(p.what)}</span></span></a>
+          <a class="tile" href="#${p.id}">${logo(p, 40)}<span class="tile-text"><span class="tile-name">${phrase(p.name)}&NoBreak;${icon('next', 13)}${badge(p)}</span><span class="tile-sub">${esc(p.what)}</span></span></a>
           <a class="tile-open" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(t.openLabel(label, p.name))}"><span>${label}${icon('out')}</span></a>
         </li>`;
   };
@@ -235,9 +236,12 @@ ${SPRITE}
         <button type="button" class="search-clear" aria-label="${t.clearSearch}" hidden>${icon('close')}</button>
       </search>
     </div>
-    <div class="topics" role="group" aria-label="${t.topics}">
+    <div class="topic-bar">
+    <div class="topics" id="topics" role="group" aria-label="${t.topics}">
       <button type="button" data-tag="" aria-pressed="true">${t.all} <span>${projects.length}</span></button>
 ${Object.entries(t.tags).map(([tag, label]) => `      <button type="button" data-tag="${tag}" aria-pressed="false">${label} <span>${count(tag)}</span></button>`).join('\n')}
+    </div>
+    <button type="button" class="topics-more" aria-controls="topics" aria-expanded="false" aria-label="${t.moreTopics}" hidden>${icon('down')}</button>
     </div>
     <div class="result" role="status"></div>
     <div class="index-groups">

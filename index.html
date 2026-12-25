@@ -120,7 +120,7 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar, .hint) { display: non
   background: var(--surface); font-size: 14px; white-space: nowrap;
   transition: border-color 0.15s, background 0.15s;
 }
-.topics button span { margin-left: 2px; color: var(--text-dim); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.topics button span { margin-left: 2px; color: var(--text-dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .topics button:hover { border-color: var(--edge); }
 .topics button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--bg); font-weight: 600; }
 .topics button[aria-pressed="true"] span { color: inherit; font-weight: 400; }
@@ -138,11 +138,13 @@ html:not(.js) :is(.search, .topics, .tags, .reading, .bar, .hint) { display: non
 .tile-name, .site h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .tile-name { display: block; font-size: 15.5px; font-weight: 600; text-wrap: balance; }
 .tile-sub { display: block; margin-top: 1px; color: var(--text-dim); font-size: 13px; text-wrap: pretty; }
-.tile:hover .tile-name { color: var(--accent); }
+.tile-name > .icon { margin-left: 3px; color: var(--accent); vertical-align: -1px; }
+.tile:hover .tile-name { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.topics-more { display: none; }
 .tile-open { display: flex; align-items: center; flex-shrink: 0; min-width: 44px; padding-left: 12px; color: var(--accent); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
 .tile-open .icon { margin-left: 2px; }
 .tile-open:hover { text-decoration: underline; text-underline-offset: 4px; }
-.badge { display: inline-block; margin-left: 8px; padding: 0 7px; border: 1px solid var(--edge); border-radius: 5px; color: var(--text-dim); font: 500 11.5px/18px -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif; vertical-align: 1px; white-space: nowrap; }
+.badge { display: inline-block; margin-left: 8px; padding: 0 7px; border: 1px solid var(--edge); border-radius: 5px; color: var(--text-dim); font: 500 13px/20px -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif; vertical-align: 1px; white-space: nowrap; }
 .empty { margin-top: 18px; padding: 44px 24px; border-block: 1px solid var(--border); text-align: center; color: var(--text-dim); }
 .empty b { color: var(--text); font-size: 17px; }
 .reset { min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-size: 14.5px; }
@@ -244,6 +246,7 @@ cite { font-style: normal; }
 .colophon a:hover { color: var(--accent); }
 
 @media (max-width: 1000px) {
+  .topics button { min-height: 44px; }
   /* The introduction wraps before it reaches the starbird. */
   .starbird { width: 200px; right: 28px; top: -36px; }
   .tagline { max-width: min(33em, calc(100% - 230px)); }
@@ -256,17 +259,17 @@ cite { font-style: normal; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
-  .hero { padding: 64px 0 20px; }
+  .hero { padding: 58px 0 12px; }
   .hero h1 { font-size: clamp(42px, 12.5vw, 50px); }
-  .lang-switch { right: 20px; top: -58px; }
+  .lang-switch { right: 20px; top: -54px; }
   .starbird { width: 26vw; right: 20px; top: -16px; filter: drop-shadow(0 0 16px rgba(143, 211, 255, 0.35)); }
-  .tagline { max-width: none; margin-top: 30px; font-size: 16px; }
+  .tagline { max-width: none; margin-top: 24px; font-size: 16px; line-height: 1.6; }
   .index-head { display: block; }
   .search { width: 100%; margin-top: 12px; }
-  .topics { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; justify-content: start; margin: 12px -20px 0; padding: 4px 56px 4px 20px; mask-image: linear-gradient(to left, transparent, #000 56px); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .topics button { min-height: 40px; }
+  .hint, .wide-only { display: none; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile-open span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px 0 11px; border: 1px solid var(--edge); border-radius: 8px; }
+  .index-group { margin-top: 18px; }
   .index-group > p { display: block; margin: 2px 0 0; }
   .bar .bar-home { display: none; }
   .turn { margin: 0 auto; }
@@ -280,13 +283,21 @@ cite { font-style: normal; }
   .about, .spec { grid-template-columns: minmax(0, 1fr); }
   .about { gap: 24px; margin-top: 26px; }
 }
+@media (max-width: 600px), (max-height: 480px) {
+  /* Topics: one row to swipe, with a button that shows them all. */
+  .topic-bar { display: flex; align-items: flex-start; margin: 10px -20px 0; }
+  .topics { flex: 1; min-width: 0; margin: 0; padding: 4px 24px 4px 20px; }
+  .topics:not(.all) { flex-wrap: nowrap; mask-image: linear-gradient(to left, transparent, #000 32px); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .topics-more { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 4px 14px 0 0; border: 1px solid var(--edge); border-radius: 999px; background: none; color: var(--accent); }
+  .topics-more[aria-expanded="true"] .icon { transform: rotate(180deg); }
+}
 @media (max-height: 480px) {
-  .hero { padding: 44px 0 14px; }
+  .hint { display: none; }
+  .hero { padding: 40px 0 6px; }
   .hero h1 { font-size: 44px; }
   .starbird { width: 130px; top: -26px; }
   .lang-switch { top: -42px; }
   .tagline { margin-top: 6px; max-width: calc(100% - 170px); font-size: 15px; }
-  .topics { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, #000 56px); padding-right: 56px; }
   .index-group { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -453,7 +464,7 @@ cite { font-style: normal; }
   .gallery-controls button:lang(en) { line-height: 1.35; }
 }
 @media (max-width: 359px) {
-  .gallery-controls button:lang(en) { font-size: 12.5px; letter-spacing: -.015em; padding-inline: 3px; }
+  .gallery-controls button:lang(en) { letter-spacing: -.015em; padding-inline: 3px; }
   .shot-bar:lang(en) { padding-inline: 8px; }
   .gallery-stage[aria-haspopup] .shot-caption ~ .shot-hint::before { display: none; }
 }
@@ -562,6 +573,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
 </svg>
 <a class="skip" href="#index">跳到專案目錄</a>
@@ -584,14 +596,14 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
     <a class="lang-switch other-lang" href="/en/" hreflang="en" lang="en">English</a>
     <img class="starbird" src="/assets/starbird.webp" alt="" width="290" height="290">
     <h1>observe<span class="tld">.tw</span></h1>
-    <p class="tagline"><a href="https://skyhong.tw">Sky Hong</a> 製作與參與的 21 個專案。其中 14 個是<b>觀測站</b>：<span class="nowrap">自動化的小系統</span>，持續收集、整理、公開某個值得被記錄的主題。</p>
+    <p class="tagline"><a href="https://skyhong.tw">Sky Hong</a> 製作與參與的 21 個專案，其中 14 個是自動化的<b>觀測站</b><span class="wide-only">：持續收集、整理、公開某個值得被記錄的主題</span>。</p>
   </div>
 </header>
 
 <main class="wrap">
   <section class="index" id="index" aria-labelledby="index-title" tabindex="-1">
     <div class="index-head">
-      <div><h2 id="index-title">專案目錄</h2><p class="hint">選一個看介紹與截圖，或直接開啟網站。</p></div>
+      <div><h2 id="index-title">專案目錄</h2><p class="hint">點名稱看介紹與截圖，或直接前往網站。</p></div>
       <search class="search">
         <label class="sr-only" for="q">搜尋專案</label>
         <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>
@@ -599,7 +611,8 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
         <button type="button" class="search-clear" aria-label="清除搜尋" hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-close"/></svg></button>
       </search>
     </div>
-    <div class="topics" role="group" aria-label="依主題篩選">
+    <div class="topic-bar">
+    <div class="topics" id="topics" role="group" aria-label="依主題篩選">
       <button type="button" data-tag="" aria-pressed="true">全部 <span>21</span></button>
       <button type="button" data-tag="news" aria-pressed="false">新聞媒體 <span>5</span></button>
       <button type="button" data-tag="politics" aria-pressed="false">選舉政治 <span>5</span></button>
@@ -614,65 +627,67 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
       <button type="button" data-tag="selfhost" aria-pressed="false">自架維運 <span>4</span></button>
       <button type="button" data-tag="meeting" aria-pressed="false">會議工具 <span>1</span></button>
     </div>
+    <button type="button" class="topics-more" aria-controls="topics" aria-expanded="false" aria-label="全部主題" hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg></button>
+    </div>
     <div class="result" role="status"></div>
     <div class="index-groups">
       <section class="index-group" aria-labelledby="index-main">
         <h3 id="index-main">觀測站 <span>14</span></h3>
         <ul class="tiles">
         <li data-id="tag">
-          <a class="tile" href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">新文易數</span><span class="tile-sub">比較各家媒體怎麼報同一則新聞</span></span></a>
-          <a class="tile-open" href="https://tag.observe.tw" target="_blank" rel="noopener" aria-label="開啟 新文易數（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#tag"><img class="logo" src="/assets/tag-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">新文易數&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">比較各家媒體怎麼報同一則新聞</span></span></a>
+          <a class="tile-open" href="https://tag.observe.tw" target="_blank" rel="noopener" aria-label="前往 新文易數（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="youtube">
-          <a class="tile" href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">有影儀表板</span><span class="tile-sub">各家 YouTube 頻道在播什麼</span></span></a>
-          <a class="tile-open" href="https://youtube.observe.tw" target="_blank" rel="noopener" aria-label="開啟 有影儀表板（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#youtube"><img class="logo" src="/assets/youtube-logo.svg?v=feb7d2685dfb" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">有影儀表板&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">各家 YouTube 頻道在播什麼</span></span></a>
+          <a class="tile-open" href="https://youtube.observe.tw" target="_blank" rel="noopener" aria-label="前往 有影儀表板（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="blogs">
-          <a class="tile" href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">部落格觀察</span><span class="tile-sub">獨立部落格在聊什麼、誰引用了誰</span></span></a>
-          <a class="tile-open" href="https://weblog.tw" target="_blank" rel="noopener" aria-label="開啟 部落格觀察（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#blogs"><img class="logo" src="/assets/blogs-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">部落格觀察&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">獨立部落格在聊什麼、誰引用了誰</span></span></a>
+          <a class="tile-open" href="https://weblog.tw" target="_blank" rel="noopener" aria-label="前往 部落格觀察（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="rep0rter">
-          <a class="tile" href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">rep0rter</span><span class="tile-sub">AI 寫的公民科技社群短篇報導</span></span></a>
-          <a class="tile-open" href="https://rep0rter.observe.tw" target="_blank" rel="noopener" aria-label="開啟 rep0rter（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#rep0rter"><img class="logo" src="/assets/rep0rter-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">rep0rter&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">AI 寫的公民科技社群短篇報導</span></span></a>
+          <a class="tile-open" href="https://rep0rter.observe.tw" target="_blank" rel="noopener" aria-label="前往 rep0rter（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="site">
-          <a class="tile" href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">網站<wbr>雷達</span><span class="tile-sub">臺灣網站的每月流量排行與使用技術</span></span></a>
-          <a class="tile-open" href="https://site.observe.tw" target="_blank" rel="noopener" aria-label="開啟 網站雷達（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#site"><img class="logo" src="/assets/site-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">網站<wbr>雷達&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">臺灣網站的每月流量排行與使用技術</span></span></a>
+          <a class="tile-open" href="https://site.observe.tw" target="_blank" rel="noopener" aria-label="前往 網站雷達（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="urtube">
-          <a class="tile" href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">urtube</span><span class="tile-sub">回顧自己的 YouTube 觀看紀錄</span></span></a>
-          <a class="tile-open" href="https://urtube.observe.tw" target="_blank" rel="noopener" aria-label="開啟 urtube（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#urtube"><img class="logo" src="/assets/urtube-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">urtube&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">回顧自己的 YouTube 觀看紀錄</span></span></a>
+          <a class="tile-open" href="https://urtube.observe.tw" target="_blank" rel="noopener" aria-label="前往 urtube（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="myzilla">
-          <a class="tile" href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">MyZilla<span class="badge">邀請制</span></span><span class="tile-sub">收藏網址，回顧自己的瀏覽紀錄</span></span></a>
-          <a class="tile-open" href="https://myzilla.observe.tw" target="_blank" rel="noopener" aria-label="開啟 MyZilla（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#myzilla"><img class="logo" src="/assets/myzilla-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">MyZilla&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg><span class="badge">邀請制</span></span><span class="tile-sub">收藏網址，回顧自己的瀏覽紀錄</span></span></a>
+          <a class="tile-open" href="https://myzilla.observe.tw" target="_blank" rel="noopener" aria-label="前往 MyZilla（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="harmonica">
-          <a class="tile" href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">口琴<wbr>觀測站</span><span class="tile-sub">世界各地的口琴活動、演奏者與樂譜</span></span></a>
-          <a class="tile-open" href="https://harmonica.observe.tw" target="_blank" rel="noopener" aria-label="開啟 口琴觀測站（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#harmonica"><img class="logo" src="/assets/harmonica-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">口琴<wbr>觀測站&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">世界各地的口琴活動、演奏者與樂譜</span></span></a>
+          <a class="tile-open" href="https://harmonica.observe.tw" target="_blank" rel="noopener" aria-label="前往 口琴觀測站（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="chumei">
-          <a class="tile" href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">竹梅活動<wbr>觀測站</span><span class="tile-sub">清大與陽明交大的校園活動與日曆</span></span></a>
-          <a class="tile-open" href="https://chumei.observe.tw" target="_blank" rel="noopener" aria-label="開啟 竹梅活動觀測站（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#chumei"><img class="logo" src="/assets/chumei-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">竹梅活動<wbr>觀測站&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">清大與陽明交大的校園活動與日曆</span></span></a>
+          <a class="tile-open" href="https://chumei.observe.tw" target="_blank" rel="noopener" aria-label="前往 竹梅活動觀測站（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="unicourse">
-          <a class="tile" href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">UniCourse 查課</span><span class="tile-sub">跨校查課，看歷年修課人數</span></span></a>
-          <a class="tile-open" href="https://unicourse.observe.tw/" target="_blank" rel="noopener" aria-label="開啟 UniCourse 查課（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#unicourse"><img class="logo" src="/assets/unicourse-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">UniCourse 查課&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">跨校查課，看歷年修課人數</span></span></a>
+          <a class="tile-open" href="https://unicourse.observe.tw/" target="_blank" rel="noopener" aria-label="前往 UniCourse 查課（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="mayor2026">
-          <a class="tile" href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">2026 市長<wbr>官方<wbr>來源<wbr>觀測站</span><span class="tile-sub">縣市長候選人的官方貼文與議題比較</span></span></a>
-          <a class="tile-open" href="https://mayor2026.observe.tw" target="_blank" rel="noopener" aria-label="開啟 2026 市長官方來源觀測站（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#mayor2026"><img class="logo" src="/assets/mayor2026-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">2026 市長<wbr>官方<wbr>來源<wbr>觀測站&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">縣市長候選人的官方貼文與議題比較</span></span></a>
+          <a class="tile-open" href="https://mayor2026.observe.tw" target="_blank" rel="noopener" aria-label="前往 2026 市長官方來源觀測站（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="tally">
-          <a class="tile" href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">開票<wbr>畫面<wbr>觀測站</span><span class="tile-sub">開票夜各台報的票數，對齊時間比較</span></span></a>
-          <a class="tile-open" href="https://tally.observe.tw" target="_blank" rel="noopener" aria-label="開啟 開票畫面觀測站（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#tally"><img class="logo" src="/assets/tally-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">開票<wbr>畫面<wbr>觀測站&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">開票夜各台報的票數，對齊時間比較</span></span></a>
+          <a class="tile-open" href="https://tally.observe.tw" target="_blank" rel="noopener" aria-label="前往 開票畫面觀測站（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="puma-academic">
-          <a class="tile" href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">沈伯洋學界<wbr>後援會署名<wbr>地圖</span><span class="tile-sub">按姓名、學校或地圖查學界公開署名</span></span></a>
-          <a class="tile-open" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" aria-label="開啟 沈伯洋學界後援會署名地圖（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#puma-academic"><img class="logo boxed" src="/assets/puma-academic-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">沈伯洋學界<wbr>後援會署名<wbr>地圖&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">按姓名、學校或地圖查學界公開署名</span></span></a>
+          <a class="tile-open" href="https://puma-academic.observe.tw/" target="_blank" rel="noopener" aria-label="前往 沈伯洋學界後援會署名地圖（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="plaud">
-          <a class="tile" href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">localplaud<span class="badge">需登入</span></span><span class="tile-sub">自架的錄音轉錄、摘要與問答</span></span></a>
+          <a class="tile" href="#plaud"><img class="logo" src="/assets/localplaud-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">localplaud&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg><span class="badge">需登入</span></span><span class="tile-sub">自架的錄音轉錄、摘要與問答</span></span></a>
           <a class="tile-open" href="https://skyhong2002.github.io/localplaud/demo/" target="_blank" rel="noopener" aria-label="示範 localplaud（新分頁）"><span>示範<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         </ul>
@@ -681,32 +696,32 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
         <h3 id="index-more">更多專案 <span>7</span></h3><p>不在 observe.tw 底下，但同樣是最近在做的東西。</p>
         <ul class="tiles">
         <li data-id="pocketlog">
-          <a class="tile" href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">PocketLog<span class="badge">開發中</span></span><span class="tile-sub">記錄手機活動的自架私人日誌</span></span></a>
+          <a class="tile" href="#pocketlog"><img class="logo" src="/assets/pocketlog-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">PocketLog&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg><span class="badge">開發中</span></span><span class="tile-sub">記錄手機活動的自架私人日誌</span></span></a>
           <a class="tile-open" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener" aria-label="GitHub PocketLog（新分頁）"><span>GitHub<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="afterimage">
-          <a class="tile" href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">AfterImage</span><span class="tile-sub">依作品、情緒與色調翻找桌布收藏</span></span></a>
-          <a class="tile-open" href="https://afterimage.skyhong.tw" target="_blank" rel="noopener" aria-label="開啟 AfterImage（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#afterimage"><img class="logo" src="/assets/afterimage-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">AfterImage&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">依作品、情緒與色調翻找桌布收藏</span></span></a>
+          <a class="tile-open" href="https://afterimage.skyhong.tw" target="_blank" rel="noopener" aria-label="前往 AfterImage（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="blog">
-          <a class="tile" href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">Skychopath.</span><span class="tile-sub">個人部落格：反思、專案與心得</span></span></a>
-          <a class="tile-open" href="https://skyhong.tw" target="_blank" rel="noopener" aria-label="開啟 Skychopath.（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#blog"><img class="logo" src="/assets/blog-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">Skychopath.&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">個人部落格：反思、專案與心得</span></span></a>
+          <a class="tile-open" href="https://skyhong.tw" target="_blank" rel="noopener" aria-label="前往 Skychopath.（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="weave">
-          <a class="tile" href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">Weave In</span><span class="tile-sub">八人以內的 AI 輔助線上會議</span></span></a>
-          <a class="tile-open" href="https://weave.nycu.ai" target="_blank" rel="noopener" aria-label="開啟 Weave In（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#weave"><img class="logo" src="/assets/weave-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">Weave In&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">八人以內的 AI 輔助線上會議</span></span></a>
+          <a class="tile-open" href="https://weave.nycu.ai" target="_blank" rel="noopener" aria-label="前往 Weave In（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="infovore">
-          <a class="tile" href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">infovore</span><span class="tile-sub">玩、看、讀、聽過的個人紀錄</span></span></a>
-          <a class="tile-open" href="https://infovore.skyhong.tw" target="_blank" rel="noopener" aria-label="開啟 infovore（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#infovore"><img class="logo" src="/assets/infovore-logo.png" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">infovore&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">玩、看、讀、聽過的個人紀錄</span></span></a>
+          <a class="tile-open" href="https://infovore.skyhong.tw" target="_blank" rel="noopener" aria-label="前往 infovore（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="status">
-          <a class="tile" href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">Sky Status</span><span class="tile-sub">自架服務的狀態與 90 天可用性</span></span></a>
-          <a class="tile-open" href="https://status.skyhong.tw" target="_blank" rel="noopener" aria-label="開啟 Sky Status（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#status"><img class="logo" src="/assets/status-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">Sky Status&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">自架服務的狀態與 90 天可用性</span></span></a>
+          <a class="tile-open" href="https://status.skyhong.tw" target="_blank" rel="noopener" aria-label="前往 Sky Status（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         <li data-id="harpscore">
-          <a class="tile" href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">HarpScore</span><span class="tile-sub">AI agent 編口琴譜的規則與工具</span></span></a>
-          <a class="tile-open" href="https://skyhong2002.github.io/harpscore/" target="_blank" rel="noopener" aria-label="開啟 HarpScore（新分頁）"><span>開啟<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+          <a class="tile" href="#harpscore"><img class="logo" src="/assets/harpscore-logo.svg" alt="" width="40" height="40"><span class="tile-text"><span class="tile-name">HarpScore&NoBreak;<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-next"/></svg></span><span class="tile-sub">AI agent 編口琴譜的規則與工具</span></span></a>
+          <a class="tile-open" href="https://skyhong2002.github.io/harpscore/" target="_blank" rel="noopener" aria-label="前往 HarpScore（新分頁）"><span>前往<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></span></a>
         </li>
         </ul>
       </section>
@@ -1530,8 +1545,8 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
     <a class="gallery-stage" id="pocketlog-shot" href="https://github.com/skyhong2002/PocketLog" target="_blank" rel="noopener" aria-label="在 GitHub 查看 · PocketLog · 每日活動卡片" aria-describedby="pocketlog-caption">
       <span class="gallery-frame">
         <span class="gallery-images">
-          <img class="gallery-slide" src="/assets/shot-pocketlog.avif?v=d9a3eaf4d13f" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:0;--phone-y:0;--phone-w:800" alt="PocketLog：每日活動卡片截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
-          <img class="gallery-slide" data-src="/assets/shot-pocketlog-sources.avif?v=d6f78de1497d" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:0;--phone-y:0;--phone-w:800" alt="PocketLog：活動來源與脈絡截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
+          <img class="gallery-slide" src="/assets/shot-pocketlog.avif?v=d9a3eaf4d13f" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:104;--phone-y:0;--phone-w:760" alt="PocketLog：每日活動卡片截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false">
+          <img class="gallery-slide" data-src="/assets/shot-pocketlog-sources.avif?v=d6f78de1497d" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:0;--wide-y:0;--wide-w:1600;--phone-x:104;--phone-y:300;--phone-w:640" alt="PocketLog：活動來源與脈絡截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
           <img class="gallery-slide" data-src="/assets/shot-pocketlog-inspector.avif?v=6f4862e86d8b" data-url="https://github.com/skyhong2002/PocketLog" style="--wide-x:108;--wide-y:0;--wide-w:1492;--phone-x:1160;--phone-y:216;--phone-w:440" alt="PocketLog：活動細節與分類截圖" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" hidden>
         </span>
         <span class="gallery-error" hidden>無法載入截圖<span>重新載入</span></span>
@@ -1904,7 +1919,7 @@ html.gallery-open, html.gallery-open body { overflow: hidden; overscroll-behavio
   </div>
 </footer>
 
-<script defer src="/scripts/home.js?v=b98c8337ccef"></script>
-<script defer src="/scripts/gallery.js?v=d86f8aee97a6"></script>
+<script defer src="/scripts/home.js?v=8fd784cabfe6"></script>
+<script defer src="/scripts/gallery.js?v=86d7223ebae3"></script>
 </body>
 </html>

@@ -103,10 +103,10 @@
     zoom.hidden = viewport.clientWidth >= 1600 && viewport.clientHeight >= 1000;
   }).observe(viewport);
 
-  // Start at the top left, where a page has its title and navigation.
-  function positionImage(x = 0, y = 0) {
-    viewport.scrollTo(viewport.scrollWidth * x - viewport.clientWidth / 2,
-      viewport.scrollHeight * y - viewport.clientHeight / 2);
+  // An upright phone shows part of the image: start at the part the page showed.
+  function startImage(img) {
+    const at = (name) => (viewport.clientWidth < viewport.clientHeight ? parseFloat(getComputedStyle(img).getPropertyValue(name)) || 0 : 0);
+    viewport.scrollTo(viewport.scrollWidth * at('--phone-x') / 1600, viewport.scrollHeight * at('--phone-y') / 1000);
   }
 
   // Dragging pans when the image is wider than the screen, else it changes slide.
@@ -119,7 +119,8 @@
     viewport.classList.toggle('enlarged', enlarged);
     zoom.textContent = enlarged ? t('縮小', 'Zoom out') : t('放大', 'Enlarge');
     viewport.classList.toggle('pans', pans());
-    positionImage(x, y);
+    viewport.scrollTo(viewport.scrollWidth * x - viewport.clientWidth / 2,
+      viewport.scrollHeight * y - viewport.clientHeight / 2);
   }
 
   zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('enlarged')));
@@ -137,12 +138,20 @@
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog || e.target === viewport) dialog.close();
   });
-  // Going back changes the page underneath.
-  addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
+  // The open viewer is its own step in the history: Back closes only the viewer,
+  // Forward opens it again, and closing it by hand takes the same step back.
+  const openers = {};
+  function followHistory() {
+    const id = history.state?.viewer;
+    if (id && !dialog.open) openers[id]?.(false);
+    else if (!id && dialog.open) dialog.close();
+  }
+  addEventListener('popstate', followHistory);
   dialog.addEventListener('close', () => {
     active.restore();
     active = null;
     document.documentElement.classList.remove('gallery-open');
+    if (history.state?.viewer) history.back();
   });
 
   function announce(status, message, error = false) {
@@ -173,7 +182,7 @@
       const link = dialog.querySelector('a');
       link.href = stage.href;
       link.textContent = `${stage.href.startsWith('https://github.com/') ? t('在 GitHub 查看', 'View on GitHub') : t('開啟這一頁', 'Open this page')} ↗`;
-      positionImage();
+      startImage(slides[current]);
     }
 
     function describe() {
@@ -272,9 +281,12 @@
         opener?.focus({ preventScroll: true });
       }
     };
-    stage.addEventListener('click', async (e) => {
+    stage.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      open(true);
+    });
+    async function open(record) {
       if (active) return;
       if (frame.classList.contains('unavailable')) return show(current);
       if (!slides[current].naturalWidth) {
@@ -291,8 +303,14 @@
       document.documentElement.classList.add('gallery-open');
       dialog.showModal();
       setZoom(false);
-      positionImage();
-    });
+      startImage(slides[current]);
+      if (record) {
+        const state = { ...history.state, y: scrollY };
+        history.replaceState(state, '');
+        history.pushState({ ...state, viewer: gallery.closest('.site').id }, '');
+      }
+    }
+    openers[gallery.closest('.site').id] = open;
 
     slides[0].addEventListener('error', describe);
     slides[0].addEventListener('load', describe);
@@ -304,4 +322,5 @@
     if (nearby) nearby.observe(gallery);
     else preload(gallery);
   });
+  followHistory();
 })();

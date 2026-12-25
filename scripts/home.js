@@ -42,6 +42,7 @@
       b.hidden = !n && b.dataset.tag !== tag && b.dataset.tag !== '';
       b.setAttribute('aria-pressed', String(b.dataset.tag === tag));
     }
+    fitTopics();
     $('.empty').hidden = shown.length > 0;
     $('.search-clear').hidden = !query;
     const text = query.trim();
@@ -63,7 +64,7 @@
       else a.removeAttribute('aria-current');
     }
     document.title = site ? `${nameOf(site)} — observe.tw` : title;
-    if (!site) return;
+    if (!site) return fitTopics();
     // The wordmark heading is out of view here, so the project takes its place.
     $('h2', site).setAttribute('aria-level', '1');
     const i = shown.indexOf(site);
@@ -148,11 +149,13 @@
   }
   history.scrollRestoration = 'manual';
   addEventListener('popstate', (e) => {
+    const before = current;
     readURL();
     top(e.state?.y);
-    if (current) $('h2', current).focus({ preventScroll: true });
+    // Closing or opening the screenshot viewer stays on the same project.
+    if (current && current !== before) $('h2', current).focus({ preventScroll: true });
   });
-  addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
+  addEventListener('pagehide', () => history.replaceState({ ...history.state, y: scrollY }, ''));
 
   $('.topics').addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -198,7 +201,18 @@
     top();
     showTopic().focus({ preventScroll: true });
   });
-  // On phones the topics scroll sideways; bring the chosen one into view.
+  // On phones the topics are one row that scrolls sideways, or all of them on request.
+  const moreTopics = $('.topics-more');
+  function fitTopics() {
+    const row = $('.topics');
+    moreTopics.hidden = !row.classList.contains('all') && row.scrollWidth <= row.clientWidth;
+  }
+  moreTopics.addEventListener('click', () => {
+    const all = $('.topics').classList.toggle('all');
+    moreTopics.setAttribute('aria-expanded', String(all));
+    if (!all) showTopic();
+  });
+  addEventListener('resize', fitTopics);
   function showTopic() {
     const chip = topics.find((b) => b.dataset.tag === tag);
     const row = chip.parentElement;

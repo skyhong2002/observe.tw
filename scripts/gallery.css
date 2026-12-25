@@ -156,7 +156,7 @@
   .gallery-controls button:lang(en) { line-height: 1.35; }
 }
 @media (max-width: 359px) {
-  .gallery-controls button:lang(en) { font-size: 12.5px; letter-spacing: -.015em; padding-inline: 3px; }
+  .gallery-controls button:lang(en) { letter-spacing: -.015em; padding-inline: 3px; }
   .shot-bar:lang(en) { padding-inline: 8px; }
   .gallery-stage[aria-haspopup] .shot-caption ~ .shot-hint::before { display: none; }
 }

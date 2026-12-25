@@ -2,7 +2,7 @@
 // The page shows a readable part of each one: [x, y, width] in source pixels,
 // always 16:10, "wide" on larger screens and "phone" on phones. Pick edges that
 // fall in empty space and keep a heading in view. The viewer shows the whole image.
-// "masked" files are copies with my own statistics and whereabouts blurred out.
+// "masked" images have personal details blurred and say so on the page.
 export const SCREENSHOTS = {
   "tag": [
     {
@@ -402,7 +402,7 @@ export const SCREENSHOTS = {
       "en": "Daily activity cards",
       "interfaceLang": "zh-Hant",
       "wide": [0, 0, 1600],
-      "phone": [0, 0, 800],
+      "phone": [104, 0, 760],
       "width": 1600,
       "date": "2026-12-04",
       "source": "PocketLog f28746bd · isolated synthetic journal · timeline"
@@ -414,7 +414,7 @@ export const SCREENSHOTS = {
       "en": "Activity sources and context",
       "interfaceLang": "zh-Hant",
       "wide": [0, 0, 1600],
-      "phone": [0, 0, 800],
+      "phone": [104, 300, 640],
       "width": 1600,
       "date": "2026-12-04",
       "source": "PocketLog f28746bd · isolated synthetic journal · sources"
