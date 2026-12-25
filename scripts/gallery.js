@@ -300,6 +300,7 @@
         const ticket = request;
         try { await prepare(slides[current]); } catch { return; }
         if (ticket !== request || active || !stage.getClientRects().length) return;
+        if (!record && !history.state?.viewer) return; // went back while it loaded
       }
       // Move the decoded stack, leaving its 16:10 frame in the page for stable layout.
       active = viewer;
@@ -312,7 +313,7 @@
       setZoom(false);
       startImage(slides[current]);
       if (record) {
-        const state = { ...history.state, y: scrollY };
+        const { viewer: _, ...state } = { ...history.state, y: scrollY };
         history.replaceState(state, '');
         history.pushState({ ...state, viewer: gallery.closest('.site').id }, '');
       }

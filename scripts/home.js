@@ -151,9 +151,10 @@
   addEventListener('popstate', (e) => {
     const before = current;
     readURL();
-    top(e.state?.y);
     // Closing or opening the screenshot viewer stays on the same project.
-    if (current && current !== before) $('h2', current).focus({ preventScroll: true });
+    if (current && current === before) return;
+    top(e.state?.y);
+    if (current) $('h2', current).focus({ preventScroll: true });
   });
   addEventListener('pagehide', () => history.replaceState({ ...history.state, y: scrollY }, ''));
 
